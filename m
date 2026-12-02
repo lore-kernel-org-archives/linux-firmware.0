@@ -1,198 +1,298 @@
 Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.30.226.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0F1606A31A
-	for <linux-firmware@archiver.kernel.org>; Wed,  2 Dec 2026 12:39:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75008606A322
+	for <linux-firmware@archiver.kernel.org>; Wed,  2 Dec 2026 20:47:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gUbbnJCa;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LhXSGqUO
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=QEu73D5D;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cj0kKP/9
 Received: by smtp.kernel.org (Postfix)
-	id E0A291F00896; Wed,  2 Dec 2026 12:39:49 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+	id 6DD581F00897; Wed,  2 Dec 2026 20:47:00 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796215189;
-	b=wNenwrSZJ/41xyvtgFAwHXTogyjkiGEJC+dd73OtC8fx5PoyA6/iZ167rm+KwZ5rLetU
-	 RKbMIGrYP5ep4ekGglaKfhbjKzCdQj/Y2naIqGWpNX2QhS0qT5Je+0nohvub+EbM3ZOVH
-	 9oC8wybeTaFa8mvayhB26FnXNcXBCdJB4dK1XD0yO/w7WGelDKQYmEhIlLpf34gduyIAW
-	 X2JwUD4ldgEX68vg4mRd2JU7rkpmKE2cjrF+oH8Grtkw94Uqee3TMicKVtrhTghqI2o0O
-	 MOV4Z6K/6GLDhoJRxjuRuLSd+eIgJuTdg3NsqqfoGJ9sl5oomRtEucpHugGKmt0nvbQ==
+	t=1796244420;
+	b=A54/fM8R4lvH+P5ehgfNhirLZ2jlRDDH5QJ//aNvjyteFlDot4j6Wj4D2d+0FVOXFjQe
+	 sRwt5wpWonEo+9mqfpff80RLp/gUzzFOoNlo2CNSp6HHzyrtu5EAMei5x8NMOGVaAptLK
+	 mcQc2PyP58Jcl8wROcSqrL2Wi/wKjw6/jBtzIyrIERmTNc3Lqxk8MSCVSoQ1h7Uf811Nq
+	 2BkpM5dQX84qT2Gi7EvOyd7kHGJ+A8MRdJLaOpXJQbRlaOVPH9vLKrOXBUATAmjm9dWiF
+	 dFUlX++hHmGM72QcfkDP1Q0qvHVegMD0y4sWbnRC2mJMF6sv3pMvVOQG1nRv5hy3k8A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796215189;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=jHYU2ksXA7DGNIMoRaEDQpZIrZPoJeKQatTaRuSf2UI=;
-	b=y5hUC/R/EyBS0aZDjuYl2+bYXetQUEsd0Ru4sTkHmq4Dqsjy+J1bFqTz1YuHOKLpOhDS
-	 2j08/cyVR+yU/TJq/E89dfjQAaBExAOoZKm6DNFlk/nm6q/UcoxsQA24B60ACyLiJukFq
-	 Ej1Fq+YyEObtbfnD1J8pigsSirN0CEhKvdnrhfj9NvW9bvalfnKcIh7mfGteJh3EQ0xsq
-	 fVQU9rV+wANhgiBwwWQXn0Y4IWpbDmrNe566cUIXalgy0NHAHuEuThGLsQeFh1LgcPRrW
-	 DU4EDQu3Uza4qXMvxmgZOCqyjLOra8xSSj6/73v87q/BY21EfFopDNKStpCFSmmOFVg==
+	c=relaxed/relaxed; t=1796244420;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=twiZMJy6eyc8bJup8VIrnvbr1QDhfayk7Rlmz7gw0U4=;
+	b=SjqVwQCiRh5zsaW4duTLy96dpq46UOwiG0xX/pcrMwBgiZ5r2ho/iniUDqYXx7MSPnUG
+	 +LEsjKublGKU+cgvO0jw0UxcR89vX4h89C0o5fUkLAdllSns0+c+sOlYq4fNSw57VTm1h
+	 jtAEUOSHl4BmxdqDFspuBy1jGkuJjaQWKbrrRm+zVRDogYqQWfYwu+q7MbZxcGAZSlqm7
+	 oEdhrOpJDGvKv+stbHVQBNk4YPEc6rxJwTPmCqXQWe7RwgjZHeEBOvrw6IR9KX60H8uIR
+	 +SaQPKJg+34WL7wGwWRXChlA08LjutiBKMYK3VyEEVSz7xsBGIG/jrFg6CPr6qWcnlQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gUbbnJCa;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LhXSGqUO;
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=QEu73D5D;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="cj0kKP/9";
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 264B61F000C1
-	for <linux-firmware@kernel.org>; Wed,  2 Dec 2026 12:39:46 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4EAF71F000C1
+	for <linux-firmware@kernel.org>; Wed,  2 Dec 2026 20:46:59 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gUbbnJCa;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LhXSGqUO
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 264B61F000C1
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2CAew7361321
-	for <linux-firmware@kernel.org>; Wed, 2 Dec 2026 12:39:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	jHYU2ksXA7DGNIMoRaEDQpZIrZPoJeKQatTaRuSf2UI=; b=gUbbnJCat2CmB1YH
-	V/fdXraEGKk75KImkzDi5L5sOb8zv7YeyHTj5xxvAERhTB1DoENUAgzKiJgTSR3d
-	xVA/2WuYcyzJpXWpp0lirJx77EBhODD8WUcwraLj4L4mxw9A6ZbyoqMRUKWiEbIj
-	KTimSOSztLVdJ2DY3BeR1e+/XnBHvHWLAhjpIjkSsLii3yUKz6MDMwHZ3ueqxQxH
-	tzv1plcujUgg3yyKPEf8MIOFyQvCiksUMHLCMZbYAaI4veKuDe/2ADEKTrKcvjV3
-	LtT4AooMJKpwyffxGeNMdSDiinzqUibB66nyG3DuPqTNJkUjl/OLEITHsFYRQmIu
-	qHtZqA==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jak3y03jx-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-firmware@kernel.org>; Wed, 02 Dec 2026 12:39:45 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2ee2d612733so97440665ad.0
-        for <linux-firmware@kernel.org>; Wed, 02 Dec 2026 04:39:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796215185; x=1796819985; darn=kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jHYU2ksXA7DGNIMoRaEDQpZIrZPoJeKQatTaRuSf2UI=;
-        b=LhXSGqUOkg3quYXUj1yhoasMZH3+xoexC3+C7chTa9Y5k5c0w+P56ZrhVpRBmfLYH3
-         eatgP2i3W8oLzUEU0/HkOTAFr7gplT+SnLaZYxW2BR4JhFY1j108dvuqa3LOeB8usrHV
-         Ti4ZwuC+fd2vPj5Km8H2Bdeh2fYsZd/0a3o5jtZ7JajeM2Iro6c+ED5nt/GWS6Wmnsys
-         6wtTTM8cNVxPnb+P5h1pI5fAcQWxDT/oxEFXKnEs1Kd/RK3FAtCVbduVe+a0LvuIe2Yq
-         csrRrKqtZWV1S6d5p5BCHoORS0RULEuum6MP7SMXZvtBa5LavwVAAGc8ljGlF9JcRJq8
-         H98g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796215185; x=1796819985;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jHYU2ksXA7DGNIMoRaEDQpZIrZPoJeKQatTaRuSf2UI=;
-        b=SqIJ/W30QqRfiMwbCV5ZW60/yg1hi690RoSnTqqk/wvJIIKBLF7uY6E7SV4WnXybT1
-         +Ms76GQkX7CG3QUjFYVW1BDdpM1dz7irBMo5SV/hFdsSrVZ1OAwjzyruhD4OUzpF7lSz
-         h8gfuabbKfCQSI4P1RQQVcIK+APJ+suDRehMniNCgPPXqnGU/39TjEln9hNFFun31956
-         Hg8p5GtngAlmnUjTaAE/2eiWD87i2PxDCJ3zPyzqzsWoDIV2BSjAVlQNa27/GM7+z3UY
-         xXodFvU2hpE4eMwlmlNm6vAfxqXWTXSQx64QM343Dm7aDpP6r5UuD+1jo/zV0fymYCod
-         AOhQ==
-X-Forwarded-Encrypted: i=1; AL+hErH7Qn2SCl2jRNuhZGkzVKA3PHJVYMEpsLv2Z/glFslCmGEk3HNFv+qRtVt+u8UV2/LzvMzE30Yp4Gbtz0m+3A==@kernel.org
-X-Gm-Message-State: APuU4Z9ubkB8hRYshGv4UgjuQ7OKXyK3DOviAG5XrRtMO3qptLeKbsO0
-	y7xJzKhM0zaIiZSsH0Hq2PRBGup8xerTJOjhmx+w5jkIUJXQm2zISdFfy3cMI29pM2aXY10189/
-	gpzzWVUnI891wTvuWLdnU51lY15WRpBM2bT45tBqBxJXy4lcwb5rgcJeKxCjFVhc=
-X-Gm-Gg: AZFdTZdvmrReOj4i7nw+95Edp/+UB/9zL0ZcRaLJGysDkFR7bofYesngSGFamVO/mlh
-	m3stP4KIAgCkhh7H8Tf8ze9tdKiklwMRMUjDqS+8aimlgoP+s44xUiV6YHVPh1SlhJ9OFitPUxX
-	lXIaQ38VXvV4LrLnUTBunBnbiy4Wyn6abJfegoeID4HG87Mv63TL2OXdBqyz5yQeMVpmdQ8tfZg
-	qFILw0V1M9vvroxyB7RFaB9p2NPL1Cc8Z15Uw0F26wroDHtNworzQN8NxoXf2qO6UQpJSTX4vKq
-	tN5eTtYvp0BEazkN0FpIR6ZHo/NmLIIpQuLD79t1BKueTOMEJHJv+0yBmlqUznS7Kn1eMdz8TYC
-	cH7i5fowcBAfRjIJNHYmJTaPwCys2q4hIU4xd+JOyvinximfOkcuKW1g+thCsoRmKZkeI0H+wf5
-	4=
-X-Received: by 2002:a17:903:22c6:b0:2e8:3f72:4c24 with SMTP id d9443c01a7336-2f03f1cd98amr315310415ad.24.1796215184835;
-        Wed, 02 Dec 2026 04:39:44 -0800 (PST)
-X-Received: by 2002:a17:903:22c6:b0:2e8:3f72:4c24 with SMTP id d9443c01a7336-2f03f1cd98amr315310235ad.24.1796215184360;
-        Wed, 02 Dec 2026 04:39:44 -0800 (PST)
-Received: from [10.219.56.77] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f06c02a92esm182686255ad.40.2026.12.02.04.39.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 04:39:44 -0800 (PST)
-Message-ID: <3fe340bb-c57c-4d9b-9356-0ee42321092f@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 18:09:41 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=QEu73D5D;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cj0kKP/9
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 4EAF71F000C1
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfout.phl.internal (Postfix) with ESMTP id 6EA6AEC017B
+	for <linux-firmware@kernel.org>; Wed,  2 Dec 2026 15:46:58 -0500 (EST)
+Received: from phl-imap-03 ([10.202.2.93])
+  by phl-compute-08.internal (MEProxy); Wed, 02 Dec 2026 15:46:58 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796244418;
+	 x=1796330818; bh=twiZMJy6eyc8bJup8VIrnvbr1QDhfayk7Rlmz7gw0U4=; b=
+	QEu73D5D1XO6oHy9VytQBrZLV4RAoi6EB9KfQgttICf/v6dmiy4nie0DW+Oa1c7u
+	OIvjvvTkg2OZZ0Q1hORFVcqFacenQATyDlFA+I4b0eOEYdFj/S0/6DRX7R34UFOH
+	PxiR4hCPxebPMFhPoA0O0Dc16AJktdk+TfwvdfGkhEfNTEyV4w7FoWIpaT621Z4U
+	6BKezfFPzle1MFGAVyt57JokP+uPO5uhne+Y5UXa31EaZ7P+HvEDR+L3yqvefsnl
+	HSpkqhlLhNBUE9xb4bxAImOTOarn7kikzNY9hr4cnfg9yP7Y9plZbb8Br8a4Sb/p
+	VPPeQKljfisH7HohV3wAaw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796244418; x=
+	1796330818; bh=twiZMJy6eyc8bJup8VIrnvbr1QDhfayk7Rlmz7gw0U4=; b=c
+	j0kKP/947Gb2wDRCpFpxoh0Fq75RJ33lliQQbqhzCAxNC3+6i4qOxRAEF5TYishH
+	oJ2g5ZnTsYLvjcvo00KMmRMXqqfSvvKKGQMYQW2pSgOMcY/iBOd8w4dyyyIR9gx2
+	os1uHJqkpuNi4kDKiv0R1y/YO6OPCurSssW6svI3d6u8ZRMO7HqPeIGGAfAPN0sZ
+	Q0CBc8b9Wmui5KAdvLV6pnrLIcaODjEtfJefy3SvVpUPEjRB/zMesJBpkz/Np4lW
+	7XWMZEPKuER1qImanqVB6QfKvEXkvkhlnVNe+Jl7zcnyC2x4upWnoihKbrFaP3ZV
+	MNaUxKR6go/x8IN5VXy+w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796244418; d=fastmail.com;
+	mf=PGNyaXN0aWFucGFjaGVjb0BmYXN0bWFpbC5jb20+;
+	rt=PGxpbnV4LWZpcm13YXJlQGtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:E6qJBtVPCfHtAr2IwttA40Cg6JU89yn2Iyh9d7dtKtltLZh
+	eTIrhaSYc/nMBRJsOSeh2KB2zbCqT90/XRcfSLSrgY0MkpzKyAAj//G/yF3uyq7I
+	WUeOFtCx0SBlrrbjNrwPHogmt1lEJZxCoEGUm133pTtSf1cTFVu5Fb0E8yE391aR
+	aMbx050K6hi/U2aDJ2h5u7AFy6BhqVEmTlooj2ZDK6hgPgpilvKesUAdMif4qEnx
+	NNcoZYYmlKud/NtLbf5NTMc+cnJ0kQMyZ9ctlD7pu+xLEca8jZd5Glly4atCxoGM
+	PnhGUeXgfkOZDLEJ2Hum3O1n7Hf1cre1X55rQVw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:2Z8yStTqB+QZQL7hUTLflxkqAofRqZ1tyIzn2AOjYNY=:epq+FTGyfoSM/NJCy7oMrkmCzLZKPGGsvLHH8XrouaA=;
+X-ME-Sender: <xms:wYMQa98H0pUwIVC3ami5dWaRO9XobqrIOJTV-cmqe2zPwi90f8tl1w>
+    <xme:wYMQa8iHovy_j4ObssSVcgSSmfF6LxdXT_DnywWz3CgUa-8V54b6rnpgsQQO_M9WO
+    p38cLiNrvLG7dGLPU9tE7Mf94tB2gQITt4O1HL_snroWZkxf2Wic90>
+X-ME-Proxy-Cause: dmFkZTG341N3fk74vnF5SHQlLNcmvmT+xpYx3Cw7YLJ6uTq3n4FC45Tgu9dhO+pPx/U7Uq
+    LEDjc3A7DH41gxa3+aq7kALPKKgXXGrsU9YWHtGr9CpdOIWxdZ+ldLu7k6UdqUm7E7q/Xr
+    efOpriUa3ZsOaxPJixrLC6899Muus3RbJAlg8DpRkHk9z0f5ZrliDOFU+YMk5Fx/08tERY
+    muH/ugP8ao94cFoO6Oy/qoowKiaclG6GrP9Ts0f9isVSswwbuBW2SSlF/v0SU+8aEVrxqp
+    V7TkIlJJq7+LxaNYyVYrlHJa7cUUEo969QBB9HKoN1z/ImspptPHlXKsJ8MfQ3VcPUb+uC
+    x4oQYJXtg4ZJaAM4uw5fyhbf40rsquJ45Fg5qaXkDTHMNQXVX/3TPSHTm7/bD8nqIPXDMI
+    36bKheOdN0/cIqUumLeWC58+DLoI5VxGZu3+8xdoL5hTnDDFoJIdlrmpMdYo1F+7HUilji
+    UkIKPnyqGQVdQUixXPxgK3S++D7xnC8IcOkBX3FnaLo+Xg8gGoIJmVv03TwtU1UtvPWDY5
+    G7g1OUY7yKfv1kij6ou9cZ7kjLPlY8XqS3LYeQTZBGLV+CXFr1ArnXv0HlHqmCSB4I0u1o
+    iZm87ckro+xLgJJds7lhGl1F2BeZS7bX5QLspMoAvVGtkwJATJfAvmgB+zwg
+X-ME-Proxy: <xmx:wYMQazL3qA5uxNKSuf9JHbu32qfyHIqryyLGpuVK9tloXuYBvYxj6w>
+    <xmx:wYMQa7hlcRLN26TOI5oACyB4MVN-TuxQVrNUGMkTuwvdNkgWOyxQ7w>
+    <xmx:wYMQa5nc-UM5908iAIoSZdRfjmmj7eFWB6WfHz9l5qL17089blV4KQ>
+    <xmx:wYMQa6X5Kr-ocg2UCif48JyjZaQlRwnKFTOXoK6HQGwokLKxRgqpIg>
+    <xmx:woMQa1_F72Bd8YDLNUg8VXhuOGgZ5iPxqjUYqYMbMMsIh-cd9jGCliH->
+Feedback-ID: i3a0e4abe:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 31CE618E006C; Wed,  2 Dec 2026 15:46:57 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: qcom: update ADSP firmware for hawi platform
-From: Saddam Patan <saddam.patan@oss.qualcomm.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        linux-firmware@kernel.org
-Cc: Venkata Kota <venkata.kota@oss.qualcomm.com>
-References: <4905dbee-23e4-488e-807a-2d22e0835eca@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <4905dbee-23e4-488e-807a-2d22e0835eca@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: dE6N-rz2m-xo65oPmEtEMfcnUlJ2ErWF
-X-Authority-Analysis: v=2.4 cv=NPdAaE6g c=1 sm=1 tr=0 ts=6b101191 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=qC_FGOx9AAAA:8 a=j2rhL3RViVw7dIALYBsA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22 a=fsdK_YakeE02zTmptMdW:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX0pq2fDHI/kiL
- cuFQ8bASNymyS6BTbtjdtX/rTKIx24NRIPlakv/F0IpjSyyG8zbsT8Vj11HO7G8Wn0JPKmomuWr
- jVZsEPEMlo7NviWkjdjTzSKyfCPNXYRUqPGCHOdwr3J2aKyXe0ORowpbVjerhaadKu6fvdtxBwf
- QOIIe8VgGdsAXD9cc0duk1dNVJD3wBsa4RJLzAZ3VKhFB9BRtq7dyoI6pmwlMW3dTSqKw+wSKu3
- urmY9YXxPMoJFVWMyp47IEhLGqkRZ67mmUQIEy6syAxZD0HxAcVZ107FSuqoytDHlfXxL0xbpxu
- rWF32BF8f9Nt1IeT3efcPvA3uvT/74/SAuQm3zS6EMfXV/W5BNnFPiikWSlDCwFcJmZk+jivdXc
- lu9UG+FzVCva/5nnECvwGkCR6NEGMMF5FX4Rmd3xdRcO1HP3SVUpT39G7uHtukr+ND2PWsaM5NF
- TwaZJAjfrhnjXmrZ7DA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX+zVN/rmG1TJc
- jcS4suUfm3Zd0NPmATs6AvCQW/UiqqmVuDkw43XTNvLbMWfjfS0GBp77TsSXcf32PVuTCP01ZC+
- AQYq111yNo5jr0nldBDhsyWaTif94Ao=
-X-Proofpoint-GUID: dE6N-rz2m-xo65oPmEtEMfcnUlJ2ErWF
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
- clxscore=1015 malwarescore=0 spamscore=0 bulkscore=0 phishscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020050
-X-Spam-Status: No, score=-21.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-ThreadId: A1-x0njZ8fEZ
+Date: Wed, 02 Dec 2026 14:46:37 -0600
+From: "Cristian Pacheco" <cristianpacheco@fastmail.com>
+To: "Thorsten Leemhuis" <regressions@leemhuis.info>,
+ Cristian <cristianpacheco@protonmail.com>,
+ "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Cc: 
+ "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
+ "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ "nbd@nbd.name" <nbd@nbd.name>, "lorenzo@kernel.org" <lorenzo@kernel.org>,
+ "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
+ "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
+ "sean.wang@mediatek.com" <sean.wang@mediatek.com>
+Message-Id: <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
+In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+References: 
+ <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
+ <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware
+ 20261124 on 7.3.x; fine on 6.18 LTS
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+
+On 12/2/26 11:34, Thorsten Leemhuis wrote:
+> Thx for the report. In case there is no reply here soon, please report
+> and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+> for a revert while  describing the problem, as this from what I should
+> not happen, as explained in
+> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+
+Thanks, Thorsten. Issues appear to be disabled on that project: there
+is no Issues entry, and /-/issues/new returns 404 even when logged in.
+So I am following up here.
+
+Two updates:
+
+1. Culprit commit in linux-firmware
+
+   Last good: 3c11e660d3a8 ("linux-firmware: update firmware for MT7925
+   WiFi device"), versions 20260813113015a / 20260813113118, in tag
+   20261019.
+
+   First bad: 5a3f625f2e9d ("linux-firmware: update firmware for MT7925
+   WiFi device"), versions 20261016232915a / 20261016233029, first
+   shipped in tag 20261124.
+
+   The versions match exactly what the driver logs in the good and bad
+   cases.
+
+2. The newer firmware in main (15110556531b, versions 20261126112940a /
+   20261126113102, merged 2026-12-01, not tagged yet) is still broken.
+
+   Tested on 7.3.6-arch1-2 by placing both files in /lib/firmware/updates
+   (the driver logged Build Time 20261126112940a / 20261126113102):
+
+   6 GHz, 6375 MHz, 160 MHz, signal -34 dBm:
+     tx packets 33 / tx retries 196 / tx failed 14
+     tx bitrate alternates between 6.0 and 216.1 MBit/s (EHT-MCS 2 NSS 1)
+     no DHCP lease
+   5 GHz, 5785 MHz, signal -31 dBm:
+     tx bitrate 103.2 MBit/s 40MHz EHT-MCS 4 EHT-NSS 1
+     tx packets 27 / tx retries 85 / tx failed 0
+
+   The 5 GHz rate is slightly better than with 5a3f625f, but 6 GHz is
+   still unusable.
+
+   For comparison, same kernel and AP with 3c11e660:
+     6 GHz: 2882.3 MBit/s 160MHz EHT-MCS 13 NSS 2, 222 tx / 12 retries / 0 failed
+
+JB, Sean, Ryder, Shayne: could you please revert 5a3f625f in
+linux-firmware until a firmware that works with current mainline is
+available? Alternatively, let me know if there is a driver change for
+7.3.x that the new firmware needs. I am happy to test patches or new
+firmware builds.
+
+Thanks,
+Cristian Pacheco
 
 
-On 12/2/2026 4:37 PM, Saddam Patan wrote:
-> The following changes since commit 
-> db6340534242a84ac2e946faafecf6fa8e7fc31b:
-> 
->    Merge branch 'robot/pr-23-1796139907' into 'main' (2026-12-01 
-> 20:48:10 +0000)
-> 
-> are available in the Git repository at:
-> 
->    https://git.codelinaro.org/clo/linux-kernel/linux-firmware.git dsp- 
-> fw-hawidsp
-> 
-> for you to fetch changes up to 50bf6837f5b23f43b92a3149324b820ef70cdeb7:
-> 
->    qcom: update ADSP firmware for hawi platform (2026-12-02 16:32:23 +0530)
-> 
-> ----------------------------------------------------------------
-> Saddam Patan (1):
->        qcom: update ADSP firmware for hawi platform
-> 
->   WHENCE                 |   4 ++--
->   qcom/hawi/adsp.mbn     | Bin 17086728 -> 17090872 bytes
->   qcom/hawi/adsp_dtb.mbn | Bin 180040 -> 188232 bytes
->   qcom/hawi/cdsp.mbn     | Bin 5329528 -> 5390968 bytes
->   qcom/hawi/cdsp_dtb.mbn | Bin 73544 -> 73544 bytes
->   5 files changed, 2 insertions(+), 2 deletions(-)
-
-Please ignore this pull request and update new pull request with commit 
-updated.
+On Wed, Dec 2, 2026, at 4:34 AM, Thorsten Leemhuis wrote:
+> On 12/1/26 04:09, Cristian wrote:>
+>> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
+>> MT7925 can no longer transmit reliably: on 6 GHz it associates and
+>> completes the 4-way handshake but never gets an IP (almost every TX frame
+>> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
+>> heavy retries. Downgrading only the firmware fixes it on the same
+>> kernels. The same new firmware works fine with the 6.18 LTS driver.
+>
+> Thx for the report. In case there is no reply here soon, please report
+> and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+> for a revert while  describing the problem, as this from what I should
+> not happen, as explained in
+> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+>
+> Ciao, Thorsten
+>> Hardware / software
+>> -------------------
+>>   Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W (1.15)
+>>   Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
+>>              [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
+>>   Driver:    mt7925e
+>>   Distro:    Arch Linux
+>>   Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
+>>   Regdomain: MX (6 GHz LPI, 12 dBm)
+>>   AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and ch 85),
+>>              WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
+>>              (WiFi 6E and WiFi 7) work fine on the same APs.
+>> 
+>> Firmware versions (as reported by the driver)
+>> ---------------------------------------------
+>>   linux-firmware 20261019 (good):
+>>     HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
+>>     WM Firmware Version: ____000000, Build Time: 20260813113118
+>>   linux-firmware 20261124 (bad):
+>>     HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
+>>     WM Firmware Version: ____000000, Build Time: 20261016233029
+>> 
+>>   Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
+>>          mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
+>> 
+>> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
+>> -----------------------------------------------------------
+>>   kernel           firmware   result
+>>   7.3.5-arch1-1    20261019   OK
+>>   7.3.5-arch1-1    20261124   BROKEN
+>>   7.3.6-arch1-2    20261019   OK
+>>   7.3.6-arch1-2    20261124   BROKEN
+>>   6.18.65 (LTS)    20261124   OK
+>> 
+>> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
+>>   signal: -44 dBm
+>>   tx packets: 21   tx retries: 210   tx failed: 15
+>>   tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
+>>   NetworkManager stuck in "getting IP configuration".
+>>   Packet capture on wlan0: DHCP Discover/Request frames are sent,
+>>   zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
+>> 
+>> Broken case, 5 GHz (control, 5785 MHz):
+>>   Association and DHCP succeed, but TX is degraded:
+>>   7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
+>>          rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
+>>          tx packets 53 / tx retries 305 / tx failed 7
+>>   7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
+>>          tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
+>> 
+>> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
+>>   tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
+>>   tx failed: 0, ping to gateway 0% loss, ~3 ms
+>> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
+>>   tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
+>>   tx packets 45 / tx retries 29 / tx failed 0
+>> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
+>>   tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
+>> 
+>> Since the receive side works and only TX is affected, and since the
+>> 6.18 driver copes with the new firmware while the 7.3.x driver does not,
+>> this looks like an incompatibility between the 20261124 firmware and the
+>> mt7925 driver in recent mainline (possibly TX power / rate control,
+>> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
+>> 
+>> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
+>> packet captures are available on request.
+>> 
+>> #regzbot introduced: linux-firmware 20261019..20261124
+>> 
+>> Thanks,
+>> Cristian Pacheco
