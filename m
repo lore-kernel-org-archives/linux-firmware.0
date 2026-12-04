@@ -1,237 +1,268 @@
 Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.30.226.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A175C606A322
-	for <linux-firmware@archiver.kernel.org>; Fri,  4 Dec 2026 07:16:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79FA7606A32F
+	for <linux-firmware@archiver.kernel.org>; Fri,  4 Dec 2026 07:42:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1a74KZp
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=EHKEkPx9
 Received: by smtp.kernel.org (Postfix)
-	id 9A5CC1F00897; Fri,  4 Dec 2026 07:16:11 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+	id 64E551F0093B; Fri,  4 Dec 2026 07:42:02 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=46.38.247.119
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796368571;
-	b=OL8gk9oAP4Pqv2CFRq7GVK2yOpYpQDCE0QXZv0RXWXYVD75JfKg5l/VVNzZqm0FMVIHS
-	 XiuwvWkddZaFO/oAcB1/rZJZOZOuNRDP1DHYcJZAQxqK5N0dRcNAW/4n2f8/eoJ77wBQf
-	 hZZt3I4CYvvUX2MTLUGWGr6/Ag49FASWkrRTphQEckMooJliDRFVcKLnMaVVibk1Go6Qn
-	 /cllo5J7HOcsw39WF2tv7e5g36s/m55yg79qjBcPgDqLXgS4u1h74ksD0x/xkbIMteHD9
-	 mlmGvA/pebmhJNya2tQWgxoLnnWPRf8+56Z5TFdZXTlLHrHVNJA8fRglxNdrwD38V0Q==
+	t=1796370122;
+	b=EJsxlGfILezEUReS8xv0xxWV6l6YinlUzXHZjUdKg+Lh5zm+31YKHb3sKqbUbhHX3Zm9
+	 H8eaMH08Bg3WNO77Dk3rWHYVEAdpfXB6S+yBTnZs7TBgS5Syj9cK0T6k1q/tud7g42iJE
+	 b3vM1saFdOmPiax1i2KoUrB3ssE4mkKwUKi2/6+Y3r6NeZ5ozBZUIm1E5iGLK1yXvTMD8
+	 ApLzHyY56V4FJ9LwZukfur2xstpAY6PH+9ge9ITNTj2ZdGir6Wftvg7s5jO3RzMZyIjYv
+	 msiFjlG86GBTyAIGlvqHYL8G1e7iHYvU96g3gVTa5vYrJbAGwComWxXUlnYbobeeIjQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796368571;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:X-Mailer:Thread-Index:
-	 Content-Language;
-	bh=Sxe7D2PBsqcinbQtwl4B+rHEPJJXlGTfv7h+zbEjzXc=;
-	b=UvN3PzS62Va5MMu4VYkrOUlL1+dNgvSiUiAlcotYEei76YskwuCC5pu1U2VvDHEjq3B9
-	 ULyuymkl9ACfqdkVVIjvxMq8VrxpRPr+kFajcgi3tBEmu5YaESWIzZNYyTSD3/wRCzQtV
-	 heJCb6Afe+exaGGEB0G2JMIeRhSToEudG0k4tl0j4Uf7Gh3VnLxg1VG8W7oX3jjCOJji5
-	 slucN5YFn0xUzLvWAkjw1V7gnD1KcAqhnvDrlWrQqRbQNxPD/P5zVizg5Deny1UXAJk+/
-	 20xQJ5NxK9hmOA+6VokfpPgcf+6xoZJf6wgboEuCFtvBCFMlGXP/BSGxGjBKjyJ1tHQ==
+	c=relaxed/relaxed; t=1796370122;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=LkXvJHMQTJU/5/DhvBrf1oLUcVKCCUVTPQzjJp7s9zM=;
+	b=R60i6HTnahBvnRQpDl0mbeC0mIBZ6YCgmEbh1AUQ6FcW73yHSa7zh0a8XWo5yobsbHxc
+	 wB+j61TA3OOw9f1tFRqp1SLVA82dju4y0zyrSoVXwrrAUVQ0fawL7PggQLQIoIfeT5ezS
+	 HiKV/IF9R0sEapMYnCvAyyIC3QSU4F0MjDg1+llpvAwYDjZl0m7RHQq82dY3Q8FjKLh5O
+	 s6YfJrqUCJWYFMoB6pytavYV9w1dEW6D04x/UxEZl5aF9a5pJyEpEEqfV+yYm9pzGkWOm
+	 BgWpxt7V1d2Qgf1GpMz+cFfhy4JHptIpxxLVPtGKmOAWUvvlpR58f5LJODi/Fz5RcRA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1a74KZp;
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=EHKEkPx9;
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	arc=none smtp.remote-ip=46.38.247.119
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EDFB21F000CE
-	for <linux-firmware@kernel.org>; Fri,  4 Dec 2026 07:16:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DFC961F000CE;
+	Fri,  4 Dec 2026 07:41:59 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1a74KZp
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org EDFB21F000CE
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdb1199bfd8so365902a12.1
-        for <linux-firmware@kernel.org>; Thu, 03 Dec 2026 23:16:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796368570; x=1796973370; darn=kernel.org;
-        h=content-language:thread-index:content-type:mime-version:message-id
-         :date:subject:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Sxe7D2PBsqcinbQtwl4B+rHEPJJXlGTfv7h+zbEjzXc=;
-        b=B1a74KZpggbeenYX7189DhX3PDqEqyCWtaqXfvVHrB6Tr34H/vHOlV7g70NoufEEgk
-         qGY/9e1M/v3FxrioLoOUKjXi/o0Y8+wtNUbteYR3duvBGnirChvWOV4jwu4k5Hk/V7+X
-         +lgCGJ9puqy00iuvskAXPfvf0DN8bcX6rIg9ItyB6uXA1FBSDKsqMBC9Qh5rP8AT3ziH
-         F2VSy6oQpfzZCewPvFiI9xULLUTigAO7lQC9YocCzEfcrTA07hSxw5FIGn5+g2rx9hJo
-         msQ8AhVl5gN38ZPq6gmXHPuJnzumM4zJqNi5THRahvONvHV4CO9oO2iz+xMI7MvGhtxQ
-         UlwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796368570; x=1796973370;
-        h=content-language:thread-index:content-type:mime-version:message-id
-         :date:subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Sxe7D2PBsqcinbQtwl4B+rHEPJJXlGTfv7h+zbEjzXc=;
-        b=fnYZJyy5BX5HB1ClU44d4y63T2kybky+q5qGpJ0sLqUzM3AVdT7GtHJvOBrO1EnlyP
-         mleYuk4s+Ev7juFOMd34FAB6yt2DNaw7kQ+3Dch1vWjWNzbVWva+q0ei69jTCGP5izYI
-         gKGI6T9OILv05NMXKVuvMkMfZsSLj0fW053DnJvHMjF+C51BB0fI7korDXikDC80is+y
-         6ldIuEnnqDzBQiMNZ4Km7tNNryWy4q8hY882exZCZ6rbKlXnf6UpTbasADZrJkMMN50C
-         0VdEza2As2fOYUMn4SwlwOE1q34gyifOxZqkFVnQdwd9QAa9i19CC7L7SY76UIJ9b+aw
-         VM0A==
-X-Gm-Message-State: APuU4Z/y9eQkIhAp062S/9FD2IboeZkLAKnnK0dCzIqf/5xyIIxxCZoB
-	11BtLzTxaR/rl7KL/CM53ILio0M/yjVVayLp8pooWzN+5dNrZMH3pX0nL33uOw==
-X-Gm-Gg: AZFdTZcWm+fLxlzGZx1QEtNXYtKod3iIelJr8aL6CoqpzvBmtLSZAsmGsTkYaEjMMee
-	co5QeNplQrpQUCDpJyTyZcyN5vrx2FQjf8CS/9QU6Qk+efz8TAUaiYM8rCzK9m7k93Rj3a6Ts4n
-	Y99rWiFKQIXRO/o0vcZ5TA+8kW541WDhTvlI27keJT6ZMkUZ9LnjdB71ZCM5aCNVTHSNuq38C5T
-	yaFy2KIP95fZ1uLytMpVnHzcdn8Lqt7GYrBvwJhCeMS8yfykPdlYNu/ixSi1jgLHf9ChJbo6UoC
-	FX+jmG0tlpLY1T+htp+lKVdNlnotwLupZCXptwZ6/DXPMoRvn/oCqi8D4pjb2f6y/7wyITHp7UR
-	nuXyitIWwZP0g7//j9H98d70jRGdOGhKZkDDzAI02C7J92PnOPJUy0mOCAzw/RAtMrAyEIVU27+
-	tnJkiLYdtnxXt+iqk4C/Db4xZeqEGWhQnU/2d1Ipaf9PYXuIeq0aKXJU9wZeSJWRYfJaWlp0zwt
-	dzdq9r5sMSi6M698N3ifXX2mmS+tD3soUbZSJyc5RfKGDWovStQuVWAd5Hderd+M2wfZJn4+f9f
-	DbZP3SqDCgFDIJFXBA5na18OGv9IRtfflEXygTMRTTck+52YsQ==
-X-Received: by 2002:a17:90b:3ccf:b0:3b0:a511:fb75 with SMTP id 98e67ed59e1d1-3b5e0697bf8mr945161a91.40.1796368570205;
-        Thu, 03 Dec 2026 23:16:10 -0800 (PST)
-Received: from DESKTOP2VPR9IB ([122.161.79.113])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d78d88sm8112383a91.13.2026.12.03.23.16.08
-        for <linux-firmware@kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 03 Dec 2026 23:16:09 -0800 (PST)
-From: "Sonam" <sonambajpai2638@gmail.com>
-To: <linux-firmware@kernel.org>
-Subject: Website & AI SEO
-Date: Fri, 4 Dec 2026 12:45:59 +0530
-Message-ID: <0b1301dd83bf$5628a780$0279f680$@com>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=EHKEkPx9
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org DFC961F000CE
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jgk320V8Zz8Q4B;
+	Fri,  4 Dec 2026 08:41:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796370110;
+	bh=7AaTDVBelfUoNfW8dfpd0C8G5mbBt7TkMrYAfD7FLNo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=EHKEkPx9glRoFQmOeEE528oX02tY1IWbt5i+wm2dtj8YESqf6Th+DsD3IsTvNyAym
+	 2NzJvbIcxI0JaNITA1S0+n8emWxlTOerX/dR+fw+jQhCWy2aobZSe5IDheCwyNSjpZ
+	 YUzOlXoivZMwdasS8AojCYKy4eRNH0n1WDCrODj6GHzgx8r9GclHOtG4ILeLEqUF/D
+	 olCOMr+MTTx19OObM4jnKPZbjIBVfNdiJhRWdCgxB17s7uJDJ8w/Kn1EaNPXZE3xID
+	 o7S+HO1/iCDThtQ3n0F6ucOUHSWzC3m0/84hysPRwEkfXE4uiMqtAkg2BGngaNRefV
+	 hcsm2urvNHjqA==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jgk2g3jY8z4ysc;
+	Fri,  4 Dec 2026 08:41:31 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jgk2f0JNmz8sZw;
+	Fri,  4 Dec 2026 08:41:29 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 1E7335FBAF;
+	Fri,  4 Dec 2026 08:41:29 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info>
+Date: Fri, 4 Dec 2026 08:40:57 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="----=_NextPart_000_0B14_01DD83ED.6FE0E380"
-X-Mailer: Microsoft Office Outlook 12.0
-Thread-Index: Ad2Dv0g/W1wDxoZqT0CvodzHeOHkSg==
-Content-Language: en-us
-X-Spam-Status: No, score=2.5 required=3.0 tests=BAYES_05,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,SPF_HELO_NONE,SPF_PASS
-	autolearn=no autolearn_force=no version=4.0.1
-X-Spam-Level: **
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
+ linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: "linux-mediatek@lists.infradead.org"
+ <linux-mediatek@lists.infradead.org>,
+ "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ "nbd@nbd.name" <nbd@nbd.name>,
+ Cristian Pacheco <cristianpacheco@fastmail.com>,
+ "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+ Cristian <cristianpacheco@protonmail.com>,
+ "lorenzo@kernel.org" <lorenzo@kernel.org>,
+ "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
+ "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
+ "sean.wang@mediatek.com" <sean.wang@mediatek.com>
+References: 
+ <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
+ <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+ <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179637008969.850322.8340977726082242921@mxe9fb.netcup.net>
+X-NC-CID: k6RPopgxs0n5frzSw9QlBrM2fce1Qmbm8CgZRQVT1vstMa26D7M=
+X-Spam-Status: No, score=-11.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is a multipart message in MIME format.
+On 12/2/26 21:46, Cristian Pacheco wrote:
+> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+> 
+> On 12/2/26 11:34, Thorsten Leemhuis wrote:
+>> Thx for the report. In case there is no reply here soon, please report
+>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+>> for a revert while describing the problem, as this from what I should
+>> not happen, as explained in
+>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+> 
+> Thanks, Thorsten. Issues appear to be disabled on that project: there
+> is no Issues entry, and /-/issues/new returns 404 even when logged in.
+Ohh, that must have changed recently, as I think the path I outlined
+worked a few months ago for two other reverts (or I'm confused). Anyway,
+no problem, in that case lets get Mario into the loop:
 
-------=_NextPart_000_0B14_01DD83ED.6FE0E380
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Mario did some of the most recent commits, can tell us what the right
+approach is, or maybe even directly take care of the revert.
 
-Hello,
+Ciao, Thorsten
 
- 
-
-Your website could benefit from better AI SEO and GEO optimization.
-
- 
-
-May I share a quick audit report with pricing details?
-
- 
-
-Regards,
-
-Sonam,
-
-
-------=_NextPart_000_0B14_01DD83ED.6FE0E380
-Content-Type: text/html;
-	charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
-xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
-xmlns=3D"http://www.w3.org/TR/REC-html40">
-
-<head>
-<META HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
-charset=3Dus-ascii">
-<meta name=3DGenerator content=3D"Microsoft Word 12 (filtered medium)">
-<style>
-<!--
- /* Font Definitions */
- @font-face
-	{font-family:"Cambria Math";
-	panose-1:2 4 5 3 5 4 6 3 2 4;}
-@font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
- /* Style Definitions */
- p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin-top:0in;
-	margin-right:0in;
-	margin-bottom:10.0pt;
-	margin-left:0in;
-	line-height:115%;
-	font-size:11.0pt;
-	font-family:"Calibri","sans-serif";}
-p.MsoNoSpacing, li.MsoNoSpacing, div.MsoNoSpacing
-	{mso-style-priority:1;
-	margin:0in;
-	margin-bottom:.0001pt;
-	font-size:11.0pt;
-	font-family:"Calibri","sans-serif";}
-.MsoChpDefault
-	{mso-style-type:export-only;}
-.MsoPapDefault
-	{mso-style-type:export-only;
-	margin-bottom:10.0pt;
-	line-height:115%;}
-@page Section1
-	{size:8.5in 11.0in;
-	margin:1.0in 1.0in 1.0in 1.0in;}
-div.Section1
-	{page:Section1;}
--->
-</style>
-
-</head>
-
-<body lang=3DEN-US>
-
-<div class=3DSection1>
-
-<p class=3DMsoNoSpacing><span =
-style=3D'font-size:12.0pt;color:#002060;background:
-yellow;mso-highlight:yellow'>Hello,<o:p></o:p></span></p>
-
-<p class=3DMsoNoSpacing><span =
-style=3D'font-size:12.0pt;color:#002060;background:
-yellow;mso-highlight:yellow'><o:p>&nbsp;</o:p></span></p>
-
-<p class=3DMsoNoSpacing><span =
-style=3D'font-size:12.0pt;color:#002060;background:
-yellow;mso-highlight:yellow'>Your website could benefit from better AI =
-SEO and
-GEO optimization.<o:p></o:p></span></p>
-
-<p class=3DMsoNoSpacing><span =
-style=3D'font-size:12.0pt;color:#002060;background:
-yellow;mso-highlight:yellow'><o:p>&nbsp;</o:p></span></p>
-
-<p class=3DMsoNoSpacing><span =
-style=3D'font-size:12.0pt;color:#002060;background:
-yellow;mso-highlight:yellow'>May I share a quick audit report with =
-pricing
-details?<o:p></o:p></span></p>
-
-<p class=3DMsoNoSpacing><span =
-style=3D'font-size:12.0pt;color:#002060;background:
-yellow;mso-highlight:yellow'><o:p>&nbsp;</o:p></span></p>
-
-<p class=3DMsoNoSpacing><span =
-style=3D'font-size:12.0pt;color:#002060;background:
-yellow;mso-highlight:yellow'>Regards,<o:p></o:p></span></p>
-
-<p class=3DMsoNoSpacing><span =
-style=3D'font-size:12.0pt;color:#002060'>Sonam<span
-style=3D'background:yellow;mso-highlight:yellow'>,</span><o:p></o:p></spa=
-n></p>
-
-</div>
-
-</body>
-
-</html>
-
-------=_NextPart_000_0B14_01DD83ED.6FE0E380--
+> Two updates:
+> 
+> 1. Culprit commit in linux-firmware
+> 
+>    Last good: 3c11e660d3a8 ("linux-firmware: update firmware for MT7925
+>    WiFi device"), versions 20260813113015a / 20260813113118, in tag
+>    20261019.
+> 
+>    First bad: 5a3f625f2e9d ("linux-firmware: update firmware for MT7925
+>    WiFi device"), versions 20261016232915a / 20261016233029, first
+>    shipped in tag 20261124.
+> 
+>    The versions match exactly what the driver logs in the good and bad
+>    cases.
+> 
+> 2. The newer firmware in main (15110556531b, versions 20261126112940a /
+>    20261126113102, merged 2026-12-01, not tagged yet) is still broken.
+> 
+>    Tested on 7.3.6-arch1-2 by placing both files in /lib/firmware/updates
+>    (the driver logged Build Time 20261126112940a / 20261126113102):
+> 
+>    6 GHz, 6375 MHz, 160 MHz, signal -34 dBm:
+>      tx packets 33 / tx retries 196 / tx failed 14
+>      tx bitrate alternates between 6.0 and 216.1 MBit/s (EHT-MCS 2 NSS 1)
+>      no DHCP lease
+>    5 GHz, 5785 MHz, signal -31 dBm:
+>      tx bitrate 103.2 MBit/s 40MHz EHT-MCS 4 EHT-NSS 1
+>      tx packets 27 / tx retries 85 / tx failed 0
+> 
+>    The 5 GHz rate is slightly better than with 5a3f625f, but 6 GHz is
+>    still unusable.
+> 
+>    For comparison, same kernel and AP with 3c11e660:
+>      6 GHz: 2882.3 MBit/s 160MHz EHT-MCS 13 NSS 2, 222 tx / 12 retries / 0 failed
+> 
+> JB, Sean, Ryder, Shayne: could you please revert 5a3f625f in
+> linux-firmware until a firmware that works with current mainline is
+> available? Alternatively, let me know if there is a driver change for
+> 7.3.x that the new firmware needs. I am happy to test patches or new
+> firmware builds.
+> 
+> Thanks,
+> Cristian Pacheco
+> 
+> 
+> On Wed, Dec 2, 2026, at 4:34 AM, Thorsten Leemhuis wrote:
+>> On 12/1/26 04:09, Cristian wrote:>
+>>> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
+>>> MT7925 can no longer transmit reliably: on 6 GHz it associates and
+>>> completes the 4-way handshake but never gets an IP (almost every TX frame
+>>> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
+>>> heavy retries. Downgrading only the firmware fixes it on the same
+>>> kernels. The same new firmware works fine with the 6.18 LTS driver.
+>>
+>> Thx for the report. In case there is no reply here soon, please report
+>> and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+>> for a revert while  describing the problem, as this from what I should
+>> not happen, as explained in
+>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+>>
+>> Ciao, Thorsten
+>>> Hardware / software
+>>> -------------------
+>>>   Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W (1.15)
+>>>   Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
+>>>              [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
+>>>   Driver:    mt7925e
+>>>   Distro:    Arch Linux
+>>>   Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
+>>>   Regdomain: MX (6 GHz LPI, 12 dBm)
+>>>   AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and ch 85),
+>>>              WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
+>>>              (WiFi 6E and WiFi 7) work fine on the same APs.
+>>>
+>>> Firmware versions (as reported by the driver)
+>>> ---------------------------------------------
+>>>   linux-firmware 20261019 (good):
+>>>     HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
+>>>     WM Firmware Version: ____000000, Build Time: 20260813113118
+>>>   linux-firmware 20261124 (bad):
+>>>     HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
+>>>     WM Firmware Version: ____000000, Build Time: 20261016233029
+>>>
+>>>   Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
+>>>          mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
+>>>
+>>> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
+>>> -----------------------------------------------------------
+>>>   kernel           firmware   result
+>>>   7.3.5-arch1-1    20261019   OK
+>>>   7.3.5-arch1-1    20261124   BROKEN
+>>>   7.3.6-arch1-2    20261019   OK
+>>>   7.3.6-arch1-2    20261124   BROKEN
+>>>   6.18.65 (LTS)    20261124   OK
+>>>
+>>> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
+>>>   signal: -44 dBm
+>>>   tx packets: 21   tx retries: 210   tx failed: 15
+>>>   tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
+>>>   NetworkManager stuck in "getting IP configuration".
+>>>   Packet capture on wlan0: DHCP Discover/Request frames are sent,
+>>>   zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
+>>>
+>>> Broken case, 5 GHz (control, 5785 MHz):
+>>>   Association and DHCP succeed, but TX is degraded:
+>>>   7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
+>>>          rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
+>>>          tx packets 53 / tx retries 305 / tx failed 7
+>>>   7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
+>>>          tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
+>>>
+>>> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
+>>>   tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
+>>>   tx failed: 0, ping to gateway 0% loss, ~3 ms
+>>> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
+>>>   tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
+>>>   tx packets 45 / tx retries 29 / tx failed 0
+>>> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
+>>>   tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
+>>>
+>>> Since the receive side works and only TX is affected, and since the
+>>> 6.18 driver copes with the new firmware while the 7.3.x driver does not,
+>>> this looks like an incompatibility between the 20261124 firmware and the
+>>> mt7925 driver in recent mainline (possibly TX power / rate control,
+>>> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
+>>>
+>>> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
+>>> packet captures are available on request.
+>>>
+>>> #regzbot introduced: linux-firmware 20261019..20261124
+>>>
+>>> Thanks,
+>>> Cristian Pacheco
 
