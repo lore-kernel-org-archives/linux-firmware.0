@@ -1,207 +1,222 @@
 Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.30.226.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B49F606A322
-	for <linux-firmware@archiver.kernel.org>; Fri,  4 Dec 2026 15:09:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24DE9606A322
+	for <linux-firmware@archiver.kernel.org>; Fri,  4 Dec 2026 16:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U7YWLoPz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L8Xsl8cj
+	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=EmljTC8V;
+	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=F3Lvfwne
 Received: by smtp.kernel.org (Postfix)
-	id 4CA001F000C2; Fri,  4 Dec 2026 15:09:18 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+	id 1F8DF1F00A02; Fri,  4 Dec 2026 16:51:33 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
 ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
-	t=1796396958;
-	b=hy1akQOsX/4A1hG80DrZPqdubrnBNrElCyohxokEIhiSRzfsguydcfZCHf3xV/bqmo8Q
-	 hZYRoRHUamyHy4EglNmhAibSs0e9CQjWObYInrBlviidM1vvrVk5uH/35XIg7IMrxVWcI
-	 K8rTIXtvqCU25khTv/5+RzqpWSheSmoTnkyfpfBpnXR7kwbaF2zLpyFMw9y1K4SmkecLr
-	 0Nl9BAuLu+AW+N0UsMh4HpFcJ/Eq6npO/Qm3VR2LxYhdyjXESyd/k6alnrGKeoq1mRoRM
-	 Mxwp0WfDlYrP12U9qoI2UWEGGJJfoR0157Sth/tuSRFvien0D0ve01JdEvHMxyn3K1A==
+	t=1796403093;
+	b=3mBJZ1RQtyp39lJtyuvHSaA4pvq6HpcEfvZkLkuBnSWKcp089t6oI4mLV4EN32zMKr+4
+	 wYkjbdOY0OWE+exad/hvpYGYYQ5K8wenCpyGSbZfA/jnkXI1y1yvvZYdZJmWTeSrmE1yG
+	 fUyENmAkvTF7cZZz9HB7fYbWGW/UInUwhR/cRCuuKBJj8t4Zzd/65aHtTjpzhDRA+jS99
+	 Fi3QJkrnGTgcqC80jRW0QAOS5zVE3riFVxOpMr9OME0NXWRhFwHZN6vBGCePtVfGWMP8k
+	 ss/bz02TP5wsqdIvHcfqc1KqAI25KuH44Z8+Q96VRvab/WbL9Hx4BCg4o83mNxRi5Vw==
 ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796396958;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Ge3V7rFQ2AQF5j0YcoylKYnoyhsJ3v8HVxcAoVr3D/U=;
-	b=bUfeUeGvbe4FCCW1mM7xLWr+k6dj+h+HTOVUJFbH8vppCRlJziob5PjMuGs3CM3gyPKm
-	 hb69wnoDnyEeQhwheXB5zKlYjyaCy64z8IQLqaTB7PGM+xOuR5IwF87fn+Uz/86Hkkko5
-	 Mit9SbXA2NfLjrj1uXI2ETEregQEQ1/dlU3+qWqJIZIlPZ4Mayabrx1QlzIMpb5rrD4BX
-	 yXsjM+ITkET+tKJO12lF+MNLLZ0b5tJSGbvJpthxwlvC8s7Eo11qM66ciu+7P7C6hrmGo
-	 cqRhg+34qKRj+tzQoDX3ivSxmfIY+LHfpUj+39N4yM199R42ynfG47KwfwIHG4cWlzw==
+	c=relaxed/relaxed; t=1796403093;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Content-Language:To:Cc:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Reason;
+	bh=3ngxAR7Qk3FrFRVXnLEXBTskA80ozZbcoW3CjjkITmk=;
+	b=PXTc4Cu/w79NI3FGdsQVQA45VdPiwnulkjb7lcv/7mxZMb6d4y4IOBfgK6QG1q86ihSO
+	 W29akfgfMHOTixFsEHOQVvkMHQ43lk558fnobd+xT9gF5iePWnRQ3Tp0yNURIugq+u8L/
+	 +1wcXXo8VcyMKpzKYWWPk/0i/VRY5QCtje/sfoaO86Qmgsp3AJ7sabnU2LBTvbgdJ88r3
+	 rO1cI8hqION6cnEDenpGB3Fjoabls8y18U1oSeil1uM0/O/6CNR/gRZMkHi8klN7/r1mA
+	 hzHste4w+DjQN1dDvfPpYm24Dl6QAznytc11+k7ADQfZKmuN9M14FmY/gasGwmG9idA==
 ARC-Authentication-Results: i=2; smtp.kernel.org; 
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U7YWLoPz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L8Xsl8cj;
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=EmljTC8V;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=F3Lvfwne;
+	dmarc=pass header.from=opensource.cirrus.com;
+	spf=pass smtp.mailfrom=opensource.cirrus.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 839BC1F00897
-	for <linux-firmware@kernel.org>; Fri,  4 Dec 2026 15:09:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 44DAF1F00936
+	for <linux-firmware@kernel.org>; Fri,  4 Dec 2026 16:51:32 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U7YWLoPz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L8Xsl8cj
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 839BC1F00897
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4ERrma1415736
-	for <linux-firmware@kernel.org>; Fri, 4 Dec 2026 15:09:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=Ge3V7rFQ2AQF5j0YcoylKYno
-	yhsJ3v8HVxcAoVr3D/U=; b=U7YWLoPzyF+nNVr53qogIejRcnfWtw4bYUzcaCJO
-	MdqugO5hnj9hdegoYhAjvCNXkLG/4ZZMWUyPmrHi2OumBzxUtmEY6irkCS5DCpmK
-	C7FXarNzdI0/JCDOyZXjNEOyCmeuC9SvVK3Aa8xtWQBCXTsR4v76XDSN4XXUQzmx
-	g/MWlFj/7YQrVnx96Q0fcl2fVebTzTuEJ0SbXWl/FLpcdeeMSUftc8yTrpd8gwi0
-	RJ5G7D8myEYlb+hxydKx2srrZo8AYBNY83oOhS2iJPmVbjepiEaHWke5VxN8XsfU
-	Xu4EYkLyapzCAfYqB1ho0iikQYmhuCNtAGIrRcYnnIMPyg==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7r1qwu-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-firmware@kernel.org>; Fri, 04 Dec 2026 15:09:16 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd652c0385bso660854a12.2
-        for <linux-firmware@kernel.org>; Fri, 04 Dec 2026 07:09:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796396956; cv=none;
-        d=google.com; s=arc-20260327;
-        b=R8mvf48YXhNLacZDlGo7S9ZzvNSSIt0wRyguzJ4/DmDJU35A/gvjtqI2EZs808OF+Z
-         HY4alwVAi4HiM4evkJetPFSwipY+Zz6/Sfv8Ax2iZ6JJj/Az0SggGBOi4Y5oDVDK2y7U
-         vcB/nR9D6TMLXvmcy2ybZXxIWC9odSqjDwyPVz9hCqnP4xITDkUJYtmzcdHYL37tgF+3
-         cG6eonGgDVHVP3wzkjjz86jGDQAUJ3jZkxmhXyhEqyHZwuRgnwxpJgICycWrWhO2sIz+
-         EoT39bCijLhAR/Ls6TwBnUCQ0DOtgh/gHUAOhmSqKRhnUhT8Adfx8X9JOrOgV+TKBAyB
-         /dhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Ge3V7rFQ2AQF5j0YcoylKYnoyhsJ3v8HVxcAoVr3D/U=;
-        fh=mTuHEZJtwd36s0MeY5WPDZEtVWpvoyeasJZp8A2xdyk=;
-        b=HZk/jc002Ol+CcroOkizk3wYXFWhuwMgzkD+XSGd9oJFNRztk+izevdfiPIXzYSRYW
-         k7ZpWAY9jFtvAMmuJtJW5H8I8Xdpojqf5Ede5KHOMdLuOxPgGQtIQv6ilJgYQGYPNY9t
-         t7Iz+dQj/xF6ABq5pWE3a2YQxcwB0qa0hyISlH2cHOacAwoZL1+cdxG8U1xFIlRYk49l
-         vKf1kldnEKWFGamQusW9hYoleZaJ1slPj03CJ3TJxanDioxUgFrGzm4a89QT611ObyNZ
-         uXH7niIlHIpmnRw3th9oTdoaLRJnXu81ya43Xkq1t0Vz1TA1bhjnR9fWA/EsDCArvrbn
-         YJbQ==;
-        darn=kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=EmljTC8V;
+	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=F3Lvfwne
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 44DAF1F00936
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
+Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
+	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4GUgVF1695830
+	for <linux-firmware@kernel.org>; Fri, 4 Dec 2026 10:51:25 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=PODMain02222019; bh=3ngxAR7Qk3FrFRVX
+	nLEXBTskA80ozZbcoW3CjjkITmk=; b=EmljTC8Vsdacc0GDvqcJ+GBSLWPU8lE+
+	//bc8IBTL5/DO43AHNLWkSbfTnhFnzoKlYMrmZ40rWHA4iOznqspSD8CDeuWTe7I
+	Z595XXh8FA1TUnPtkOT7i+jiWIK0jt+rgJAz0IyJDR/eM/Ye46E165cS8wI+/Wps
+	QLSz7otombX9IPgK8Lf1YE0SOHJ0UMQoYkNc3feSgt2KBVMz1Sk/IPlWsOAyE/0Z
+	PCb/mQUdNqhhRZC+tOAVaZ3IOSpuZsDp5m1jBYaD0tT91Tegi5I1lZJLkA8E997V
+	XQgHM5NRDOXXD9kQTGqE3PX6/rJ1oADKQxjdKvuT8BRGAnzu+7L8xQ==
+Received: from bl2pr02cu003.outbound.protection.outlook.com (mail-eastusazon11021079.outbound.protection.outlook.com [52.101.52.79])
+	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jbq8s0ugm-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <linux-firmware@kernel.org>; Fri, 04 Dec 2026 10:51:25 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LNav/BjfMT0RvyVSbeW8gjQfy+m5HrYm1rJeBdv339+5l7ssroatznCYXpHADMu/GA6tEFoSF6LAtZHThO3TUErK2NPGUyFAc81FS7yuMdph7XNxsyEx6ZcdpIC/g+k3CMyu86/wZcFnLrtm8JLuM6ElG5XIVex0LGWnrPb5+0rP1ftcozjoyv7+i7YLdcOWgLkJPbrSiZo+tQLnR++S2gB1i1dSNbso9zQNDjliSHbBAwXBS7t3fuOXdPGuZ6PWS3rys328Tge9+Jp0aNALHVq2imzORDM15X8VYw5px/ctJ7qmXzcKCU8W/WPEEsLMFI9F87E+vjwGC+xGu7g5Lw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3ngxAR7Qk3FrFRVXnLEXBTskA80ozZbcoW3CjjkITmk=;
+ b=bonuIUvCOPsCuYZ2q7N5rakcSzT9PWo6ZMq1CGnAGOD0a+XbifVsdx+jYjXG1c6FIlHs4L2rvLUYaqDUd5tJiPCR6ds3RANpbZcdQAOT+OlG6yJWM/+LZHiL78VugH6JuRyE62vyJ+WjGiMq/or2bFBqcYtkP5LBfwIlIIXBbkBrIkSDFY4+a7DiK+h+iNETx/KGqYXoiZlcCZ3XlU0H8kpGsi2hrdVRI/gbsFrYDaU0hXYCuylAiPujGQz9gNhya9xdxpXrXPydzKfODoOa08tbrnucyTbdSkvMXK++0gXJHhV3GLelw5kplPZBMUTmGO3kghiDy6YqgCb/8OKKww==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 84.19.233.75) smtp.rcpttodomain=cirrus.com
+ smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=opensource.cirrus.com; dkim=none (message not
+ signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796396956; x=1797001756; darn=kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ge3V7rFQ2AQF5j0YcoylKYnoyhsJ3v8HVxcAoVr3D/U=;
-        b=L8Xsl8cjFrtn4nmp+7zMtYfSuqcnZpZDaCF+pwLO2w+ikBgO3mmEAAtxEidlABr7wY
-         q+bQ5r0LpHxifdLkta4IpmoEgwQWUXba7Yf9ldLMSp4Tj/+us0UF6lJYEeV/Mw3+CFx3
-         5Pg2DT33NolDIFT21TFPyN79oTv97rlpy1QHDzrze6UMl4Y6xySIQBVA+CkzOeHMfpQu
-         iV9frPoxcwl2v4P0eqNRfNeAgF0esV+UysCqojM7AcSaVO/Qb1Nd+gp43l5oGTAmAU/s
-         /YDJezGDFEqCnDtIrQObDri3BIwSS2cgxpa3AXaqeY3But0EmFWrOogW7ixcocLgAvn6
-         wuCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796396956; x=1797001756;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ge3V7rFQ2AQF5j0YcoylKYnoyhsJ3v8HVxcAoVr3D/U=;
-        b=JachjmlINYAx/HbP2hAGBqUT0DZ/dduqsZTxZylpaskk6T0W0x9kAdM0PtDp1+lUjC
-         lv8mqDXllpsuT7y9S6ZmYk473992K1pSz504ymOJ8LZf1ebUf+ybJN6ohyiupdYVnYEZ
-         JZNkRG8pkqrKuvmIs+wb5JeMNKTpvEMSbetSoIjDl0GNm/PsBZ5pI+2gYa8pl10JqtQq
-         yUW4bP0MmbnC1fcq5edvlBu5YJAVOB9sik8C1PlEWmSvjLc92V+B/34QCIaWrieoD0Ug
-         wCwqO2NnH5Z4l9q2E+J1suON8WnL106hcwmGRBTxlOLQFwd69wqA2KNKM2sDBe3CRKMb
-         yGEg==
-X-Gm-Message-State: AB4q+uHSbOGQmkxy97M0S8Zf5XAP28nGavswrs36C4APKL/NG7p3c/30
-	xmDBCAPMStjmViPCABcWFpot5lI6gEDr0YZARnN4/0jYWkAcLvQB88LmaYZKdMPqK13q9bGvnOQ
-	X9CA3JLlWL1E8DNRld/rlNAgDygkEL3RzIH9fERP0bFCQMTrtqCdn1D1nBwqi7+5MFmXTp8kqpg
-	qCOjHSp8ekQaGm8SFdQlDRM/pj+HCZu3ImTxjAig==
-X-Gm-Gg: AZFdTZfNmmUg0Qs18vqensJNbkmebXabTY5ykCBC2Nkh4zZsubHDqhPJaZGJU/6cXZY
-	zAUGy9H1aOAiy5TRBahMAIldm7os0uNTa5ZyFhF2m+IcmuVC79KIfTNHlp8Mx4ZALkmkM4tmwPZ
-	X/7WsBU5mlx0VWOWfYhXkgPvsnRd9XaO8b4CzfIOile75Ad701gynTW6p9F++gY/q9vewPBn9YZ
-	toI3O7IAhawscS/
-X-Received: by 2002:a17:902:f706:b0:2ef:dc42:10a9 with SMTP id d9443c01a7336-2f1b9ffd187mr21204245ad.7.1796396955892;
-        Fri, 04 Dec 2026 07:09:15 -0800 (PST)
-X-Received: by 2002:a17:902:f706:b0:2ef:dc42:10a9 with SMTP id
- d9443c01a7336-2f1b9ffd187mr21203935ad.7.1796396955296; Fri, 04 Dec 2026
- 07:09:15 -0800 (PST)
+ d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3ngxAR7Qk3FrFRVXnLEXBTskA80ozZbcoW3CjjkITmk=;
+ b=F3LvfwnesyHikqVTJQePzjxO8jTTsEa9Cg+Gt48M14WwSk6tqmUMS6VbDbp2MXnUtn7WfsUy1LexwiZewHAxzzu/CG9Nqu4Bo73sZ1pGXZrLosG5sw9BpbqFd1pFhsCKU6Nf73D9rjLAaUjvyMAdEMlsIHyP/jDNDS8FpFUkdkM=
+Received: from DM6PR05CA0055.namprd05.prod.outlook.com (2603:10b6:5:335::24)
+ by DSBPR19MB672698.namprd19.prod.outlook.com (2603:10b6:8:b08::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 16:51:18 +0000
+Received: from CH7PEPF0000001C.namprd21.prod.outlook.com
+ (2603:10b6:5:335:cafe::56) by DM6PR05CA0055.outlook.office365.com
+ (2603:10b6:5:335::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.7 via Frontend Transport; Fri, 4
+ Dec 2026 16:51:18 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
+ not signed) header.d=none;dmarc=fail action=oreject
+ header.from=opensource.cirrus.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
+Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
+ CH7PEPF0000001C.mail.protection.outlook.com (10.167.244.171) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.0
+ via Frontend Transport; Fri, 4 Dec 2026 16:51:17 +0000
+Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id A4144406540;
+	Fri,  4 Dec 2026 16:51:16 +0000 (UTC)
+Received: from [198.61.68.159] (LONNCK4V044.ad.cirrus.com [198.61.68.159])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 8817D82026C;
+	Fri,  4 Dec 2026 16:51:16 +0000 (UTC)
+Message-ID: <3869d71c-d071-4186-b75c-bad398338679@opensource.cirrus.com>
+Date: Fri, 4 Dec 2026 16:51:16 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <5fa8884a-7458-42ad-872f-2cf221384c83@oss.qualcomm.com>
-In-Reply-To: <5fa8884a-7458-42ad-872f-2cf221384c83@oss.qualcomm.com>
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Fri, 4 Dec 2026 17:09:03 +0200
-X-Gm-Features: Aa3M54q72woGxWrKrcTxp6_4FGr8tT8xnbTSEMYDqGzdNkGHbsIIBa3mB5DxbvY
-Message-ID: <CAO9ioeV5fFSiwwGqE3JCxffj3PzuybpEfpBxx8thXJ+0=awVOA@mail.gmail.com>
-Subject: Re: qcom: update ADSP1 firmware for nord platform
-To: Saddam Patan <saddam.patan@oss.qualcomm.com>
-Cc: linux-firmware@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2MCBTYWx0ZWRfX0dECqxVvuXWk
- /FvcFDKt9zjV5cKNkRnLpCMiYkg3HEpI0ipMvzNuFEi+VB4d0eOA+H7zg+fIDZ/vHBtpBAPd/O5
- +6VLIyDbpoyv77+UD3cTCjGgPnStyD0=
-X-Authority-Analysis: v=2.4 cv=bIaDs/+Z c=1 sm=1 tr=0 ts=6b12d79c cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=DJpcGTmdVt4CTyJn9g5Z:22 a=qC_FGOx9AAAA:8 a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8
- a=TixSEbLY7sKKY9tMPYoA:9 a=QEXdDO2ut3YA:10 a=3WC7DwWrALyhR5TkjVHa:22
- a=fsdK_YakeE02zTmptMdW:22
-X-Proofpoint-ORIG-GUID: X5rjzJjmFV7CmWrpCyD4cls4s_cKCNH5
-X-Proofpoint-GUID: X5rjzJjmFV7CmWrpCyD4cls4s_cKCNH5
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2MCBTYWx0ZWRfX4AfERWbJ4AV0
- abEAPHzWi92Hfc+0uEoorKvPl+3ugD7QrwVF/FPrbqiX8RyKWE/gr8ebtsdOfcq0scqoTm2Xstw
- mVbttAIIQ2Y9Er0qQK7Hogx+Pn04Jx2lR12zqH2twv6JCEKhJHmJAbDJdC12K3suPBR+RDJ/mUC
- fjhaLpvTMMyvx+k8+ZinuKemHxaySlo/AhjtWG2RM/pcTy5WUT+VyRuU2Uyu/GMVrwHzj7Pvd8u
- yeq0+Xqoc0cv8CDt2qJ335FxDTnCxllXDjsgQPff9Rl5WXeySBPzDxTN5Tc0lzIs+K2U2PayBdG
- V5P/4dtuWpA2Fw5dkxglKdoeHBb7RWgQ5oKQhkRe90+NHMddPfm2Bh08nKtNCxCqWPLtq+cQEOi
- OvOeZiUcmiAEy00PGLbE+vbiKBxzZLMNJnPyt5+A4lCYS5hKFrYxfWYphvAiU/G2g0XOBgIuK6F
- GELYBSLaIyKK4talBAw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 adultscore=0 priorityscore=1501 bulkscore=0
- impostorscore=0 malwarescore=0 clxscore=1015 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040060
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PULL_REQUEST,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: linux-firmware@kernel.org
+Cc: patches@opensource.cirrus.com
+From: Stefan Binding <sbinding@opensource.cirrus.com>
+Subject: [PULL v1 linux-firmware] Add CS35L41 firmware support for Lenovo
+ Legion 7i 16IAX7
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH7PEPF0000001C:EE_|DSBPR19MB672698:EE_
+X-MS-Office365-Filtering-Correlation-Id: ec1b05ae-a3c5-4bd8-62c3-08df5226d107
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|36860700016|61400799027|23010399003|376014|11063799006|261009223027099003|18002099003|16102099003|56012099006|10067099003|260925022911599003|260925021311599003|260925021911599003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	irwQ0+0r5Yk1IfV8tTJCO8ehJX8Y3APxsRrxPewgMhnuiWsZuDFW0cti22BXy64oRzBoq6ZwYhvgGvqw+O6ckhoUD2gQ5s2E4c7iTdroiWG/ahBEid2z/n3PR45O3OPTJkSvEppK5jGCtJI0KaagJjoe45KRYQ+F/E7u9zCWRrJQlhG8K581z+rvx2jw8qdU4HgL/fTGf07sN5iJeaHtYGrRr1AuTTuBbBVhi2PQTtLmxuJo9kZEfBhjoPMMVUoj3IJcL+G/iL0Gd1UVKN82xuEetVxtXySYVzgenU/7tA3otra3ydJ4MSxZ8ohrU5j4td7kFO5y6RTsLYvrmKDfIiR2nlUoqx+8CSVigRb2A2A2GsAycKvN/zEkJJMRtph40m7JKEAID3p5ic8ulC0GL4ha1GnWEl1qpebBw1dQeIYsto/9Px1FlVT8EZYuzsvIzIF+Pr9RumC6eAwQmqAtWtbx4uJ2AnoPYLAnQ4ZNzQS0lvI5D1K1AHEhMUdKfJpuqc/2aqiAVytWDG9oByh3RdQtDnT0xr1c+mzhjgbfqVmp+aDQ4FZDLOAXQi4PYhlUxEg3rLOKJ+Go8hxoSSyvHsdPNE+/tsH4XikWmIByx/f0kWAvGUmSNi0EbTFT8DQpp+DpQ4vkNqOKugwyAl+Z8EYAa1pDuhaayfZ8fwdofd91rGLYO+tAz1O4mBxIlbDoPLi8eGr2ZSb7by2NeCkSyw==
+X-Forefront-Antispam-Report:
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(61400799027)(23010399003)(376014)(11063799006)(261009223027099003)(18002099003)(16102099003)(56012099006)(10067099003)(260925022911599003)(260925021311599003)(260925021911599003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	o/az/Mdmwg2Jdp6/+EbEUtR+XFyzYmKSUvWdQsBC0Wxq/PBjjncSAY9EGl3Ux+Sqj9mk8B1JpWvFQlE+uzcokMvYdMlrpQrDlaL6bnZt2Jh2FRpQrTXgh8ah/0SEqHtDXhZqXTePTo0U0ygUngFjs5UtphjhNknV5OgKojjI9oaeO96M7tJzunf2E+MABxVveP+wluX32yR9ip3cGRCgeurXjmojfAXbD37TSKJ1ppY3X54qGiEdLGghJ0e7JyRuiljfUgSNtcm6fYtkPsyx6KDkcNd6RpLcGLMzO6eZ7m2qwkDaTfrWgHoWJX4jjNMmoU031qIS0RjZkrW6HnGZBjD+KL/R28gDdkgDMDiufhRoYJdg/u4Rwo1lkkjqHKURBoKgvjlNqTEaVY1ShgfulsdlyCO18Tp6Of8DAXVW1y/Qhoc3cYI8ECuo9UsWYUeO
+X-Exchange-RoutingPolicyChecked:
+	cWdR0JFNTxwOuDf8hKAh//vLpXacWaL+ISHIFpuUSufABXLn1/YAOMNu18mG48Dx76zW3VRwCLECzPp+olG/tHyFGqzgp0EtVubEKpW/1jqm6lNhym2wdJOFR1HE5LQpKEX7odfxfFuvo6n7EzANArn1bDQ5yW4To/RganqZ49HSD6PBeTWjPTtpnPYBn+jLHDW36rWIPuHJA8a2O6LVkfAqJwUuZL12NiuiAEIK8D1PDVFjr+fZgsxPmK/WKlojbrpRfZai/AoJv0c4AOI00RmKDxWV3ipIvG0gEpK5DJPAxx1ACBBC46bDhWJoFyjaiiJYG0G3vyeSItZjCnrE8w==
+X-OriginatorOrg: opensource.cirrus.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:51:17.6735
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ec1b05ae-a3c5-4bd8-62c3-08df5226d107
+X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-CH7PEPF0000001C.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSBPR19MB672698
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2NiBTYWx0ZWRfX+yZsOHeWc1sT
+ aZdjFN22mlBGcRSMv/BxdgAHRxDNYZEHldmwmzwuSMvIylPfve2txVBbmz1pvsCEHgf+9KuwNkN
+ KuG4WYp7cCqBUB/DYQFZ7IZToCNxc7Ckp0vK17KCkXQ9jFWFu5kmCsTXhaCuiDTW+VnTJqyGh0u
+ tjRcn4qMDywgn2bVL83+vEeJ/XoIopNJG0EZuKRdhs+mEUPlNWcACJp4Wbh6IQd795CJgLrPi6M
+ bfTBzLEs14uf3/C5G1yzpzyOaHH06++zJYB7Pf+mANPTqZd8ahNQPh5U2Y/fIOLgclsRjcgmtVI
+ MRz+h8Seq0jlNeLi+Zy4lvx+f2xwNhHv+s9j/6/m9jOkV9N55USSXKAE4rpXpNCW1Fu1YeX8WYJ
+ FGNVy/rFL/F5rrjWT6mRJnkbe/POtB6rI4qZz84E2fj/HmcXg9clUF0ENpA/NuvL3Ns4EP9m87Q
+ BU7dvIwf0Io6nRa7y1Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2NiBTYWx0ZWRfX2lBSK7e+liN9
+ 2inYLt38Ar9Fz3PiLiHUi2FyYiksW+QnJR/3253aQjoM14Ppy1Fj3GpKzORWe+QCH3oPjUBrmuY
+ 3EKZUcHEVwdTOcQ7PaCTL+au+XUw42w=
+X-Authority-Analysis: v=2.4 cv=Y79tIReN c=1 sm=1 tr=0 ts=6b12ef8d cx=c_pps
+ a=Lzux+ftsp8NJ2nFuhgYiNA==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
+ a=NEAV23lmAAAA:8 a=ne4xcSZZHhboVgbUTs8A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: Rytayx10vVjzymbSWFrrI8ib3zsr-XPf
+X-Proofpoint-GUID: Rytayx10vVjzymbSWFrrI8ib3zsr-XPf
+X-Proofpoint-Spam-Reason: safe
+X-Spam-Status: No, score=-19.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026 at 14:16, Saddam Patan <saddam.patan@oss.qualcomm.com> wrote:
->
-> The following changes since commit 90da71ea71c46ec8c503e6a523008c7430ca5d1a:
->
->    Merge branch 'qat_4xxx' into 'main' (2026-12-03 04:25:02 +0000)
->
-> are available in the Git repository at:
->
->    https://git.codelinaro.org/clo/linux-kernel/linux-firmware.git
-> dsp-fw-nordadsp1new
->
-> for you to fetch changes up to 4fc48c9a3e8ed789eb05303bb7a479ae755a2c5f:
->
->    qcom: update ADSP1 firmware for nord platform (2026-12-03 12:27:08 +0530)
+Hi,
 
-Merged and pushed out:
+We would like to add firmware files for Cirrus Logic Smart Amp CS35L41 for Lenovo Legion 7i 16IAX7.
 
-https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1427
+Thanks,
+Stefan
 
->
-> ----------------------------------------------------------------
-> Saddam Patan (1):
->        qcom: update ADSP1 firmware for nord platform
->
->   qcom/nord/adsp1.mbn     | Bin 3470272 -> 3482560 bytes
->   qcom/nord/adsp1_dtb.mbn | Bin 73728 -> 73728 bytes
->   2 files changed, 0 insertions(+), 0 deletions(-)
+The following changes since commit e08b01ffbcfea57ec1ce97ed20f11520cc09a906:
 
+  Merge branch 'robot/patch-0-1796367971' into 'main' (2026-12-04 07:09:06 +0000)
 
+are available in the Git repository at:
 
--- 
-With best wishes
-Dmitry
+  https://github.com/CirrusLogic/linux-firmware/ 20261204-cs35l41
+
+for you to fetch changes up to 5a6f1f8e8ca7558fc99fa240b58cbb0dd79b94c5:
+
+  cirrus: cs35l41: Add firmware and tuning for Lenovo Legion 7i 16IAX7 (2026-12-04 16:46:29 +0000)
+
+----------------------------------------------------------------
+Stefan Binding (1):
+      cirrus: cs35l41: Add firmware and tuning for Lenovo Legion 7i 16IAX7
+
+ WHENCE                                       |   3 +++
+ cirrus/cs35l41-dsp1-spk-prot-17aa3874-l0.bin | Bin 0 -> 4660 bytes
+ cirrus/cs35l41-dsp1-spk-prot-17aa3874-r0.bin | Bin 0 -> 4664 bytes
+ 3 files changed, 3 insertions(+)
+ create mode 100644 cirrus/cs35l41-dsp1-spk-prot-17aa3874-l0.bin
+ create mode 100644 cirrus/cs35l41-dsp1-spk-prot-17aa3874-r0.bin
+
