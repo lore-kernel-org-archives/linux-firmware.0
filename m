@@ -2,349 +2,209 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EEE9606A32C
-	for <linux-firmware@archiver.kernel.org>; Fri,  4 Dec 2026 18:17:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CDA3606A322
+	for <linux-firmware@archiver.kernel.org>; Sat,  5 Dec 2026 07:48:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=XU8iH6fq;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zmYySDou
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Giac8JNp
 Received: by smtp.kernel.org (Postfix)
-	id 1D0751F00A14; Fri,  4 Dec 2026 18:17:38 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+	id 276B81F00936; Sat,  5 Dec 2026 07:48:57 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=34.2.86.21
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796408258;
-	b=z3aC/5Gs2iFqqFsmqFgszkKTRTvgjIRsfrL6wWX7/3cOBrbo6mKuvy4e4hOJVtbQRkQh
-	 iLwTemfjs3lmqcfER36WH+P4G9aPOPliLCCzBqxheY1QZDdLs9RW+jnCVZZKIelkcvH3A
-	 xF3Giu87pD5ILs3VruVRMci5wsEowC6Y45C6mmWvu4jzI3Zc08zs2j88X9LeAOoX+Ic3e
-	 4Qw9BM+vpl145ofcKS7CPcaIHwU0ATBz1Fk2jpLaM3/+ZtHGQ/m+KBawZ432xNlWIgXEb
-	 duvcAyM/vfxwCj6u5MCN8sIfWJQkn6CpURxGfSPzJiZtqQiUZ1abQrFpQGZCkaljhtA==
+	t=1796456937;
+	b=0gLmSQ9VbzHObrXBgGeb5a+T+EUuCzfGyCw2L6GP295OlB0DwK1goXDN780/2Su/yo6L
+	 3N7dVEm910TL0k8n5Xlejk5QdN27jlVHqjkLh8n9i/HJlf32Cjn9A7pjJ8diGaqfBvIZD
+	 Ac78iBaq4NDgTHvLjeKmYMYNKV5nUk1xeMhwER0hw3gRwWiovo7kByxzf6qAuhnHaRqLe
+	 u7vP6Qy7DDmJnR7hFRnvothsjqzqI6ke63R/UZ4rkfHks8xdSxGBhUyHrscBfQgIDjlfE
+	 mE5Hib2IbfvqwnAy8YKF7vnCDXX5oCE65EtFUBsx3uov8ixZQQYC4tQWWbtq/x1zmzQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796408258;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=UFTcFJyb3GaN9snWenITyeSa+YOdE8wMP2bz64KFnNM=;
-	b=gzXLTcPV9v7OnvAr+KZSvoTKbIaZ6DdUk0q17BeBDCKPHQ0zCLvb62uKmKDAYFlOE2R1
-	 pkIE2wjpKtbPAcV0oRcD7IqPkWWev8aqzl4MhKTQw08kq/Pm1xzr6TD4RWWGcUFTurNW2
-	 Hd9OZCVA9sVuhHefm7SFT7aizWXnUCuFkHTiy5XENqAVc6Y7OuPDflvy8k/K/ydA4KjXm
-	 9FB2JyEA+aUTF1QSPgVErrzxpw0ybpkXPtx8KUguy8KGs9acAI9i/hR2iDVP55HMO7tHM
-	 QEIyQ8Y0dQXygikWiyYujG5u1yoGWtwfUSLsCcb8QmC0eYnVy55fRzGGyvItvHjIsMA==
+	c=relaxed/relaxed; t=1796456937;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Date:From:To:Cc:Message-ID:References:Subject:
+	 MIME-Version:Content-Type:X-Mailer;
+	bh=GVrj1BPzbU+aoKHHskPZzU/0oVUyPcfbmHzTLKoh2pM=;
+	b=RdqIAElpxZ025N5LJTumR0F6zoKWqQUJoQkgXIa0aLozztMcMlHAj7D/LDUIA1yf2b7t
+	 Gysjfr2rztWto5r0tSXdodxjqPuWzwoRxkrQH5da1Arx2t/tqKjJIIu+uVIef/FAFP0K4
+	 Mq9GoDqoy+2MJ1sfzN40HnAF5WWxqbNPJYiX0OsXnlaYvY73LYHksWyYkkmltiVdCP5Ms
+	 fA2mYWEGca/HyQpTsNE9tTnvkMRuHmP4DchH8vJrafm5BQqQ6f1+GXk5l1SQe8kv340w8
+	 Ff06TeBhh1zfHc4Kwy+dx3moUM+WoALApIpHqTEk7QBsHMQUF9MqFwEr99X53Lr2oZg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=XU8iH6fq;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zmYySDou;
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Giac8JNp;
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	arc=none smtp.remote-ip=34.2.86.21
+Received: from sonic.asd.mail.yahoo.com (sonic-euwe4-0022.asd.mail.yahoo.com [34.2.86.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D3ABA1F0093B
-	for <linux-firmware@kernel.org>; Fri,  4 Dec 2026 18:17:28 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2FD091F0092B
+	for <linux-firmware@kernel.org>; Sat,  5 Dec 2026 07:48:55 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=XU8iH6fq;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zmYySDou
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org D3ABA1F0093B
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=fastmail.com
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfout.phl.internal (Postfix) with ESMTP id 0EC18EC0128
-	for <linux-firmware@kernel.org>; Fri,  4 Dec 2026 13:17:28 -0500 (EST)
-Received: from phl-imap-03 ([10.202.2.93])
-  by phl-compute-08.internal (MEProxy); Fri, 04 Dec 2026 13:17:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796408248;
-	 x=1796494648; bh=UFTcFJyb3GaN9snWenITyeSa+YOdE8wMP2bz64KFnNM=; b=
-	XU8iH6fqnuJyAoBfrl92fBJANSMZmDMWzxjWfua1AWfVVyVhVQyKTKMiEz5NE5Ig
-	dfixHXr2D47s4kIjNkkRHdBtUuBMDJ670ElfBTJvvGU+hPffauL6jjTZzr+sAfVT
-	ue3XGQ7OjrjqHNhVsjb0u6kqbcZxT6gB/IFzuv/N8tgBqPZf0zj3/5zehk8BzgvL
-	jMLoLRJ55VmiJDAUDrjff+/nMcPyUAhQxENdKjZXX6S3bf9lDgYfbXAM+1G1akju
-	QEuLthw270MKmD7LfZi9Q6zPyLyLsdN5AKfNLyQXmUya9Y3ZlDDyEAWuFzra/978
-	R2pJbCRp/tbSQCPitZa4Gg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796408248; x=
-	1796494648; bh=UFTcFJyb3GaN9snWenITyeSa+YOdE8wMP2bz64KFnNM=; b=z
-	mYySDouIs1Bhf47B8s4ZpPgV0yfaDEv+MdhR4FK5QZWg6tfqZ4jdPBxCRCR6urqe
-	dWWd2kgt4iRY9Qz5WlpWLWljijDQAuGci2HDR4VkYQu/NrOShzu45sqI4X5x9B5p
-	kq9SrxzXnZm/BgGxKJ2b2vW7jdtXzf33WD93jShQZ0s2deUdX78ATgiNXGaud1cC
-	2cbn2szRWSRR633wqL8B+Lnb11ydTDzJ/0OMiE5bxg/jcBzOAALxTYQNLV748sbE
-	cPzm/qBhZEL+7yzh07Q0bmqT08y2NgCKDCP9CX7IdhPvN7pOxDrZg2+BRAS/7ThO
-	m0t9kAU/eWaSeLycUaj3Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796408248; d=fastmail.com;
-	mf=PGNyaXN0aWFucGFjaGVjb0BmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LWZpcm13YXJlQGtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:cppdmpk5qBWFH9lhOe7vD3wkqaCTq4pY5E2ekHOXDASEjQU
-	zHr3E4Q41xvZBWZ9b1xccLoI/eO12xJIPhTSg4t/IOmkmgYE5HcaZYYSL1bKktUG
-	xyID/nkBJP0Ap/gr9soApxDhspaC0fYp1yFifxLOJp9K97DdjKaNf1ZaqW5SZKMU
-	oirk+q4J+2/msnZ4faT+l6XOIQRLyY36Y4sf4ENlOZv+oMvkBzJDsZ16fQlQ+Q29
-	nCq+W6YFTNu/bNak3FozVfDbs/P3Kol49pIIhW6AEy5mSxHTwfqFmNF9CKaverk8
-	9l2CFCadB5fwhCPrLDmalFBXAkMIeiur2ISxO/g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:qraVjavDd9DOpCLB3/Pq4t05Y63IZAkUEpQyJqgh4yw=:SBoIBZ/+Us/LwdM1e523Yh9cTgd4I/xoOCKZE+UUlrI=;
-X-ME-Sender: <xms:tgMTa9QS8fSno3yHXX4J31NWlXLU9xZLUGqD2Yy_4LjNYbXstDe-9Q>
-    <xme:tgMTaxlQjvDxiSzHsrYzWQw-oQJexjG28_g1EngOM5O4NW5QviOXCuY78OtAJAEU8
-    dBrOOOVWGp963QlCI781VsY_HDrp5qUShcI56WYJPt8ORmkjag7XdYS>
-X-ME-Proxy-Cause: dmFkZTG4Bgp/P9AWSo3JhMvpIs8N3q8ta+nVDkmLRFJjPWr4113UDmCcMDnb5u+qn1Mlhh
-    OoOy1Z4mhOFlWvVh2QqMu8WvjwIRGKierzCxubttfBHBCSrRobOYBzJrC/WTBpWCYipbu1
-    h4wudXADQcms+Wc0PSAlLPEmoNZmqs1wboDuHufOYFNgKuZgAiSs4FDyLWKDs9AvK2NuFy
-    NEwnZqdoC1o+kBQTqBt8ZA6V3wer+F0YArIK+75zTgmo64dZO2zXj9qioCdEfKu5AAl5+b
-    VN52Uvmum6MJZ0wGxgZXF2C5EJBdgR+6Dyh/UEnfWhl9YP/bV7Q0kDTa9BpDn+TVKVqUBB
-    a8zuArEzrl+tU2MOnSTsNbPPYu/I0hdpXZxE1umH/KhOoaV/xN0T7AcRhPZjBDrJakuU8O
-    x/yXCh4tZeODgIGpZb34elNP1iXWQ1Mf08Ghl4axme/MNgqQwSsRKZCfJ2XemAhL/Qr3il
-    Ev0sdFUToZJmCpOv/eBklIL7XDAdOly5aMTVxtK2ZxIDQVxIu6pAoGkC54mZREHFsQCTdT
-    nBzZwCWBkhgvKz3hYyDmxEYaAr3n3FkO3o4kFg70Skdap5R53y+pUsSDSgAc9eFZ5IQ93P
-    xOMFE9a6vVkHGwpFh3cZ6O/t7Hc5iVA7KqLoePazS02gXRXvHPyJyLsesfiA
-X-ME-Proxy: <xmx:tgMTaxNVmZ-rDgq4UvmpE71QVf_IrLHy2sIs5WZTwAeGkSi2DyaWCQ>
-    <xmx:twMTa6XJpvDNngxNRRLhahU1x5ei35NTOUtorujxC4iVbznZHmI2mg>
-    <xmx:twMTa8g6Osc_irowyZwDrGZDZhZbwzAG91AQpcuJUUEabxxd540Bsw>
-    <xmx:twMTa7hWaCpw73qQOpNxIui1sVaWRAZOWy-m6G3lsV7zOXcUVPhPkA>
-    <xmx:uAMTa3Y7V0hQI9Jn7w_1y44zKdXmbpf0t2HldmTjKI28ngiZyw5GMcTU>
-Feedback-ID: i3a0e4abe:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id D7AD718E006C; Fri,  4 Dec 2026 13:17:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Giac8JNp
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 2FD091F0092B
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796456934; bh=GVrj1BPzbU+aoKHHskPZzU/0oVUyPcfbmHzTLKoh2pM=; h=Date:From:To:Cc:References:Subject:Content-Type:From:Subject:Reply-To:Content-Type; b=Giac8JNpbDr+UXKzC1eKGpnNH5DvQaYlRJevmC9YMPsGxXrlBNYZrjYgXVg5KYDKmZDPavsx5rzPhq2ZCAoko7uHvUViDys7Pf401XielWy6XlvtmrI6LX4rc/gZlzodo/RKGWTxoybWuzBSV077ILoz8cx0Zpq9quCrW7JbPwDXfsoCeKHnVOwo9P0rOPHbMnmLlbNX/FnQQnbx0tLMQUMNHWQGPkmAJqGZsckKm4W+py3wAMCY/sgd9vJ6Os33e9MvQHH0hZQ6kDQo/GFOPPaxyMIAsqWBkpqJLxfAmJEq5VXEatRir2E2Spe9br5wtbmrdHB+y88ukMSsaHLrwA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796456934; bh=wRjbKsvk6Ggk3mpQE4sk8/uDAzeBJEea8Hcarv/Bi9H=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=pDQAMZbOFuuBipytpU4W9xue/UPh3tO/ESBP6m8a5WclFxugGzItcRkGWo+P9sfNxTmXqOZ9ytJaCphMjYPPXWYwxU4rDFUaEqI43H4nk/ckkLufOk13mSMDuFIuBWdjYPWLxTZRaTSXYtpVN1UUgCCQOZDK7jrSJGirc53O9Ghj4Y1sDMB1LXuPOW2+YSuJkIf+X6v19S97nZ0EMPox0jwhdtFH3UNimNpvLPKOJlTcV+LPo4epH8CB4vTJHELvgjzcSS5MS70FgKdtwU+CWpn/iFIe/AqV0ECdAX2a51vjTeDHi6Qj5/dcYk1pZRJscsqLVj/2AaqQWDLuJyFVhA==
+X-YMail-OSG: uun0HpAVM1l_jGGQu0HQi8BT_eeGLi42D.vk6YV8joHRYBQp6F3trvp.NnL8TEr
+ PdfyPreypAE1ZDIz1fMJf0AqqC9aVxLuqqCmZI_x9GX_SJQPaBwpf_sml48JvNe9iwu4iLdqWZpb
+ 1wftTUTgnhUgtnfnATf72jp6w0ZkUbZZSIb4joSgS7akMDUTOnia1nZoGtE3JRLGd93s5ZQEGH9O
+ 5DLY0STga0fZHmBvvR1yECsQUZrkkYUghwq7mAfD8C4.FULKCwqTMqs60nSBbypFb.ubP1FFtjhA
+ GlCk_cbSsdM2AjxZOshK993PnODGl43m_iDAbNk9LT0G9slVWy3kXKkV3n8YeJK51SvM0.FXSlQy
+ SpbQA_AuDbNS1MOvhv5JugFQhAfOcs7RwVLbGsJMp_y9A4.3mx3xMq7vL6VRyET3kilaDADoMjJN
+ zHveYJuNoaFs0RUCI_3lrSXPnAg5qZaeS7l6TBjxD3gNaDDq99MVLKQuXq5SUPENzVOPLGLdaPKB
+ iJxdgpwSbNwrG6JcUbOa9UHWU3jU5VxnElAJpBbpkUM03jXlh.UCiTLADtZ8EpBJvxZHFlucfiOw
+ iXoQCDImMqlIjWwL5Irjon5Irlxi8ZZzbwnjklKRlVfv3XoT0JqZZ31bRG.UDzIzi1rIbrXyV8iZ
+ L1mswmTxwhQR9V9N76JOoFqrXwU0c1_8ledc1V.t8x68X7UuLsqia3CBs0hBDELHT7srzN3BgTRr
+ wtyPjpON3jRziblA3m4n0nNzYshYoZu6mAVmndebPq_mIEMea_G6bkDeoojWo3GpUkFzee8Qw27y
+ hiKxi_YXNYJQ1wDo_AjOtMww8RqNPwH1TtROc5RXY8a1d163g7.OdiugBbNbl0.T8vozZE1BRoN.
+ IXoJbX..Vz37ju4NpqbcFymhLng3I4PeOMt3d7.hyNefS_ZOcPce7adY.iA9Dh8kqajuIhk9e7.x
+ 2MmdyFUU6kig4Q2.Lh7rCnf6_NxhUQM8NLVIpY443.w98KXbwyrt5E34KuC_l5R.LnRyMqRnkpzH
+ DPsHG8Wc82nrk2ptgOEofTyN6LQxrxdgQE2_G1tz4GNw83HgmBC0eqarooCq3n2YsMdNtBV_l0sD
+ Dw0T7RmFJtGvUxUXY2hYOeGjflo_OE.fTnbhwZyZmO4C1uxrG8TQyq3GsHnVJvZIVv1J8hRmVTjy
+ Sl5G8vZNGtgpD_jXH89aP9Ge7c9ycM9zLASHZ7ya.PeHCJ4MaoRs35BJtzLRyMPSCqMetSdjnUAM
+ CVwVJ6VUC4YMclSN4B8wS7zqjlsMJe0cjwHTbFtslCcFCAsXHfy70PmgwumBQjfKYnbz1x_2Utor
+ q0RiO6H_iKjD_AztUuqKcdCGftSasvK.cYYWC_BHP_ofGEpvsyLLz3Jd2vi2ZRKJRrtyVX2CrdeD
+ eBXQjnjAXaYdpYi5V5KnUAs37Hpp9U471tA8g_Fht7RqYHiPC6x7mMZf4lDympBxyczqIf0oPwG3
+ Cg24ALUW9._hBjyL8NK5FN.LsFgXxnUhTz1DoBZ8OyParZ6Nhbh6i0P3yJzg0PbOP0fQUozoocoY
+ CaZjJ8qVDcsM94WOwcvQ2lODCmPAWAIC2bEDgHbU6oAJpZ8VQgnc9HWHxNAeZSaWem45AbDkKV3C
+ C0aGhOGA39wy1bg67gh9MewLCyfolDPe9ATd5mp70qhjEk6J8OsytpWoRRbdHLOZHHlPxv7VDyi0
+ KWf8Hlr8wCLlEC1C5PLiAgYf9Eie9DyyfP0AWEgqAX5mey0bIMf3dT1C4dKsgN0_2fv3L1nOBXcp
+ .ywqYnRJvvGfN18spow5hE2x0RdyRFFNyluxWvjfhQrAOCzMkIaMz9U7bJDT5LIpEb.O8lPB6v96
+ DL7CqC_bADgwBIO7rTp4.ooyQT11rRAARvOIqRUjqjfgP0hQr4RuHaK3t3qAlCk6Izg8guA6GQC2
+ vM3aFOZhifSJK0IBINXvVuokzqOo.mW0GZh5qDvoapYaIzBOdHM7e1dx3jQmCIl6avXYdHxNd4LJ
+ 5kcN4uwYETT.77bvtjg.ozQeKwR_ufq_EK7bCdAJmgY..1m_gKHzT1aDxVP9h
+X-Sonic-MF: <preso_man@yahoo.com>
+X-Sonic-ID: 85644362-8064-4226-9b87-9251aa1240b0
+Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe4-prod-sonicconsumer-svc-106 with HTTP; Sat, 5 Dec 2026 07:48:54 +0000
+Date: Sat, 5 Dec 2026 07:47:35 +0000 (UTC)
+From: Presiyan Kostov <preso_man@yahoo.com>
+To: "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>
+Cc: 
+	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, 
+	"linux-firmware@kernel.org" <linux-firmware@kernel.org>, 
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
+Message-ID: <1235868807.45645.1796456855583@mail.yahoo.com>
+References: <1235868807.45645.1796456855583.ref@mail.yahoo.com>
+Subject: [REGRESSION] Bluetooth: btmtk: MT7921 (13d3:3563) drops off USB and
+ cannot re-enumerate (-71) with BT fw 20260224111243
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: A1-x0njZ8fEZ
-Date: Fri, 04 Dec 2026 12:17:05 -0600
-From: "Cristian Pacheco" <cristianpacheco@fastmail.com>
-To: "Mario Limonciello" <mario.limonciello@amd.com>,
- "sean.wang@mediatek.com" <sean.wang@mediatek.com>,
- "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
- "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>
-Cc: 
- "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
- "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "nbd@nbd.name" <nbd@nbd.name>,
- "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
- Cristian <cristianpacheco@protonmail.com>,
- "lorenzo@kernel.org" <lorenzo@kernel.org>,
- "Thorsten Leemhuis" <regressions@leemhuis.info>
-Message-Id: <def5e9e5-e3f8-41ff-ae79-82d022cdebb7@app.fastmail.com>
-In-Reply-To: <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
-References: 
- <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
- <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
- <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
- <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info>
- <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware
- 20261124 on 7.3.x; fine on 6.18 LTS
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_45644_530590692.1796456855583"
+X-Mailer: WebService/1.1.27159 YMailCLDNovation
+X-Spam-Status: No, score=1.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,SPF_HELO_PASS,SPF_PASS
+	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Level: *
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In-Reply-To: <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+------=_Part_45644_530590692.1796456855583
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/4/26 08:22, Mario Limonciello wrote:
-> I didn't do any commits.  I accepted pull requests from the robot from
-> Mediatek requested firmware changes.
->
-> If a revert is needed and Mediatek agrees; send a PR with a revert.
+ Hi,
 
-Thanks, Mario, that makes sense.
+Since the MT7921 Bluetooth firmware was updated to build
+20260224111243 (mediatek/BT_RAM_CODE_MT7961_1_2_hdr.bin, shipped in
+Ubuntu linux-firmware 20260319.git217ca6e4), the Bluetooth USB function
+on my laptop regularly disconnects from the bus and never comes back.
+hci0 disappears until the machine is rebooted. Wi-Fi on the same chip
+(mt7921e) keeps working.
 
-Sean, Ryder, Shayne: do you agree to a revert? Because main now also
-has 15110556 (which is still broken), the revert would put both files
-back to the 3c11e660 blobs (20260813113015a / 20260813113118), which
-work with both 6.18 and 7.3. I will prepare the merge request and post
-the link here. An Acked-by from MediaTek on it would be enough for it
-to be merged.
+With the previous firmware (build 20240219111427) on the same kernel,
+the device occasionally disconnected but always re-enumerated within
+about a second.
 
-If you would rather fix this on the firmware or driver side, I can help
-with that too. 6.18.65 works with the new firmware and 7.3.x does not,
-so the driver change that matters is somewhere between those two
-versions. I can bisect the kernel with the new firmware to find it if
-that would be useful, or test a new firmware build.
+Hardware: ASUS TUF F15 FX506HC, MediaTek MT7921
+ Bluetooth: USB 13d3:3563 (btusb/btmtk), usb 3-14
+ Wi-Fi: PCIe 14c3:7961 (mt7921e)
+Kernel: Ubuntu 7.0.0-44-generic (also seen on 7.0.0-38)
+BlueZ: 5.85
+Cmdline: quiet splash pcie_aspm=off rfkill.default_state=1
+ asus_wmi.fnlock_default=0
+
+Log of the most recent occurrence (A2DP headset streaming, no SCO
+traffic, no earlier errors in this boot):
+
+ 08:38:26.599 usb 3-14: USB disconnect, device number 5
+ 08:38:27.700 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+ 08:38:28.652 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+ 08:38:28.652 usb usb3-port14: attempt power cycle
+ 08:38:29.604 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+ 08:38:30.399 usb 3-14: new full-speed USB device number 11 using xhci_hcd
+ 08:38:30.399 usb 3-14: Device not responding to setup address.
+ 08:38:30.604 usb 3-14: Device not responding to setup address.
+ 08:38:30.812 usb 3-14: device not accepting address 11, error -71
+ 08:38:30.812 usb 3-14: WARN: invalid context state for evaluate context command.
+ 08:38:30.812 usb usb3-port14: unable to enumerate USB device
+
+The device normally enumerates as high-speed; after the drop it comes
+back as full-speed and fails addressing.
+
+Per-boot history from the journal (same machine):
+
+ Period Kernel BT fw build Boots Disconnects Unrecoverable
+ 23 Sep - 1 Oct 7.0.0-34 20240219111427 14 1 0
+ 1 Oct - 4 Oct 7.0.0-38 20240219111427 6 5 0
+ 4 Oct - 11 Oct 7.0.0-38 20260224111243 11 29 5
+
+Further unrecoverable losses on 3 Dec and 5 Dec with 7.0.0-44. The
+kernel was unchanged across the firmware switch on 4 Oct, so I suspect
+the firmware, possibly combined with how btmtk/xhci handle the reset.
+
+I can test patches, an older/newer firmware blob or a mainline kernel.
+Full logs are available on request.
+
+Downstream report: <Launchpad bug URL>
 
 Thanks,
-Cristian Pacheco
+Presiyan Kostov
 
 
-On Fri, Dec 4, 2026, at 8:22 AM, Mario Limonciello wrote:
-> On 12/4/26 01:40, Thorsten Leemhuis wrote:
->> On 12/2/26 21:46, Cristian Pacheco wrote:
->>> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
->>> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
->>>
->>> On 12/2/26 11:34, Thorsten Leemhuis wrote:
->>>> Thx for the report. In case there is no reply here soon, please report
->>>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
->>>> for a revert while describing the problem, as this from what I should
->>>> not happen, as explained in
->>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
->>>
->>> Thanks, Thorsten. Issues appear to be disabled on that project: there
->>> is no Issues entry, and /-/issues/new returns 404 even when logged in.
->> Ohh, that must have changed recently, as I think the path I outlined
->> worked a few months ago for two other reverts (or I'm confused). Anyway,
->> no problem, in that case lets get Mario into the loop:
->> 
->> Mario did some of the most recent commits, can tell us what the right
->> approach is, or maybe even directly take care of the revert.
->
-> Hi,
->
-> I didn't do any commits.  I accepted pull requests from the robot from 
-> Mediatek requested firmware changes.
->
-> If a revert is needed and Mediatek agrees; send a PR with a revert.
->
-> Thanks,>
->> Ciao, Thorsten
->> 
->>> Two updates:
->>>
->>> 1. Culprit commit in linux-firmware
->>>
->>>     Last good: 3c11e660d3a8 ("linux-firmware: update firmware for MT7925
->>>     WiFi device"), versions 20260813113015a / 20260813113118, in tag
->>>     20261019.
->>>
->>>     First bad: 5a3f625f2e9d ("linux-firmware: update firmware for MT7925
->>>     WiFi device"), versions 20261016232915a / 20261016233029, first
->>>     shipped in tag 20261124.
->>>
->>>     The versions match exactly what the driver logs in the good and bad
->>>     cases.
->>>
->>> 2. The newer firmware in main (15110556531b, versions 20261126112940a /
->>>     20261126113102, merged 2026-12-01, not tagged yet) is still broken.
->>>
->>>     Tested on 7.3.6-arch1-2 by placing both files in /lib/firmware/updates
->>>     (the driver logged Build Time 20261126112940a / 20261126113102):
->>>
->>>     6 GHz, 6375 MHz, 160 MHz, signal -34 dBm:
->>>       tx packets 33 / tx retries 196 / tx failed 14
->>>       tx bitrate alternates between 6.0 and 216.1 MBit/s (EHT-MCS 2 NSS 1)
->>>       no DHCP lease
->>>     5 GHz, 5785 MHz, signal -31 dBm:
->>>       tx bitrate 103.2 MBit/s 40MHz EHT-MCS 4 EHT-NSS 1
->>>       tx packets 27 / tx retries 85 / tx failed 0
->>>
->>>     The 5 GHz rate is slightly better than with 5a3f625f, but 6 GHz is
->>>     still unusable.
->>>
->>>     For comparison, same kernel and AP with 3c11e660:
->>>       6 GHz: 2882.3 MBit/s 160MHz EHT-MCS 13 NSS 2, 222 tx / 12 retries / 0 failed
->>>
->>> JB, Sean, Ryder, Shayne: could you please revert 5a3f625f in
->>> linux-firmware until a firmware that works with current mainline is
->>> available? Alternatively, let me know if there is a driver change for
->>> 7.3.x that the new firmware needs. I am happy to test patches or new
->>> firmware builds.
->>>
->>> Thanks,
->>> Cristian Pacheco
->>>
->>>
->>> On Wed, Dec 2, 2026, at 4:34 AM, Thorsten Leemhuis wrote:
->>>> On 12/1/26 04:09, Cristian wrote:>
->>>>> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
->>>>> MT7925 can no longer transmit reliably: on 6 GHz it associates and
->>>>> completes the 4-way handshake but never gets an IP (almost every TX frame
->>>>> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
->>>>> heavy retries. Downgrading only the firmware fixes it on the same
->>>>> kernels. The same new firmware works fine with the 6.18 LTS driver.
->>>>
->>>> Thx for the report. In case there is no reply here soon, please report
->>>> and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
->>>> for a revert while  describing the problem, as this from what I should
->>>> not happen, as explained in
->>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
->>>>
->>>> Ciao, Thorsten
->>>>> Hardware / software
->>>>> -------------------
->>>>>    Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W (1.15)
->>>>>    Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
->>>>>               [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
->>>>>    Driver:    mt7925e
->>>>>    Distro:    Arch Linux
->>>>>    Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
->>>>>    Regdomain: MX (6 GHz LPI, 12 dBm)
->>>>>    AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and ch 85),
->>>>>               WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
->>>>>               (WiFi 6E and WiFi 7) work fine on the same APs.
->>>>>
->>>>> Firmware versions (as reported by the driver)
->>>>> ---------------------------------------------
->>>>>    linux-firmware 20261019 (good):
->>>>>      HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
->>>>>      WM Firmware Version: ____000000, Build Time: 20260813113118
->>>>>    linux-firmware 20261124 (bad):
->>>>>      HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
->>>>>      WM Firmware Version: ____000000, Build Time: 20261016233029
->>>>>
->>>>>    Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
->>>>>           mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
->>>>>
->>>>> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
->>>>> -----------------------------------------------------------
->>>>>    kernel           firmware   result
->>>>>    7.3.5-arch1-1    20261019   OK
->>>>>    7.3.5-arch1-1    20261124   BROKEN
->>>>>    7.3.6-arch1-2    20261019   OK
->>>>>    7.3.6-arch1-2    20261124   BROKEN
->>>>>    6.18.65 (LTS)    20261124   OK
->>>>>
->>>>> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
->>>>>    signal: -44 dBm
->>>>>    tx packets: 21   tx retries: 210   tx failed: 15
->>>>>    tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
->>>>>    NetworkManager stuck in "getting IP configuration".
->>>>>    Packet capture on wlan0: DHCP Discover/Request frames are sent,
->>>>>    zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
->>>>>
->>>>> Broken case, 5 GHz (control, 5785 MHz):
->>>>>    Association and DHCP succeed, but TX is degraded:
->>>>>    7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
->>>>>           rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
->>>>>           tx packets 53 / tx retries 305 / tx failed 7
->>>>>    7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
->>>>>           tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
->>>>>
->>>>> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
->>>>>    tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
->>>>>    tx failed: 0, ping to gateway 0% loss, ~3 ms
->>>>> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
->>>>>    tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
->>>>>    tx packets 45 / tx retries 29 / tx failed 0
->>>>> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
->>>>>    tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
->>>>>
->>>>> Since the receive side works and only TX is affected, and since the
->>>>> 6.18 driver copes with the new firmware while the 7.3.x driver does not,
->>>>> this looks like an incompatibility between the 20261124 firmware and the
->>>>> mt7925 driver in recent mainline (possibly TX power / rate control,
->>>>> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
->>>>>
->>>>> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
->>>>> packet captures are available on request.
->>>>>
->>>>> #regzbot introduced: linux-firmware 20261019..20261124
->>>>>
->>>>> Thanks,
->>>>> Cristian Pacheco
->>
+------=_Part_45644_530590692.1796456855583
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><head></head><body><div class=3D"ydp64cdbc8eyahoo-style-wrap" style=
+=3D"font-family:Helvetica Neue, Helvetica, Arial, sans-serif;font-size:13px=
+;" dir=3D"ltr" data-setdir=3D"false"> <div>Hi,<br><br>Since the MT7921 Blue=
+tooth firmware was updated to build<br>20260224111243 (mediatek/BT_RAM_CODE=
+_MT7961_1_2_hdr.bin, shipped in<br>Ubuntu linux-firmware 20260319.git217ca6=
+e4), the Bluetooth USB function<br>on my laptop regularly disconnects from =
+the bus and never comes back.<br>hci0 disappears until the machine is reboo=
+ted. Wi-Fi on the same chip<br>(mt7921e) keeps working.<br><br>With the pre=
+vious firmware (build 20240219111427) on the same kernel,<br>the device occ=
+asionally disconnected but always re-enumerated within<br>about a second.<b=
+r><br>Hardware: ASUS TUF F15 FX506HC, MediaTek MT7921<br>  Bluetooth: USB 1=
+3d3:3563 (btusb/btmtk), usb 3-14<br>  Wi-Fi:     PCIe 14c3:7961 (mt7921e)<b=
+r>Kernel:    Ubuntu 7.0.0-44-generic (also seen on 7.0.0-38)<br>BlueZ:     =
+5.85<br>Cmdline:   quiet splash pcie_aspm=3Doff rfkill.default_state=3D1<br=
+>           asus_wmi.fnlock_default=3D0<br><br>Log of the most recent occur=
+rence (A2DP headset streaming, no SCO<br>traffic, no earlier errors in this=
+ boot):<br><br>  08:38:26.599 usb 3-14: USB disconnect, device number 5<br>=
+  08:38:27.700 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?<=
+br>  08:38:28.652 usb usb3-port14: Cannot enable. Maybe the USB cable is ba=
+d?<br>  08:38:28.652 usb usb3-port14: attempt power cycle<br>  08:38:29.604=
+ usb usb3-port14: Cannot enable. Maybe the USB cable is bad?<br>  08:38:30.=
+399 usb 3-14: new full-speed USB device number 11 using xhci_hcd<br>  08:38=
+:30.399 usb 3-14: Device not responding to setup address.<br>  08:38:30.604=
+ usb 3-14: Device not responding to setup address.<br>  08:38:30.812 usb 3-=
+14: device not accepting address 11, error -71<br>  08:38:30.812 usb 3-14: =
+WARN: invalid context state for evaluate context command.<br>  08:38:30.812=
+ usb usb3-port14: unable to enumerate USB device<br><br>The device normally=
+ enumerates as high-speed; after the drop it comes<br>back as full-speed an=
+d fails addressing.<br><br>Per-boot history from the journal (same machine)=
+:<br><br>  Period          Kernel     BT fw build     Boots  Disconnects  U=
+nrecoverable<br>  23 Sep - 1 Oct  7.0.0-34   20240219111427  14     1      =
+      0<br>  1 Oct - 4 Oct   7.0.0-38   20240219111427  6      5           =
+ 0<br>  4 Oct - 11 Oct  7.0.0-38   20260224111243  11     29           5<br=
+><br>Further unrecoverable losses on 3 Dec and 5 Dec with 7.0.0-44. The<br>=
+kernel was unchanged across the firmware switch on 4 Oct, so I suspect<br>t=
+he firmware, possibly combined with how btmtk/xhci handle the reset.<br><br=
+>I can test patches, an older/newer firmware blob or a mainline kernel.<br>=
+Full logs are available on request.<br><br>Downstream report: &lt;Launchpad=
+ bug URL&gt;<br><br>Thanks,<br>Presiyan Kostov<br></div><br></div></body></=
+html>
+------=_Part_45644_530590692.1796456855583--
