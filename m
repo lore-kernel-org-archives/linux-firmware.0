@@ -1,34 +1,34 @@
 Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.30.226.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3B3606A6A2
-	for <linux-firmware@archiver.kernel.org>; Sat,  5 Dec 2026 08:21:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBDD606A32F
+	for <linux-firmware@archiver.kernel.org>; Sun,  6 Dec 2026 11:12:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=sGQHLQks
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=oP8RZp5R
 Received: by smtp.kernel.org (Postfix)
-	id C2B3D1F00A1C; Sat,  5 Dec 2026 08:21:07 +0000 (UTC)
+	id 2A37A1F0093B; Sun,  6 Dec 2026 11:12:23 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=34.2.86.21
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796458867;
-	b=VxCmo/+vXIx8rFVJ3lNVk35vQu6R7VcpmTjZ/7deb6ev0bjCO1uQuzeR4Mu1YlpVmfKn
-	 6ozoPImMn0lYeiDPdsmPI/JUsWjIRf06HJBUJfZSrhabD078GJt2vm3sejKIOMKdci4oh
-	 xksmjKiKfgEEA34Kz+DoWuQlm9wSOexMBfjDzMFuPchtg083str7q4jzNnj+Y7jShyMrE
-	 wYeO0mW74PnP8Lp4zmIp+4c9dHEccV0UH4sPHX6wSEu+kp3HiTE+I83HQF4zf6oMspKlz
-	 y0kVTlxbkbJUYlkuFg6RrOYKfb7kjKuIJbpcj1KomRtGaNlTlEzEUsuzpYBCd/lyuQw==
+	t=1796555543;
+	b=BBofFVu3jt0LCpSZ8fcLcX3nwkufqOrxnU5/NlwaFUyK8uhJNAGBnFmyutI4jlfIIAxS
+	 bIvyl2zTUeijYX+LRyLAkslvNGUVddgMbaBvCNtRKyzX1RulJzh8KPNbZ6IHmhvtnT+nf
+	 rdms5VfvGCsYYxkwsB2Aubl8rayDLYFf1uJ+8R0KYNcKuTEQsIxusAPs3/eNPS1yWxAlF
+	 9KvtbFderPXrmGFazeOAqkeI3MT3w8SIGFbetQChL5ZFP/pvQFSbVLxhhyZpKRs5Pkhfi
+	 D5O0F4QTRyfToiGRy4BV9S9zB1wizOh22VIJkt28prv7lqKhL9sGrqkojwwzMNluLZw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796458867;
+	c=relaxed/relaxed; t=1796555543;
 	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
 	 X-Sonic-ID:Received:Date:From:To:Cc:Message-ID:References:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=ExHQDe7orY6ufhHR08TVIDCqHRWNq0kCKYkPS0dlZv4=;
-	b=orpYFJc/Q4GiKUc56hZV1OtpYQz5nhEo52oYZViSJgqXzl1jDOhYa1Emg2wcJceS7IvO
-	 Z28jBzH1Lr/MzFlZxZSS006bk/1GUWZ2KpUUrO+uVadIqGXmvCcQHqzzc5didGvdMJZHi
-	 CIDXVHwdHOimhg9nU1N4t24GKAs/pR+2rFZDTg0cxBroY8ta4XFZPsoNF+894bLVpBGvU
-	 LS2UibFU54Kviop6eT2lo05vCBjRLU0Od4PO0PaDg8wwQVSseL6kufZAHGchb+O1+HGmq
-	 iE+/LUjTNDaDCRft82Kzwua0Y5aqGTtBVpy4Lon1ZrPmyg1tdTp9tGLziTD3ZoVixTQ==
+	bh=r8C1XR+pjnsYKrJPBkPWiW2RMaC50V+kyU16H8jJEy0=;
+	b=eYlqsREovvvbhl/AlIKQhTijS9pwCAOloDezYp/iLy5to6y7TCEmzGvA4xd7JJjiLy2O
+	 A/O9bvg92vo4IdxSkbXIk+hAatOq0lfiEyOa3F3nmnY3HcYhZlWxpbkDyWalONbZcVZQS
+	 PmvzMGTs+zfeCzi5Rtl/zXS2tpBIeE4VKIriyUFvDjcWDStp+OBtIANkv/q02g8f7uhq+
+	 moCtlALaZaV2upz2DmP2V8cN4euVK0OXjjA/5z1m34yXbOv3oXhO4uUD+n+c457+JaBCE
+	 FvrCRICy2OpQCyXrNU4TO8qBO5Fp0hTSyOdEs7BKee7Tv07UZk6UPBaor/1FchWuWfQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=sGQHLQks;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=oP8RZp5R;
 	dmarc=pass header.from=yahoo.com;
 	spf=pass smtp.mailfrom=yahoo.com;
 	arc=none smtp.remote-ip=34.2.86.21
@@ -36,55 +36,55 @@ Received: from sonic.asd.mail.yahoo.com (sonic-euwe4-0022.asd.mail.yahoo.com [34
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AFD361F00A1F
-	for <linux-firmware@kernel.org>; Sat,  5 Dec 2026 08:21:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 44A251F0092B
+	for <linux-firmware@kernel.org>; Sun,  6 Dec 2026 11:12:21 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=sGQHLQks
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org AFD361F00A1F
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=oP8RZp5R
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 44A251F0092B
 Authentication-Results: smtp.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
 Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=yahoo.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796458864; bh=ExHQDe7orY6ufhHR08TVIDCqHRWNq0kCKYkPS0dlZv4=; h=Date:From:To:Cc:References:Subject:Content-Type:From:Subject:Reply-To:Content-Type; b=sGQHLQksNrDxX1tv9SjMOnOk6WMSleL2LXOECMOByIU4izpbfkzGOVne09ptINBgSZj6pW6IRscyWAGmrmUiCNqp5ixLFINctt71LXewwxwDqfTQJ9nsXyfZ136IFepgDT8K4RO6/9PS39GozpwHu170C+/o7A/4J61BABAv90E6LnTWw2e44yxorDDCHF5epS3jAcpggrHb81Ybqa1Fs50exsbxjJPnQGKIaS1ROP9eXUERD+PXZug0Doww4mvDM+qLcM6fxrWO9kR8LfybQ5i1zXp8oAXgn+2iVNetC5Q0LN4WTkXfzF1Q9vr/VyqxpSfXjwMLiMklXDlHFoh2kg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796458864; bh=N9K2FxOkO4aakWSjBWwc/Ux3KiiU6yIKR6Jb77YTeyA=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=RqYLqCr/QnBjy4mcru+VNCKfcLdGGMX/UfwkjR/Ykq7Nq3JGTzVc7Rkq/sW/Q0HQIVSwO3cITaQ+doGXsdgggJACSxS74/BmKAUI/F0KOsca5ih1J47s5qjXVsGzYy2aUq1cIXtihOATHSihfNC0jikcvA0JvXHqeopJvOW3ZVPDkOnBbaVB2uJoUFqqAb+6uQJc4TP7rIauSEElJbx6d676fzSqb7smO0i53/FKN0AST1mOCU+Hon+d8uOUc9fyxIiZzhip++FOYu5wgpE1ptK/UooPMfJ73QBMnup3cLzYJcap3bXt/HFJp8A7c4NucKtZAQuIdncZvWqy19AyyQ==
-X-YMail-OSG: Bo025UAVM1khZKTy3u39IWB9HGNLigmE7jJbG86CFnSUXjd8KYt3Q1.XhTl1EtR
- N5mNDlPCa.Zs70r3JXVtYORTO8f40ZCgM34_PI2Zgh9nJConnid_2sEbwHCch_QEVomUx83Imo3J
- 8ZD48YXmylj1MFcCDXIsolHH79LEAf9e2q7uouEbxRwtFISMYI.HLAzp3jV2hhRM6m9DuJ1kv8nS
- BTP4R5xlY0z1idx2iFueGisoRulm8uQtxXimiwQs.AqZieTfFb7S9CrdAE.hGtu_BXaK6tR5Q5f2
- uD.DECQ.ofEzPBZWwB3J3u6aGqBrjIQzPMUgBN7XXIBzHSZTD_6PV7nyGvmPoJWAYZhSFLEEEnRo
- ye9JcIpp9s9AMe1vPlzM.Tma3e5CdjzEIqtLza0zDEFrpMtmsZAC5ALqBXqRyZRv1MOpzVx_3Ww_
- Vv7hx9yywD8MOgbdLHmQgO3vpavQVMXKk_orUfI9pe5HlZ4g1.XCNqIUrjCpk9fjQOqCJC7RtfCB
- 2531wGJgqu0v3FlY2srfw3QUUwNe78xPh9ckvZe0p4zgjVq2kLrOpA52j_wTOx5eomv8G.CB_gW2
- NJXnLZZfh0BR472LVKxBFVkql2iTwhS5UkqTHCcuxDbBZ9Afa_L5BBt5vXQUqhIcJAYHaruTwF0x
- .ILKxbGkmscS8D8vFSfG6SQjz1uJw7FLRwVXeSl8nDHGr0gBOdS0r9ESZ3h0tEyrk52Vsxz6h8Pr
- 1FIJUdG74Pu71S5jjDXig7gTo3JiiGoMLPq3SaN9A030Qhlc1LVpMRl82iZGjiv17mFQZ2x.KgrV
- pTpp.sNlVkmoZxMvRYp2sqWGUOacuhQ8A3w4bhUwYa34BVIBYZVO9rJjdcqxfAIlkeh9Qhok090u
- EMh7J9QGlQaVteIW.bfFJoh.PETivMK_P7.3eteL_OJ_c8XVqMQAYlQBIz1k0rcLriN6.YIRiPH2
- PnYdbiwD1zsKMG11g2DufitDQckc4_3oYij68kzv_rZnEivZ49Qp2sH638Ajz1HDjcX8FwWVCXUe
- sbDrFFji09l.w5o5FL1msiuEfU5PoGS8P2LJrL2P08a31NqGRJTO8v7HsY2kJ9OTa0z_4iIn6j2V
- DUVYkajGCekywIl537QEHT4kV1PGdFjSFVu9I0JJV8UmWUE69vMzENb7qkYRu4Ek3zH._bm7Snpm
- t6iIRPKyaC12UsVqsMsMNhjc.2XGK.4Y2yvni20yvtp7tcUbM07NpL0p6ozTEBm_lb2mFxIDIWP_
- 27RS1LAfbEEzguDMNG0diHWELUsHU3KxUziHmkak8vht7chwPRSHscK.gFmB1Ak4HkNITKK4WzYk
- 2vDRGQg8oLFmk28MRUu_ps7EQGjuLaDFjhUgquPv4LZhCVgBdrpoSdKvOukMe02OXPH472u3v9I.
- KRvLhwwm4wFZB3HEQZ88uagHmyjo0GfO.bd9LkkA.lyU70jIBB12Ljwy20te_QNcuptEaM9ZPQnx
- eFOEVGv9rUj.HaqQyDyeIZjGqaWaK88T7OBrSB0sAf1hMBjaBXQuKx1sf.qXVfE8A_5iS3Z23pGs
- wmvHdUUvJQ73c00cIVH9qM3SqHRW13Bv2EM_EvhfGYlDr1pAZWcKCYcylwMGXVgdYGTA2zqwkehU
- HHtKd7TvOecaJFcOXHSkgb1o11um7.e5ELqNzTvjEg64MAItADoMRrJB6kSYMUQbZGZTVNcS3YAN
- VCO9Tj3SNUNc7WwY7VdDdoLW.mwaCQ7u9TqRe6o44CxYhFdjI0CHOK1fzjBMNSpnCgXLu2dIL3Mi
- QjURwfDpNKX1OHxtxL6kqZ6nozobOJcLlCyDihLuUByWWrVnVsDy2nBiXeZC_KXjqBLx3xW.wd3k
- D4llBjvJxzFcTVjC_sGlNgoKf8jbFQEXbwTapZd_2W9RWZ2DpC3tuF_CeqVx6mzkkls8xzjwnmnl
- Lw54HxFn.ijH1AecRWmLm1T56_du_wv1HZ8TH7Hd9JQ0rE_pIoiafY6t5cTc82szQTXQhFBCCuuR
- 5jRlpdXTuJuYzkA_4aaURUDWtWusZ2tRfE8jsl5sMKXzqLWZ74gxkbUzX0KC17Hhl3gOSLKkD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796555540; bh=r8C1XR+pjnsYKrJPBkPWiW2RMaC50V+kyU16H8jJEy0=; h=Date:From:To:Cc:References:Subject:Content-Type:From:Subject:Reply-To:Content-Type; b=oP8RZp5RaWQnws126Hcr26b1gLiNdNlnObdRU9AAghc4aOM+o5dwXgiXDJyQlRe3UYpACgDHTYTIDJAlkaK1s4Vd6S0bLFwm1nCFRaoKbWnNGFDmilCxGwdcnhjC272bBkwUFUEiggMx/QVlDfQXizZRSsp+Wl56wjEnMcU4YQInici4Tuht+1az2m8QAaIFN+nUbcMOgV5VpI96RGMJPnnk2XyEgGrhmCorHPanLsjr3+GWK5/xzfanQoYkUXNZIomsuHJL228w9XCkNh1kX0CL1uayh5IttaFsnr5uP04tc0kLTdc3p0RbxWzGU9y/sFN6dtW6ICrsHtQ1XC79cA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796555540; bh=Zj0iIJvN+fNcYaGtj2VAHjF7lU85s7OrUAlO8QtEGg9=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=Cm2a6mJo1VrERfRA23TZ9oWb2rHG5iE0mR8Y2Vn/Rr681MuPMr/Fm41blHCsYkcTCBUwfLG4fsn87JZceiGmNqJH35jYQPbD4WJ0aPeJA6DpKW7pHSg4pHw+2EWeBrh8K4M/Gresrv6nLnmK93amV+kEqlBvbtPE5wiq2uF7rDRKYUiSaGNTTjdQ0KLJGZI/VO6ecwLHywr3hwMoxMxczV8uh6QKe8OZM8Gca3LLbkDxj5cmbePQJVrN8VP9HcX490dDm8eZD6j6ZYv720Ze2j+Vz/ogzZ+r1z499/2NmT8tXBTDhaGemy3J4awJqk93Vq75BQk/TubGDnKIomAA9Q==
+X-YMail-OSG: WeH1iWkVM1mClkbPjOYd9tl2UXhdXsUsOaXjG2.OmDjzpMFuFYztxzZASxGgQ6D
+ NqAMNXXDhZvNypqatjNabWM2oGJwoKIM3C9qyEnab1cyrOtkvMU4kU2_EeQpaMFGoahsTfjHPyS2
+ Iy.OHzf1QkJyNihsxraW3PYm3Xw9c2erTD.heqf2YSwdhIPo11UxBT1oJwABrzVHdFM539tj2hZU
+ 8IixpfkDwOwUVZrTztYzbR.d8y.aU6slVAVtmWlYsgZIOm58yJ21piXjZqIupukg40coMua24wxv
+ C6zwblN4bUO8aRT0T_jL.QsUyVHwgBhDxyxrkoKpqH0NyHXwDQOsL1Cs5dFh6yolmeP0xs6Rh4Ln
+ g5EmASyreMnd.ZQPKzt1KcTE5iCI9WhonaIrtQdV5b.yK6fEUWUMlhSk9QlC5oJXT81H_tRqXxKq
+ ShDU06aGIMaZ11xH.VcvbTCUcnlazxsBDzrDAh9tQmEWg3UMFPGs.z3O9dgOvbxroNN_a4HR_lQa
+ KlyjMbrx7V.2e0C3ERpuOZPALz989ntgLZzoMNGUjr.Vc6BqmPJqnVA1Ur6a5yhcxsBCErdMRtt1
+ tOJQLDtT2QqPTfJg4eTQS1rqehxmnI7pRr108My8DBr3Sf2BC4k9LS68erqrsrRky4ma4L4QaNdn
+ YGZ8hcguuaknX3zt6z0gRTFKNlOkeqkSt4T._kNKWsWZSsAIVJAyVKAhgFmdw5rhYl6.M4zh_JS5
+ nwwNWr0ufp5ChXbIbIpdpBWMmbOGYqqQNl3KI5jErUBbL6_m7y7UlBRLdh8.tz8ms.4NjQEAUj4o
+ pNk9FRiW4G2ieP.bN2nPCUP2GMzs68vAErqNtd8WbvurU0yfUbQdBrpuznRpJHhp4fhkKKLu7AIm
+ UHBc2b6EBHdbo8EU3TKe0QWJDuvXtxuRVhLVF4V4Q2l0s5dPKOukAWaPiSznOGeYkrWGPksnMVGW
+ Z2TP5.nm6_Vzf0_mSXuvaGHAcghRIPDodddYOVjsRVftkP4_.IXkKC4aW6srNfv1I6PVy40o3FBw
+ ..9lLLf3QZL83NMCnuZiLDqDOYIx2W8iku8RDgcZKmXbVAnz47bDcNVQzETr9RIlZpNgx_9ffhCv
+ GE5ZB7LC5LL_W.wCd8OmIzJZ3WOc3fFzaYY0dwT8Nyle2z5R__t1keH9ZXR3ufydy2wMhSpuhtuR
+ zTg8jhzWB5bf_Eom1072emWlr9_9_0ooYItJ.w9mu8mxxqRSZMCpl.Hga8t.Oc_7vmEs9HuaWzIL
+ 5ZuiJBmTWPDNk2_xRCXbXRI3giLnHbcuTTfehgEv9u_T2JBzsvvss5oMza10Cd16XKswbfNHeiIY
+ VYKpdA3xzIaw2FDivCMrFW0NfOjNsHWRjfxcjAYcFEDrrYZaXQ0i4NAi4E_M2bDsor8AvQC15ebi
+ BDBrylSUk3SEpUn1ejGHwLt9oKLmu7htKAWtG2Wu0FDWGxbC8QU8rgra3taEtYUZadZIs_6Z_bhc
+ 3VQUECSflwYzTCRGu8k82_eGm6pVcWAlhRoK4RPgNrWs5W4UC97GkanbtObkbQKF7qGCUO0IR.xp
+ 6RGOJOe_BqyMrt6oqVwiW.kGeUXjWCzJfwyaamANJplFG6whk0Rysr6FSk_84pSSNnAEQ3gVCv9K
+ _5WxLWMATyartbP0Y4tKLzJD1m95m7SAug0J__1Fs8AQ19SCpX0VI4F1mvq77lzEaR4FdQluuwu1
+ UfbZAJ42Nf_KPvr.HRhnWWkdPl1Zg2Cg6aKoDZofxBTqGijhRTKz6sSGG8HwI91HMiDR01L44xL6
+ gLVmIoPm8FI6shNrmoX4V7gQo.V1d2e1tTY3D.JwP0CECsoIwpifVzXDnxLsu545QVaNZtGTzZGx
+ 4zU5Cuy4Im4P_.aivEN6MdQYmAHkKZvq0qnuVxoaW7HCVWsiaqADNDunkduYUXx2hBBzcMrurs_m
+ f9NbDKsZsqi7.hwrcahaem38AF0NYzOuXrav1GCPMHALEv0X2G4PSAststYIWGjIQwzPJ6JD7J35
+ UMSswerXuCwinAGauGPIr_Vk24ca8Ir4S3iwZnC5hnbmeJB_pKWE-
 X-Sonic-MF: <preso_man@yahoo.com>
-X-Sonic-ID: d29ff99b-6c85-4bf8-a871-bcda32800c22
-Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe4-prod-sonicconsumer-svc-102 with HTTP; Sat, 5 Dec 2026 08:21:04 +0000
-Date: Sat, 5 Dec 2026 08:20:56 +0000 (UTC)
+X-Sonic-ID: 091853f9-4c29-4746-835e-ad8a94dc929b
+Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe4-prod-sonicconsumer-svc-104 with HTTP; Sun, 6 Dec 2026 11:12:20 +0000
+Date: Sun, 6 Dec 2026 11:12:15 +0000 (UTC)
 From: Presiyan Kostov <preso_man@yahoo.com>
 To: "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>
 Cc: 
 	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, 
 	"linux-firmware@kernel.org" <linux-firmware@kernel.org>, 
 	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Message-ID: <1667259847.243881.1796458856195@mail.yahoo.com>
-References: <1667259847.243881.1796458856195.ref@mail.yahoo.com>
+Message-ID: <545634072.435019.1796555535107@mail.yahoo.com>
+References: <545634072.435019.1796555535107.ref@mail.yahoo.com>
 Subject: [REGRESSION] Bluetooth: btmtk: MT7921 (13d3:3563) drops off USB and
  cannot re-enumerate (-71) with BT fw 20260224111243
 X-Archived-By: <archiver.kernel.org>
@@ -102,6 +102,8 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Hi,
 
 
+
+
 Since the MT7921 Bluetooth firmware was updated to build
 20260224111243 (mediatek/BT_RAM_CODE_MT7961_1_2_hdr.bin, shipped in
 Ubuntu linux-firmware 20260319.git217ca6e4), the Bluetooth USB function
@@ -110,9 +112,13 @@ hci0 disappears until the machine is rebooted. Wi-Fi on the same chip
 (mt7921e) keeps working.
 
 
+
+
 With the previous firmware (build 20240219111427) on the same kernel,
 the device occasionally disconnected but always re-enumerated within
 about a second.
+
+
 
 
 Hardware: ASUS TUF F15 FX506HC, MediaTek MT7921
@@ -124,28 +130,73 @@ Cmdline: quiet splash pcie_aspm=off rfkill.default_state=1
 asus_wmi.fnlock_default=0
 
 
-Log of the most recent occurrence (A2DP headset streaming, no SCO
-traffic, no earlier errors in this boot):
+
+
+It happens both with and without Bluetooth traffic. Two recent
+examples:
+
+
+
+
+1) 2026-12-05, A2DP headset streaming, no SCO errors in this boot.
+A single disconnect, then the port cannot be enabled:
+
+
 
 
 08:38:26.599 usb 3-14: USB disconnect, device number 5
 08:38:27.700 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
-08:38:28.652 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
 08:38:28.652 usb usb3-port14: attempt power cycle
 08:38:29.604 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
 08:38:30.399 usb 3-14: new full-speed USB device number 11 using xhci_hcd
 08:38:30.399 usb 3-14: Device not responding to setup address.
-08:38:30.604 usb 3-14: Device not responding to setup address.
 08:38:30.812 usb 3-14: device not accepting address 11, error -71
 08:38:30.812 usb 3-14: WARN: invalid context state for evaluate context command.
 08:38:30.812 usb usb3-port14: unable to enumerate USB device
 
 
-The device normally enumerates as high-speed; after the drop it comes
-back as full-speed and fails addressing.
+
+
+2) 2026-12-06, no Bluetooth device connected at all, 26 minutes after
+boot. A disconnect at 06:11:35 recovered within 0.5 s. At 06:28 the
+device went through several connect/disconnect cycles before it was
+lost:
+
+
+
+
+06:28:25.852 usb 3-14: USB disconnect, device number 8
+06:28:26.578 usb 3-14: new high-speed USB device number 9 using xhci_hcd
+06:28:26.709 Bluetooth: hci0: HW/SW Version: 0x008a008a, Build Time: 20260224111243
+06:28:26.724 usb 3-14: USB disconnect, device number 9
+06:28:26.831 Bluetooth: hci0: Failed to write uhw reg(-19)
+06:28:27.947 usb 3-14: new high-speed USB device number 10 using xhci_hcd
+06:28:28.206 Bluetooth: hci0: Device setup in 126685 usecs
+06:28:28.446 usb 3-14: USB disconnect, device number 10
+06:28:29.535 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+06:28:30.330 usb 3-14: new full-speed USB device number 12 using xhci_hcd
+06:28:30.442 usb usb3-port14: attempt power cycle
+06:28:30.820 usb 3-14: new high-speed USB device number 13 using xhci_hcd
+06:28:30.965 Bluetooth: hci0: Device setup in 126536 usecs
+06:28:31.695 usb 3-14: USB disconnect, device number 13
+06:28:32.783 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+06:28:33.735 usb usb3-port14: attempt power cycle
+06:28:35.703 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+06:28:35.703 usb usb3-port14: unable to enumerate USB device
+
+
+
+
+In both cases the firmware loads and setup completes, but the device
+drops off the bus again. Each time it comes back it falls to
+full-speed, until the port cannot be enabled at all.
+
+
 
 
 Per-boot history from the journal (same machine):
+
+
 
 
 Period Kernel BT fw build Boots Disconnects Unrecoverable
@@ -154,16 +205,25 @@ Period Kernel BT fw build Boots Disconnects Unrecoverable
 4 Oct - 11 Oct 7.0.0-38 20260224111243 11 29 5
 
 
-Further unrecoverable losses on 3 Dec and 5 Dec with 7.0.0-44. The
-kernel was unchanged across the firmware switch on 4 Oct, so I suspect
-the firmware, possibly combined with how btmtk/xhci handle the reset.
+
+
+With 7.0.0-44 there were further unrecoverable losses on 3, 5 and 6
+Dec. The kernel was the same before and after the firmware switch on
+4 Oct, so I suspect the firmware, possibly combined with how btmtk/xhci
+handle the reset.
+
+
 
 
 I can test patches, an older/newer firmware blob or a mainline kernel.
 Full logs are available on request.
 
 
-Downstream report: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2170483 
+
+
+Downstream report: https://bugs.launchpad.net/bugs/2170483
+
+
 
 
 Thanks,
