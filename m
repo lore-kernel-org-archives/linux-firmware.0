@@ -2,227 +2,184 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9222606A31D
-	for <linux-firmware@archiver.kernel.org>; Mon,  7 Dec 2026 04:02:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62A2606A31F
+	for <linux-firmware@archiver.kernel.org>; Mon,  7 Dec 2026 09:55:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wtp24fCr
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eE//yxZu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XwQRpehL
 Received: by smtp.kernel.org (Postfix)
-	id D3DD41F00A07; Mon,  7 Dec 2026 04:02:40 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
-ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
-	t=1796616160;
-	b=qABZaKg/a++8yOEwBD9Pwsow9BISmbQQ0DH/mE4CUtbiVqyBJO8rlZ0PjCLcelMboMnW
-	 M7m5hcPg1LN846WDVHAQ803KNxCTrlzsUfb2mdiSfwsbYrBWU6PE7KiX75ZBPifASlFWc
-	 flLFzq1DCEl+FSLRBXZHZOLsEoALuEcZa8++gasx/VJNnpjsL6pEIrvTcAD0AWJi+1DLH
-	 UCGqyuPe2NKJaWzf0IZmbsl+r4fwQQuCc8mvEf0sNXIS/owDMzaEabkh05KUxQfhqHyeE
-	 CnbOulVuMnRMLcxU/EN7bBiD3eo0uFTBZryAzAqO0qdPbyYyIsQNfQH1lJndlDdtbjQ==
-ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796616160;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=Ho5izZ47RYGwxXzCDe+PldM798GMPvocfYdiVPZMHXQ=;
-	b=usNbBT56eTxEd4vNv/lLQFeh4MMVcfe2SAM6Wa+uVKniFsP9i0rdS8avINiR5OZMXgE1
-	 cpHoS1lykRugNddyfzpaLhLKMRFIpY21frE+w47eZ424x+Km/mkWci+MBbDwP+NOUj6Yl
-	 +KBtMyoMnOuA15HH1mxEtxeXlokEb/D4YJPOBW/WHJY7jSnkX3+qtIT6KAoNvRxXwwMyE
-	 8COA5+wuYYqUbSMIbLKXU17d5Ik5Qnq0VMdygSyY7MzfvBMLZICCQ6kvqaveklwUNTyRK
-	 IkFPHGAX3075Jx55mrWAPL4SwP2RtB9Lq4AO311zhxTzMgdTQRB5tL/5mcWEzIKxpeg==
-ARC-Authentication-Results: i=2; smtp.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wtp24fCr;
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	id A0F991F0093B; Mon,  7 Dec 2026 09:55:06 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796637306;
+	b=cHidPZG2VYP1DjHcC8BzCbzvmwyroNE4kT2J1B3rndOKrxfaY7enQwWyMJZp0ljZCWXF
+	 T2ABJTo3f4P0kvNB4fIs5HG6VRicJ2cDxefFwDwqxGv/qi/E9fLoE38QAtuiqG9D2MTZI
+	 ys+RLXbMujbgMfRmjuiE9s2HPpXZDr9SKWtXzxpImTVndVAq5MWcQjb27dVEO3vuUAVSq
+	 fM4e0JkQdGzd8fqBo6+7CVWULmJ7pdkNi4lbjjR+kxwxfCb/Yr3D3hczXAjFAn35WI7EE
+	 EFEwBjXAkkHirmt2P6H1F9tBWRpm4jzvSV0xerXMqeE0kZRshQCGsMh4N4vaSqYSWeA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796637306;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=W6RpzBSfxCx/NiF18tsz4KYV8Rg/JEqTlCJR1XBYPfA=;
+	b=QIiVqR/jkwamTuhMm6kNFcctjO67tzv87qsUSPdShIZ+uJmyu8GfM/NUQAkpfa1Txbgy
+	 LS/q5ZAyrprvnf2CiymI4cmbhGVLdPrIdule6POPagtTsXZwVTwozx+HLPcOQsPh1s2Yg
+	 SuUc9TNX4+/It+7Mm0ouNtKWjqZgrM7zPJqcWEc5mg9h81ZqvQun6gmATbVrCmi1yyNRD
+	 ajMDbZgHV9+PN4Bc3/L+TJZdr+l6lJ4qf1EVXZ7+lwignN9rjTIZ78ANnmsMdOlgV1qRc
+	 a44Wl3aQNBMWUL6gBDq/xd4UqOkglPGuW07bdBvnCto5ucDZF/wSOws41yGEp5rktlA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="eE//yxZu";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XwQRpehL;
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 40E951F0093B
-	for <linux-firmware@kernel.org>; Mon,  7 Dec 2026 04:02:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 127081F00936
+	for <linux-firmware@kernel.org>; Mon,  7 Dec 2026 09:55:05 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wtp24fCr
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 40E951F0093B
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71ad099391dso1380389eaf.3
-        for <linux-firmware@kernel.org>; Sun, 06 Dec 2026 20:02:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796616159; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WyIrzihF+UKT+3WWXCFyVvjQB6xyS0yNn/2R6XF71BrfjWEhJ3VkEqehtcv/ZJHKhJ
-         UPqeGlLde0Y+wPPV0fbEjLBpx45XBY6sxj1vu8/hW7rQAyNxQZPcDLdU5zeEAAnP5K3A
-         fqqLwEwkgCK2Ya9zcvwKipCQIvMfdAVj0s4ffxM6rq3cqdqAD9du+63FquXPc8DuqG15
-         m/ip//0+q6KoQ9ppRYl+uTjuKI1by7e9KXeS7c9duxsuiTGrA+eZH3H4trz58mKIdwxl
-         8koIdiEjtX25oDSEvH/X838Rg441jT5fosjZz17fBXuwb/HZ8sXPCsIwRV3sU3rNSIAU
-         rTfA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=Ho5izZ47RYGwxXzCDe+PldM798GMPvocfYdiVPZMHXQ=;
-        fh=S+JFXVYL4wuzbbjO4ncYVfiRy5w7PBf3BikQgUdEXtc=;
-        b=SjFBCRPJg2lJGTCGjbbjfOViApkRa/oxWyX/XUivO3UO4y44Djve/UBtnBH8DtXStP
-         VRQOucFygV/THpTwI34pb1Pt2Dix6feSpv5l1DVc39c9D/EFmRs3X9REJ0N5uMiI6prl
-         1jhEtJm59hXzSk9AdTjaw9IK41yZFmgrWBviiiaylmme9fPXRjCqQrkKyJEZBbJWrepr
-         uH2GYWvjn6wQliX/99IHdpXSiOGjC9dpGUzrOXrbkE0d/yWz3tV9jJmcYjM9GcpARd/d
-         Q25W1sqAWxU7ZcBSb/8Hw1kbZkWpXze2H2gih3gOKv2oEUo6/P1eeGvECWrKwUMzlTx/
-         NwGA==;
-        darn=kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eE//yxZu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XwQRpehL
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 127081F00936
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76juCi2321811
+	for <linux-firmware@kernel.org>; Mon, 7 Dec 2026 09:55:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=W6RpzBSfxCx/NiF18tsz4K
+	YV8Rg/JEqTlCJR1XBYPfA=; b=eE//yxZuAERCCPRXeMKDSc0sy8rfvN5GlGt9uA
+	KPop4DMwjUzLJRYH2i7Z9Ql2ZQjw1MEJLF476KI4fbalAIAnIseAOkTh8H3MMSUN
+	5GACd1TmXOAFNBod1J0NAU8OnKoaY4D01jMCwLBdj3AP/cAqyaUomN0YYEgkL9Dg
+	203iiv83GYaugYvjD3v5rY1THHTHc21KLX+NYDvR60a1FIOajmTZjfEdfuJqsCRX
+	3CImvySY7jltzmjFE6LfEakqdX0IPOcyPSMPoax2jeELhIn7afN4AM9mIOgSeD/C
+	hgpRoxbMIyAKNQZ9ScdYXB+tWFmlEdUYZSXA4DN4+g1BmIww==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjs6uuk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-firmware@kernel.org>; Mon, 07 Dec 2026 09:55:05 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f1e7e3d078so21474785ad.1
+        for <linux-firmware@kernel.org>; Mon, 07 Dec 2026 01:55:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796616159; x=1797220959; darn=kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ho5izZ47RYGwxXzCDe+PldM798GMPvocfYdiVPZMHXQ=;
-        b=wtp24fCr+X/b7f3HzTTw6zd/xujWRu0NTNtnvBc14hg0DlZEmfoDtUFpYxFk4TLzpb
-         LXt/ks0lqxZ3eQinLU1ZijJ8pcSC1xQkpXMFr1H6MYwCeJ7SLXE3hHZonlu8BLmsU8jB
-         k5F4VqBAs3neVO76s4OKDLc6RqQBRO60X6sDWd5MzBcpPnfq0IGC7NXImRqIUxJ4uros
-         lmk3FYcKr13Q+KgDe1KUd/Y9vgAdXbhG8InB07v1thejRO8ilsE1NHFp3Dj23ZI1RP81
-         JUycpyELWxvnOGryvsaDApIEjIxuq+dw9dJqIzxdpfHmdRPS5Qu0QOveR1Bc2ttpqS9e
-         Vu1g==
+        d=oss.qualcomm.com; s=google; t=1796637304; x=1797242104; darn=kernel.org;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=W6RpzBSfxCx/NiF18tsz4KYV8Rg/JEqTlCJR1XBYPfA=;
+        b=XwQRpehLfnQXjq0SNrjCPZrgrR35b35oQUn0aGCKCb2LVDHwJiCCpotwyAwjKO9K6z
+         l7glO3RdZvAH3/1v6yYRmOi1tldFOq/9mDhrykCJkYo/albJXWOB09YqA83PrQnOIW9q
+         QU7MJsLVklEaF+VG2pTdJVQMfKnmJKA9/K9v0YZg3HYuG2MzxYsUJ8AaDPSeWTf9FkfO
+         TzlyRDA+FFNXIV8UsRV56H0UOIml4RxcI2HPbEc3RV0pDf29xbQXdTU/ld06SMaSwv0I
+         ENWHGXGgNSye6VSxkmb4fhHiPEfa250YYQNsvsEfoiYeYMqhSHIP88XgC47r0kSzA0JN
+         0SZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796616159; x=1797220959;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Ho5izZ47RYGwxXzCDe+PldM798GMPvocfYdiVPZMHXQ=;
-        b=XaNc3hQdjnV4U1UDXzGY37a5valtLM+It8iZ4k7awPVUFrTxucIrbGqsMw5zhx87mK
-         HILSWdPmShI9q3XvluwT1xICXZxHXX4pyRRSJoZ5VZT7xwqfWhKVqc6SspeSnnx8jeZU
-         nl1aU+JOdNNcYAmoCCOkUM1ntesSBSyHq7tloo0umOgWs30A0lh0oG9Vt5GBNZ/5XJ40
-         1HqgR+IJcY1FgunbRs/p8Y2cYU/uqKCrbyMA1l5e2725ErfKnfWCGQtnm4ZpphPETCg+
-         YlLQ4qiv1jrLv0RFvBCRxXci4JV6C6jcBJuEHSnm/mIqSjKUPwWI0rUBLZUz2Yu1WWzr
-         nH1Q==
-X-Gm-Message-State: APuU4Z+N2pe/dXY0vqvZjDBygU3g4tOb+yku9WpbKJfEadIk1ylFZQfo
-	WrlDF7sdA4LZJ7AmsOOO4KyIjGwE4yyH7s+EHxoGKre0lJoUucLNRrZk2i0nBYBYXNyz/4yXPZz
-	MWBrH6R6wlmyX1EIyBo4h2SKtEM3Bi347xFP2Cc0=
-X-Gm-Gg: AZFdTZeOAzGGx8qo5bmS0YZY1/64/oBtACx4tFTXoeyRUXvAuZmPHlWT9WLmCggHjcy
-	61smTpYCqEhpoigRnz7Ss++WbjfAvBfo+tPcA2coWH6YNtZmg8OcilC32geBnxbqrV/EbN1ZFEQ
-	EI0NfqZWai8VnTJX21lmAJUzBdFWb2rzfDxbSUobCRFnGCGjLi8c0IU/9HzTjQFsYi6HbEQ49Ky
-	OaqO5R/laXT8J8aHCIcDydYOf9gviRDCsCoaC62PcxvCqN/AP5u8ad8fCtCtiKApPOZLMp/b/Uf
-	Wf+dUKh+3QqjL15NBB2gb/pWIciy/xMaM0EH4NNMFT/m2O5Y4/aGAxZj1c3TqaRTnAjv+nJ0Ukd
-	+SOWkKmnl6xjjgDbozmJ6++Wgfv8b6QJ5XZ9o
-X-Received: by 2002:a05:6820:c7c3:b0:717:da:ba2d with SMTP id
- 006d021491bc7-71bf2098c88mr4464530eaf.42.1796616159157; Sun, 06 Dec 2026
- 20:02:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796637304; x=1797242104;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W6RpzBSfxCx/NiF18tsz4KYV8Rg/JEqTlCJR1XBYPfA=;
+        b=BJQMfEcinO4m/0Zr+pXMPKcSSwmxn/TkQsBKsPZ0YX4Iag3eLQC+wfrqxNN3ZGlbm1
+         F6vKjHM0qHVRjf81PQmVq/VG+4oAJO5aoMULHYuzWEVqm5yiVJYLHktk7Q1JbF3pCbzp
+         JaOM24ggXtOBkkQ0t2xhSqQUJfP5/0ajpqB4gilHRpf3ivxG18k0qkPBQsLBJVX4E/yW
+         Kv+tFeyVOAKw1K/kvmcaKGtk2inPRMk6jae0UL69xc53YgY4fRXf48Rllmy8+ohQQtio
+         FJ6F0LbfwZvsrq/FQldAsr5a6QConvHq7Ni8GZ333bnBBDB+Xy90zdZScWrTQAZwggFD
+         UUgw==
+X-Forwarded-Encrypted: i=1; AL+hErGlqWVq/YcJqw4a6SYU6Kc7GgaOtiYkjwhphf2wf1Vk8i45fDnYyn7EhQEV82s046PM4MN7QbY256WSAcMBnw==@kernel.org
+X-Gm-Message-State: AB4q+uEO8djeLAruLtePmDMga7r6vqYZGgMeT6LOFmbZy94S+VHNFISy
+	LlhEYRuAI9MZljeDHEGzEApf8JTF8tJNa9XNPbrsdt9MYdZCraci5JisVAyf3n4+5A82aUEIz6I
+	rK8OCF2KwQcsN4OmrJi9ayHSaTIZpbr9J1SWCsCgdmTcDYJs3yPINsJANWJovGD0=
+X-Gm-Gg: AZFdTZdQjl8nU9ExRWexF4j72I+XjPeOnUtVLXjjgiN/G2LFmpcAMfp1wrXWf51tY6o
+	ggqlZKR+wEbOOl896FJy0ZCf0GVkWiE1vB3PRzEOZ0Yu6ghRaYADulep4rCaNxs60LdS3LXGUIl
+	N1Cd+niFQuI4dQbnGECwRyXUmzzbszOKiAprBTUqOfnDXVC6Lpo/BrmOTJ+HmjHywjojnaWybX8
+	xc1viRAEJMMHN420COiOlv90UrvYiyFGuqwqR64/xH6z2h4T7bmiUklIQMUhCjv2R3GBse1H2O7
+	wIlXsyCcuUIlRKfqHI0SiW+oIzGEp2tskxqPnytLefGaHRSMyWxoQaKXpFmxwmkk2WoB9e4iXUr
+	IUrawN1TYDjIs7i+v6jV77GvWhyPzvWxX+VESoz/sAdZEy6LYaSRaYLrdachv/UBAfrFtEjBNfw
+	xsqg==
+X-Received: by 2002:a17:902:c946:b0:2e9:3ec9:5ad7 with SMTP id d9443c01a7336-2f1ba19546amr107485255ad.39.1796637304496;
+        Mon, 07 Dec 2026 01:55:04 -0800 (PST)
+X-Received: by 2002:a17:902:c946:b0:2e9:3ec9:5ad7 with SMTP id d9443c01a7336-2f1ba19546amr107485015ad.39.1796637304039;
+        Mon, 07 Dec 2026 01:55:04 -0800 (PST)
+Received: from [10.219.56.221] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c609sm46645325ad.34.2026.12.07.01.55.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 01:55:03 -0800 (PST)
+Message-ID: <0ab2074e-5ac1-4167-b3da-76b48b97f1a3@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 15:25:00 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Simon-Pierre Allaire <sp.allaire93@gmail.com>
-Date: Sun, 6 Dec 2026 23:02:28 -0500
-X-Gm-Features: Aa3M54o3iNVb6LQKI3TXFRdEcZPAFPVFZhs9ps4RdZExA_cO5VypNQuQVACyPQ4
-Message-ID: <CAD-QbAjm1E_rFbJkcFYoHKm9fsiX81uSs0Lwq9GfU0u10ZuHTQ@mail.gmail.com>
-Subject: Request: Lenovo ISH firmware for ThinkPad X9-15p Gen 1 (PTL, 21VV)
-To: vsankar@lenovo.com
-Cc: linux-firmware@kernel.org
-Content-Type: multipart/alternative; boundary="000000000000f6e3f80662034b80"
-X-Spam-Status: No, score=1.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,SPF_HELO_NONE,SPF_PASS
-	autolearn=no autolearn_force=no version=4.0.1
-X-Spam-Level: *
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        linux-firmware@kernel.org
+Cc: kssb@qti.qualcomm.com
+From: Saddam Patan <saddam.patan@oss.qualcomm.com>
+Subject: qcom: update ADSP firmware for maili platform
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyOSBTYWx0ZWRfX0/esCZLF9pRk
+ 4DMAgy+r+Ni8MrqCX7x15KMYLuKujjGSUHzuyEZ+NN85vmbpDG2W/h8DswBRgsrVqdJRtr4bpvf
+ w2fxTh9Pl3kGjGB8jj2YldaIM8EBJX+iN4XL7p0ptDg+WVB0nopz2nUJl/1WLRE8rLKMPXGW1QM
+ iM6MckL9laKRFeSHKDBB5mlqcyWrvj8shqz2xGEUyhTBKWR2ET2T9TS8XS5Bj7r5ydtaz45jc2N
+ ftF0JcDQrLgtcLcCdABKagKVEnkDrN/4wmRk+LtavkcdslWpqGMWtdOfWFfULpTEVFLACcLDAky
+ COy2RUnNAoRNaeRyA0V30tkuf/gcuBz+sww7lR3YrOfhTMbzjMOjuk+fSQ1w5xzMs3L/6P9oswy
+ v5cW8VDMiI+wEVwYkSQ0fsSwM/9cy26XbA/Hhq1oITweKjxv6UEX6E3jpfJvyuvj7WzTuZaroTI
+ 4pPqYzQWK881ZWkt3QA==
+X-Authority-Analysis: v=2.4 cv=OqzaWC/t c=1 sm=1 tr=0 ts=6b168279 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=qC_FGOx9AAAA:8 a=AH6YjgvnfuECXgArzEQA:9 a=QEXdDO2ut3YA:10
+ a=1OuFwYUASf3TG4hYMiVC:22 a=fsdK_YakeE02zTmptMdW:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyOSBTYWx0ZWRfX6KQklXTkBFJq
+ t8R7HT63d7CRDpyvEyu7fxf7eHlJmNmHUbDwSePdpZmV395eHpUixE+OIoVLm1MjwfYOj8p863q
+ 5OcDD8z+rc0UjcD76oelh0OBUvVtnDI=
+X-Proofpoint-ORIG-GUID: bmjePtLC7n08lfoQu4soetZ9-REmw6px
+X-Proofpoint-GUID: bmjePtLC7n08lfoQu4soetZ9-REmw6px
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 suspectscore=0 lowpriorityscore=0
+ spamscore=0 clxscore=1015 bulkscore=0 phishscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070029
+X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000f6e3f80662034b80
-Content-Type: text/plain; charset="UTF-8"
+The following changes since commit f567178d07c4873df35be4c7ae6bf2f3d289e860:
 
-Hi Vishnu,
+   Merge branch 'robot/pr-0-1796403265' into 'main' (2026-12-04 17:48:21 
++0000)
 
-Thanks for upstreaming the Lenovo ISH images. Could the ThinkPad X9-15p Gen
-1 (Panther Lake, MT 21VV) get one too? linux-firmware has no image for it
-yet, so the kernel falls back to the generic intel/ish/ish_ptl.bin, which
-the ISH rejects:
+are available in the Git repository at:
 
-intel_ish_ipc 0000:00:12.0: ISH loader: cmd 2 failed 10
+   https://git.codelinaro.org/clo/linux-kernel/linux-firmware.git 
+dsp-fw-mailiadsp
 
-and the sensors behind the ISH (human presence, hinge, ALS) never appear.
+for you to fetch changes up to 7d32f2ae6be5b7281305f534841e75eeec33ebe2:
 
-The image from Lenovo's own Windows package works:
+   qcom: update ADSP firmware for maili platform (2026-12-07 15:22:04 +0530)
 
-   - Package: "Intel Integrated Sensor Solution" n4qhi16w_v2.exe
-   (v5.8.56/57, 2026-03-10), from
-   https://download.lenovo.com/catalog/21VV_Win11.xml
-   - File: Lenovo/FwImage/0004/ishS_SI_5.8.1.7779.bin
-   - Size 780800, sha256
-   e6b42bc5c0cd4814c92890501ca17126595589ad54a7260f7047598b7eb67264
+----------------------------------------------------------------
+Saddam Patan (1):
+       qcom: update ADSP firmware for maili platform
 
-Installed as intel/ish/ish_ptl_53c4ffad_126d57fb.bin:
-
-   - 53c4ffad = crc32(sys_vendor "LENOVO")
-   - 126d57fb = crc32(product_sku "LENOVO_MT_21VV_BU_Think_FM_ThinkPad
-   X9-15p Gen 1")
-   - (c7fe11ef = crc32(product_name "21VVCTO1WW"), if a product_name link
-   is preferred)
-
-Result on kernel 7.0.0-44-generic (Ubuntu 26.04), BIOS N4QET38W (1.17):
-
-ISH loader: load firmware: intel/ish/ish_ptl_53c4ffad_126d57fb.bin
-ISH loader: firmware loaded. size:780800
-ISH loader: FW base version: 5.8.1.7779
-ISH loader: FW project version: 1.0.0.13192
-ish-hid ...: [hid-ish]: enum_devices_done OK, num_hid_devices=2
-
-The human presence sensor reports correctly through hid-sensor-prox / IIO,
-and has worked on every boot since I installed it on 2026-12-04 (used to
-dim and lock when away), including across suspend/resume.
-
-A WHENCE entry along the lines of the T14s 2-in-1 Gen 2 one would cover it,
-e.g.:
-
-File: LENOVO/ish/ish_ptl_lenovo_X9-15p_gen1_5.8.1.7779.bin
-Link: intel/ish/ish_ptl_53c4ffad_126d57fb.bin ->
-../../LENOVO/ish/ish_ptl_lenovo_X9-15p_gen1_5.8.1.7779.bin
-
-Happy to test a submission and give a Tested-by.
-
-Thanks,
-Simon-Pierre Allaire
-
---000000000000f6e3f80662034b80
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><p>Hi Vishnu,</p>
-<p>Thanks for upstreaming the Lenovo ISH images. Could the ThinkPad X9-15p =
-Gen 1 (Panther Lake, MT 21VV) get one too? linux-firmware has no image for =
-it yet, so the kernel falls back to the generic intel/ish/ish_ptl.bin, whic=
-h the ISH rejects:</p>
-<pre><code>intel_ish_ipc 0000:00:12.0: ISH loader: cmd 2 failed 10
-</code></pre>
-<p>and the sensors behind the ISH (human presence, hinge, ALS) never appear=
-.</p>
-<p>The image from Lenovo&#39;s own Windows package works:</p>
-<ul>
-<li>Package: &quot;Intel Integrated Sensor Solution&quot; n4qhi16w_v2.exe (=
-v5.8.56/57, 2026-03-10), from <a href=3D"https://download.lenovo.com/catalo=
-g/21VV_Win11.xml" class=3D"external-link" target=3D"_blank" rel=3D"noopener=
- nofollow">https://download.lenovo.com/catalog/21VV_Win11.xml</a></li>
-<li>File: Lenovo/FwImage/0004/ishS_SI_5.8.1.7779.bin</li>
-<li>Size 780800, sha256 e6b42bc5c0cd4814c92890501ca17126595589ad54a7260f704=
-7598b7eb67264</li>
-</ul>
-<p>Installed as intel/ish/ish_ptl_53c4ffad_126d57fb.bin:</p>
-<ul>
-<li>53c4ffad =3D crc32(sys_vendor &quot;LENOVO&quot;)</li>
-<li>126d57fb =3D crc32(product_sku &quot;LENOVO_MT_21VV_BU_Think_FM_ThinkPa=
-d X9-15p Gen 1&quot;)</li>
-<li>(c7fe11ef =3D crc32(product_name &quot;21VVCTO1WW&quot;), if a product_=
-name link is preferred)</li>
-</ul>
-<p>Result on kernel 7.0.0-44-generic (Ubuntu 26.04), BIOS N4QET38W (1.17):<=
-/p>
-<pre><code>ISH loader: load firmware: intel/ish/ish_ptl_53c4ffad_126d57fb.b=
-in
-ISH loader: firmware loaded. size:780800
-ISH loader: FW base version: 5.8.1.7779
-ISH loader: FW project version: 1.0.0.13192
-ish-hid ...: [hid-ish]: enum_devices_done OK, num_hid_devices=3D2
-</code></pre>
-<p>The human presence sensor reports correctly through hid-sensor-prox / II=
-O, and has worked on every boot since I installed it on 2026-12-04 (used to=
- dim and lock when away), including across suspend/resume.</p>
-<p>A WHENCE entry along the lines of the T14s 2-in-1 Gen 2 one would cover =
-it, e.g.:</p>
-<pre><code>File: LENOVO/ish/ish_ptl_lenovo_X9-15p_gen1_5.8.1.7779.bin
-Link: intel/ish/ish_ptl_53c4ffad_126d57fb.bin -&gt; ../../LENOVO/ish/ish_pt=
-l_lenovo_X9-15p_gen1_5.8.1.7779.bin
-</code></pre>
-<p>Happy to test a submission and give a Tested-by.</p>
-<p>Thanks,<br>Simon-Pierre Allaire<span name=3D""></span></p></div>
-
---000000000000f6e3f80662034b80--
+  WHENCE                  |   2 +-
+  qcom/maili/adsp.mbn     | Bin 20707640 -> 20715784 bytes
+  qcom/maili/adsp_dtb.mbn | Bin 204616 -> 204616 bytes
+  3 files changed, 1 insertion(+), 1 deletion(-)
