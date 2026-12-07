@@ -1,525 +1,452 @@
 Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.30.226.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AED2606A684
-	for <linux-firmware@archiver.kernel.org>; Mon,  7 Dec 2026 10:21:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lenovo.com header.i=@lenovo.com header.a=rsa-sha256 header.s=DKIM202306 header.b=2efy7EgE
-Received: by smtp.kernel.org (Postfix)
-	id 8A7F71F00A18; Mon,  7 Dec 2026 10:21:58 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.148.104
-ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
-	t=1796638918;
-	b=v8jSifKPVGN6Qxfte14RTV3ARnFd0r3JP4grdlXBS9HRPfwDFcYKtJW5/9aoujJWXKRK
-	 Ota6D7gk+tNnJlIaBhyBqnFGu8ZI2PYLLDfMhGbWRBCE8gSnSXHmL2/QYpN0SCiBZz5nB
-	 7sWrqBfy+d/BIkDtlz0UhnsPlXjZCOVnp1Pz12qztl6zcC3v76bC0X5uhQMZD/MewWqYi
-	 sxYNCQVe1/Lgixj5szCQITM4PgNdMdWNp98n+pPnG3Hh7bz0Af2yrOnusjYvK5RGJlHf3
-	 e/kpkKIvwvhyUnl3ndtJ3EwBwNN+mkDk2KDS4IksHPDh5BRzURIoWc2Z64ht/XDolug==
-ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796638918;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
-	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
-	 X-MS-TNEF-Correlator:msip_labels:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:
-	 x-ms-exchange-antispam-messagedata-1:Content-Type:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ptrU6veMg6PzX/w14jV+B3AODV6tFDtHMDsMXmlh8xo=;
-	b=xpGRdfOQMSIGNZJrZBhQZM6P6D7EDf5p9BYB20TiXokvdF2HNrYDRE9oRFGKExDjnIQl
-	 1LN8i2e+psMBpSXC4qMGYgkw9hi0JHve0wKvEX0T72x7pCCzMDoZA4jVRVMfvs7V4rrH3
-	 /1EPXfuOqhSN4Fm1vt4nRM1q92vFvP9Bjba4bWCLRHFylue6EtCFjLAGbgbd5MND1dFKF
-	 PW7vwk4+yh53/tpjXatXz2qd5mtbluNIYK4lAy7IGgnrk3dU++56tYn4Da4EaICsSmRN6
-	 tc/HgkBwargfiWOcgQ7+d9OLnrpht1lU5Kn6UgonCr8ov3m+d7kxxY51zn7XQ9TB1hw==
-ARC-Authentication-Results: i=2; smtp.kernel.org; 
-	dkim=pass header.d=lenovo.com header.i=@lenovo.com header.a=rsa-sha256 header.s=DKIM202306 header.b=2efy7EgE;
-	dmarc=pass header.from=lenovo.com;
-	spf=pass smtp.mailfrom=lenovo.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.148.104
-Received: from mx0a-00823401.pphosted.com (mx0a-00823401.pphosted.com [148.163.148.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7B4611F00A15
-	for <linux-firmware@kernel.org>; Mon,  7 Dec 2026 10:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE9E7606A326
+	for <linux-firmware@archiver.kernel.org>; Mon,  7 Dec 2026 11:51:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNIbGsda
+Received: by smtp.kernel.org (Postfix)
+	id B8BB31F00936; Mon,  7 Dec 2026 11:51:05 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.48
+ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
+	t=1796644265;
+	b=qhWQdpLgB6kC2S3OlSpJKf6iOTZLoyUwZffPAzviKfMt655/7aqKudF81p6w/2l7fitW
+	 u9gcIEYuCvuKWHd7svEa+jAPe/nIO+Z5xXCTRbTCOlBgUz9WR/MVlIB+FdIqQT6HCCVG7
+	 Vlk5myNpaEx1gX9LaNVMO/9aOiaWJFRMVS1LscJKp/m2Pj60BtSxkLXx30LnlwYmEZcOc
+	 N+0f0hLLpagP8NJ9yAI8MXVOyZraKFP6UZLv9tY/Aofpt/wkFAaEu7KvmoXCmzz2wLULT
+	 QDrI9pCm0Ldofg/0La1oI2qeMhkKR0Yj4IPPTFQ1mslfTH6oGZOcVFVYrLYJxaNu8/w==
+ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796644265;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=UNO33hCAMbhcq3vEKI0iOBwbugK3Kfw9LdANmq4nJSk=;
+	b=EonjDvchA4VDWP4pQVaX1fCDb8kUFHAel/DZ+2ANLBZUktPzanmnKO3Qi5gve92eka3O
+	 M2zdsjWVp83TwMvJv7oaLSoek765TfllqS0cSDFpDzlIgJXeAYmsTyWXt6Lbo8kplA7hO
+	 02u27mKAC8bb2PI7lf1vSmtfqyqWA76nl56r6M5gab2nKhtvlSVA/Vlyhjrm1eZ/uKQp+
+	 0ATV8GkH9kWcTnJY2TJMjQwg8+a8A4i+SQIDxYMEoAZyAub3skGvEWCC2zYWrvVB5ZiBU
+	 9Aq2VcjNo1cfaZ206fdNv2BdCY+lCgoN95heb310bSyAwtE16DqTaIkVdFqkxW1x7nw==
+ARC-Authentication-Results: i=2; smtp.kernel.org; 
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNIbGsda;
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EC8C81F00A07
+	for <linux-firmware@kernel.org>; Mon,  7 Dec 2026 11:51:04 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lenovo.com header.i=@lenovo.com header.a=rsa-sha256 header.s=DKIM202306 header.b=2efy7EgE
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 7B4611F00A15
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=reject dis=none) header.from=lenovo.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=lenovo.com
-Received: from pps.filterd (m0355085.ppops.net [127.0.0.1])
-	by mx0a-00823401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jTbi2826697;
-	Mon, 7 Dec 2026 10:21:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lenovo.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=DKIM202306; bh=ptrU6veMg6PzX/w14jV+B3A
-	ODV6tFDtHMDsMXmlh8xo=; b=2efy7EgEsTGV8IyzuuFZ2Onhquf8CH1RrLSrFF1
-	SWI51DZcVFRcUj2QROViSoiBPmTCABURYmEYeZEQGMghinkwCU7cagHrNJDwNW3J
-	vjmh6600ObdATLL36zl3FIdY9IyLH8AIzRuTBBaNkkacwuCrx9gk5MUnnee8FT/k
-	DiolJrxhTbg1XhHCRkgOFsEbriSUaVvNU4r4cgPQUc6sRdZcnY06xna7MyEqPiNs
-	VKfv8OD0wDlLD4gOCGNbX1jnqlqRgUdHth5RuBT6K6QXgQYcH0Xyi7ypxrFU2MN6
-	rBNGrdF2l+nIjqpseIiqt1T7WlP0OWbXZZnRfIJ2tTIJ9HA==
-Received: from os0p286cu010.outbound.protection.outlook.com (mail-japanwestazon11011069.outbound.protection.outlook.com [40.107.74.69])
-	by mx0a-00823401.pphosted.com (PPS) with ESMTPS id 4jd14dskdc-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 10:21:49 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Gxrd1470Db2DpOkMoiN+Zg8Q6b0Pa4kZrJaC9qoLkFsYcCXtD+ioDB1OvXfHLMoYhg492bcKvcNMuZY03H9hfByr8c4TcxOceE/v/dBAI9R5ut4H++P2D3mHr0UK0h4QxnhwBepg9KhBuAaZN/JCDznv5lofD6Gg0o2Uwrrfk8XG08r9K5EfU7KGKLR05A3CZ/JXOLqjK2I7d+mfWIFLFv3QNQgNWnq9l/iPlu+b/tAe94AUjiUR2lhASxKXESUxxDEqLZEomzuZ42Wj6UHocVTNThJYqXcd4GehG1UbSVRHbj6J39H6w/mxzcCeUc98yCwbnkbC60kfdp9h9pgt2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ptrU6veMg6PzX/w14jV+B3AODV6tFDtHMDsMXmlh8xo=;
- b=Iirj9EsSiqMeb6rZ6Q6K97lmEvmzjhf26KJSH92o9bnKl5xmzdZS2OoZnj3kpf7saceMtJP39BwUBwZ09+lak5UlZz1PcCBRT0DAyTpWnp0q1veB9/aXcgVvqT+zbqA/nThz07Pf/8jF6vUjhp/9yLAEWibqjFwBcLqNvvTQ4bJiLt3N6H3msc/l8XacnQ1dmBKgt3wx4gsilcf4+AqFHYmiBbkIq+PPowEvm8OKKY77bbT8t4Cz4p9Gmw3RwKMih6vNJLb7PhvPfCN2/Qb3UR/Pb5fTUGm7h6b2jiB6g6pDNcwYsyb05coankCuYH1cKXffLNdkllleQxl2znX1qA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=lenovo.com; dmarc=pass action=none header.from=lenovo.com;
- dkim=pass header.d=lenovo.com; arc=none
-Received: from TY4PR01MB563506.jpnprd01.prod.outlook.com
- (2603:1096:403:704::16) by TY4PR01MB16985.jpnprd01.prod.outlook.com
- (2603:1096:405:335::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 10:21:43 +0000
-Received: from TY4PR01MB563506.jpnprd01.prod.outlook.com
- ([fe80::1834:7052:4269:1045]) by TY4PR01MB563506.jpnprd01.prod.outlook.com
- ([fe80::1834:7052:4269:1045%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 10:21:43 +0000
-From: Vishnu Sankar <vsankar@lenovo.com>
-To: Simon-Pierre Allaire <sp.allaire93@gmail.com>
-CC: "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
-        Mark Pearson
-	<mpearson@squebb.ca>,
-        Chi-Wei Chen50 <cchen50@lenovo.com>,
-        Richie roy Jayme2
-	<rjayme2@lenovo.com>
-Subject: Re: [External] Request: Lenovo ISH firmware for ThinkPad X9-15p Gen 1
- (PTL, 21VV)
-Thread-Topic: [External] Request: Lenovo ISH firmware for ThinkPad X9-15p Gen
- 1 (PTL, 21VV)
-Thread-Index: AQHdhf/TO0I+opHLpkGWOzdO1ODn8LdRXTtw
-Date: Mon, 7 Dec 2026 10:21:43 +0000
-Message-ID:
- <TY4PR01MB56350620E64C85C711A64B3D9DD6572@TY4PR01MB563506.jpnprd01.prod.outlook.com>
-References:
- <CAD-QbAjm1E_rFbJkcFYoHKm9fsiX81uSs0Lwq9GfU0u10ZuHTQ@mail.gmail.com>
-In-Reply-To:
- <CAD-QbAjm1E_rFbJkcFYoHKm9fsiX81uSs0Lwq9GfU0u10ZuHTQ@mail.gmail.com>
-Accept-Language: en-IN, en-US
-Content-Language: en-IN
-X-MS-Has-Attach: yes
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=lenovo.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TY4PR01MB563506:EE_|TY4PR01MB16985:EE_
-x-ms-office365-filtering-correlation-id: 57244d09-2434-489d-0109-08df544be40d
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|6049299003|1800799024|10070799003|366016|376014|23010399003|22082099003|18002099003|261102123227099003|38070700021|10067099003|56012099006|260925021911599003|260925022911599003|260925021311599003|261022075727099003|261026121527099003|261026140227099003|261022115727099003|261022105027099003|261028144727099003|261021121427099003|261009223027099003|11063799006|13003099007|4013099003|4053099003|8096899003;
-x-microsoft-antispam-message-info:
- rghusKaKtVWtcUlJ7cnK5j3g9X/bUxl6G2ds/giTkhgWW7u/d9IuE3Cc/qmVM8xQleY8CKWz0aV1NLS2HzSRDT9ATzki+af6vL3IrXYKCmfmP45qKxgAq6DbPHfKd4g7CXu+zT0nTcE0J9jJOmY5nxf9SJzieUVyV+q/XM7sqPqftlcpVfH/JHM2Yo9s+1u3psr4cNMY1XW1+IVoT3pc/FffiBy1KEYilg/T145WpaMMf7W6LN2I4SAPZ+E6iPtPt4i1XopZAIEYQzVV+3I/z+3yp8O88BvcYfgFmHn7Y54X0BhR1mAmVpwPrKrK044RqyTC/wA7ypm7rHO6DHzgQloCRsTF+nBJA2enIwgpSiRB2rIR+57M+BvMnpfPGCrpC11tGf6ne16LgbcJtDv7C3wCH+T4nfhMU2TdlqeZMe5oUB0qgXLfPgkhoyTqDz81Rc8mjg5fBIVcpoBPPn7bRQqiTSOZtr5it97RF3JyNekp+akAzPZkIoqRRCp1qWdm3ykK8fQWRuZ4qhyl1iD5oZh2kLqK5HpqBv9se985etbFze5o5ZCE+2jFMQTv7LId+7UtBTYrZHBk0BtFHs9q6I/NUqVFv6Hlxs/LbHnowyvV+J2QCJ6D+xUn5VzBn2ONi0+SQVvCRihlatO8MwrzmzpSWGzGycGhvL/ahjeiK+rKchZCKND5G0WjE16ng8Yh
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY4PR01MB563506.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(6049299003)(1800799024)(10070799003)(366016)(376014)(23010399003)(22082099003)(18002099003)(261102123227099003)(38070700021)(10067099003)(56012099006)(260925021911599003)(260925022911599003)(260925021311599003)(261022075727099003)(261026121527099003)(261026140227099003)(261022115727099003)(261022105027099003)(261028144727099003)(261021121427099003)(261009223027099003)(11063799006)(13003099007)(4013099003)(4053099003)(8096899003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?NnyLQNil7crYU0EQY6lpAqY+NNfDcSsK8PtAfZkRLdQ1tTspKWZ09KedMrZy?=
- =?us-ascii?Q?oEfpwoATXFjkKgMwFJnOt57vnrR4tPXiGBCnTXGD8xjVm287d2rDIOZWSEZg?=
- =?us-ascii?Q?LezxqXrz1dT2RBFRdL8CE3RYvBy/CuyVLERYIqqVOFP7cQb9fnkSTskleKc/?=
- =?us-ascii?Q?1lJuSERxX9gcWwgteguNHRGmgLE7GDdl6FIfQPIY1zttHlkkvBUAjBPGlATC?=
- =?us-ascii?Q?IjXKWQJADsfAIOhAvBpGvdhu3nqINDYbL2xb8mMumapimfHKUDiHCvDgcQlW?=
- =?us-ascii?Q?OhMa51+olBxRtGjMMT0NaTcoOe3YMZioq0W1Tc0RK1hT9CXxK6tHbwJOID1B?=
- =?us-ascii?Q?GHVULZXemzmJ6SnPWapB5ErHk+lmJel9wK6YZjEr+lW8yMNAB5wfA2E1ZE9F?=
- =?us-ascii?Q?eHN2prd13gmuSxN05vpW6S4LkntU2V7i7qYsq5TTRScW908pp0TlJb81edAm?=
- =?us-ascii?Q?4Fg3uytv8e2m5tky1Tf5EzhIXZqvWWad1nQy7qD7/hjUMbmqlYZygtkHi6Og?=
- =?us-ascii?Q?rRCHCTohW7Y41lnryMPz6A7Bz07xO0q7lz7fY3M0xP1pEGJnnYYjI+pABnZA?=
- =?us-ascii?Q?eYF+j8Z10mcrR92XkvLwxMRceLLtNmgTm4/81dwk3SslXYlrrvnu+BA00kkO?=
- =?us-ascii?Q?EuOv3obiEeuTNKIpIlK1oL4BAvDWSKUUH/SfIJGgRgzx7uR9jWzePuHY3sGM?=
- =?us-ascii?Q?ydJZuBOVtW3pJAmt21LFmT5zpUNjcmyEyUkKV55rQC1ewAnLH5gVT3hVAf/+?=
- =?us-ascii?Q?3gXsO+GtcMvzQ94mvMnE/mSAV47jpFls/10mVsV9rhoUIxUjDjylGpyiythu?=
- =?us-ascii?Q?250pcycjxAxr1PjCMs/oMy08N8TK6Z2WCavHe6f+Vg48jCyMMC86NBeEGJmZ?=
- =?us-ascii?Q?hDSIgRlJbpmTTiFF9qyAJarF9ixLZocQf4xR3NQInwOPDuDThfsyK7MMELXz?=
- =?us-ascii?Q?cQCFTyJPa/pCc+AjWlIYwacZthMwUoHNCAO28uqCToyzWHh9t5QAyJtF+Uis?=
- =?us-ascii?Q?dfdl+ifSHzyxD5bAxOtR3tWJLTutE91FcP+NJom7Hcbi0dUDhlB3ZvZa0bsh?=
- =?us-ascii?Q?osHkTSvx/LYuZhGUYUvJp2ZGzWQJSMs1BZ16DtfMaMc4w7W0sl86vKNyljz3?=
- =?us-ascii?Q?IQguTS0E1pFM615oBv1Td3NsyWXZXj1tymy1a1UmhiTClNeLPnOitohRI63z?=
- =?us-ascii?Q?zS0Lcm4wsZDeKEh5nqJ7UFMN8orCcWkdB4yyRRVPSgCQ5dahMj+aG8ra4UwJ?=
- =?us-ascii?Q?irZ8lK3GVE5VPdZUwr+jetBBQr501vXnrqww8g+6VR7MIR4qdrqMOxkDoTZf?=
- =?us-ascii?Q?NAxxZuaEY/O1gizhMm6BbbpjGGUiwHD0R+dXc0ONrhoRwYIJm7UhwCfL0r+R?=
- =?us-ascii?Q?IWRMonYXuql2mQZDmWA3ZgHznWvVQVd4yQ1Vda/6pdI1r/trcX2oaSVO2IUG?=
- =?us-ascii?Q?a4Qiuw2pH4O8pvQcIqMALPyaqMaeK9YG+xYyexVwTrf4Ij8PmvaOUibt3F7Y?=
- =?us-ascii?Q?RpQO/40ri2/O8e1hVTJd0Ug+AxacRK0OK2Qf7wp+IIEXQzfyx/GDlQ62T6MV?=
- =?us-ascii?Q?gzlbzN0gj/JWuadQz1aq2N1IFSlx0fUE/PAD82s8M56xBHi+QShZH8UED7jE?=
- =?us-ascii?Q?0PVxl6vcr77Hr4k5DQO0lCBNkhOvrIyoDi7icb8SjdhTLAB/r2xvCzNFjbTX?=
- =?us-ascii?Q?Ue4rdI+5AZr6gtqbAKSWic2YPDqcrTXVAnLNUaI/sn2kNBK8sVYjHoM4RC9n?=
- =?us-ascii?Q?7FUwmWJmgnU7617T0gJBRZ6gtlT0iBh41TyW+iUPrpc2buMq+YaWBpeqFXSc?=
-x-ms-exchange-antispam-messagedata-1: WSE3sMu+ND5eiA==
-Content-Type: multipart/related;
-	boundary="_006_TY4PR01MB56350620E64C85C711A64B3D9DD6572TY4PR01MB563506_";
-	type="multipart/alternative"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNIbGsda
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org EC8C81F00A07
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-843cf077f10so4747222a34.1
+        for <linux-firmware@kernel.org>; Mon, 07 Dec 2026 03:51:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796644264; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MSKX5E1GP5dJp54bAldgmWcFd2uvguFt0XdCjnBN/umgUIduUYmmD/GYP+WVelBpU6
+         zf3moqbp2o9hnxB/C0TiSPLk4gwU4sXcBa71kr+/+CE7qATwyR0p2XXlkhV1LOTAxYoo
+         XuhSxHUsQtqQLHnkFgOGhXJqqILY8n+3fTz9GCBlxKdKcwTJK62FXRvI8UvbPHIdFy/R
+         aUPmgfLwED90+ACY0C4dHdO/hndiG260W4BoLkDeGEPrexknNNgkVsZm2kZL62oUo/k5
+         3t4rZWNojlz+VXDCFbYDiMqjK4huW42j+DDyTmIAPobeeKmGeOIFihKohIWGd45F1F2A
+         sZMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=UNO33hCAMbhcq3vEKI0iOBwbugK3Kfw9LdANmq4nJSk=;
+        fh=lZJNIHLJt/paUxUUgcNDC8qiEjdGG8U4Af3yyvwVH5w=;
+        b=cjzrnIsxaCcIOVPzLdV0DYI7q+MOfqdLbBkDz6umiR0NWq8+sQPS9A3ianD03Ytoc6
+         ehgVyVixyyXOnJT4bnor/mQWRtmJ/rE7EKGtVRNBqSfK85/HqTQyapMBQ90SP96uw11e
+         hlas7Sdx05lAxcOeCjyD4xB6SLEGG/7cFVD189oaAouVVR7g+SsA/fIIAFKCfjA6a/pI
+         PHaa2kpEZliMwFnODcICb5+k+Yu49X0dTASgcaczlkN75JoMZ9Z6A1LZLQDxbhbty4JW
+         Vpu06tBval+sb2Wh8refwI6isWBoYZBBtW0ZCwLk4+Slp28E84IW0ydKUZvIUZWZoJQ9
+         JjDw==;
+        darn=kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796644264; x=1797249064; darn=kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UNO33hCAMbhcq3vEKI0iOBwbugK3Kfw9LdANmq4nJSk=;
+        b=cNIbGsdazWFCOwR3KF+FrXJCzaw/bKgUj2H6Rb2FlGXHJOwlVfhqsrLEfUAXyW9/Lv
+         NAOMeYB6RXd6p7/Y/6G3Jfnms6q3fy6i3tIaMKK9ps+LroRZ51rVSGUq1w0cNHRwGMO/
+         vKuALjALBPa1jBlHs9H7i1bsgrHCLwaCwGTgjR789RnP8MBEmye+CzCQ1uziUpkP5c+Z
+         4JXydND/g8VorUl7jaZjAA4lqm2HkHwC439rLhpQoIAky69+KfTSOku8UsTJVxmvbi6k
+         S7bqptTe22onvE2MapGrQudaqg2UKT5pcpuoOivBWBMl/k/SjlFu0+9Vzv3wAOxqWh0F
+         U6zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796644264; x=1797249064;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UNO33hCAMbhcq3vEKI0iOBwbugK3Kfw9LdANmq4nJSk=;
+        b=shdg1QZyRplTjtj8UtHC7y9te++/qEvX6IJgOLFq+siafpQzXaO1AKxd2iPrLmaKxv
+         CE13HBRP+QEKo1fuqRirPIzLJp7PJfdZeeDxHZncDox96yeMnpaNaw8C8ox1YrTfh9a1
+         446TfMNWKkVYOJL6Jn/VIsTSmgPePCsEvc+mVERfeLp/4VomlG7+BgbX7+fEJpBRwLwX
+         /1ha8xG/87XdKXqUeKhKxYaxm0qgl+K15h7NqgBBk1UwTyI8xV9jZEADRmjgjU8TsXmO
+         jXKY6hl8bC/fNrKKB4G2Hr+zx/I6Mexp4UuNnKLItcN+ToHQnGTkW9ybKUyqHuUgJIVP
+         crWw==
+X-Gm-Message-State: APuU4Z8Co7CtAtov4c2Xq3L9JNTsg/2wCiTLpQVuoRWGd54nNlbnaXou
+	idCxgn1VxguOFjvu6XxlTPfuRO6vtTrNWZtjsdtCKpK1BItrmY7Pk+JDytIp9HqiZ8WtyRN9bIo
+	VZX587jqduuiFDzpGmpWBxetV8ab1/K20jZ4OpsDId2xhgONhgpOB6zw6gBjYhbGxu11YkEI=
+X-Gm-Gg: AZFdTZeg5iWsOfHNO5jLC3CxmJJoEKxJKCInGfyLDBZR2xh6Pol2E9C1+iwqvNBEGIV
+	y8sKDdY8DqeN4z6aYRCUirTCYZrXIWeVkl7oGOxXX6QEMnWavtzVBoWR11nSnpEPRkmrjw+i+Td
+	kvPBzqx9wIlRmwK65BdPkSF0IbjqaDnpGFK0MeHTGzEg4CN1/lDJKulDN1AEHbDyyvkcqbTZ4Fp
+	Kh0ooWvqK0j1K1flZ1vkAEp6CAZLO/huAJ/gBRDEKbTIH2eqGiyJowCA1BSsLzXssUpjqM+NPXM
+	CrY3Oh2i89HVBEhMxhr9TDeOcc/Gewh602UZKSBEUyZsjlLKph2K5jerKIOuN5nCystVaHn0Cye
+	ix1QI3DtR1gHlsETtBUw/rek60oTZiM10epAq
+X-Received: by 2002:a05:6808:4f67:b0:567:f5d0:741c with SMTP id
+ 5614622812f47-57f207e2552mr9332008b6e.34.1796644263749; Mon, 07 Dec 2026
+ 03:51:03 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
-	mBtXeeoaFUxccjy2kxt1UxF9zuaojAnCn4CZdSzURzNmtRph1KqLaplBGaiw5n9A9rQAEO67hF7pt7aNJzr5PLd7XV8aV+chj0RL9NkMCHHmwzlPjfyA3XSO52pPMmroPHfjZYyME6DHdS15m8PCxHFYNErRNX7mDC+xi8i0ylH5n63v2apdeFL4hMy0rjT+DLyjeaWyYGRuZ+aYx46aJBpGubIj/+sKZWhOaoL36OJlpDo/9a4Scqylj0l7aEKVeUPy4CYkscxE+3jsIcCSypzUXscmd/ifOxSEIADihTb+iyw8IIWW+fQgN+IlD95uGR7Z97LdpzrPi3KHjMsThQ==
-X-OriginatorOrg: lenovo.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TY4PR01MB563506.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 57244d09-2434-489d-0109-08df544be40d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 10:21:43.5220
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 5c7d0b28-bdf8-410c-aa93-4df372b16203
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: XoZw4GiHLQYn+kvIsdDj1bfDdKX18a3yx9fVqyoZtdnrRjaKkGbVXme9NmykrOXwaPP0z06BYCOK7zrJhknEAA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB16985
-X-Proofpoint-GUID: 7UaSJKwQOzC3Al--d7_4xtMyIrzs58pq
-X-Proofpoint-ORIG-GUID: 7UaSJKwQOzC3Al--d7_4xtMyIrzs58pq
-X-Authority-Analysis: v=2.4 cv=DeyCOftW c=1 sm=1 tr=0 ts=6b1688bd cx=c_pps
- a=WDLBdkdy1SzFaI2Xv09TMg==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=2RTuljz969oO5usasWGy:22 a=ohM_6DErYqYCNn4jCPz8:22
- a=8k6WQxmsAAAA:8 a=3j4BkbkPAAAA:8 a=BkpHzsgbAAAA:8 a=jU4qhlNgAAAA:8
- a=svKqqNJeAAAA:8 a=JqEG_dyiAAAA:8 a=vnREMb7VAAAA:8 a=pGLkceISAAAA:8
- a=VwQbUJbxAAAA:8 a=UFiuiNGx-dhwCLknVDYA:9 a=lqcHg5cX4UMA:10 a=CjuIK1q_8ugA:10
- a=7ieGRf8jH1Rkgao-RBQA:9 a=5EalBliwFiycqYze:21 a=frz4AuCg-hUA:10
- a=_W_S_7VecoQA:10 a=HXjIzolwW10A:10 a=T6a71-JsGAwA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMCBTYWx0ZWRfXzc3oRBxDWk65
- TFGV0of4AWuOQQK25pebYXcXoupVgc6rwpFzcHv81gLiP8J2omrH1FhppZw0fgY3B0NS1YBFxg5
- UhJ2uJHcbleRDNHH2KAxpUf4EAirFI/FCTjNA3h/bxCICP1XMTZs2rWHvlIQgW61i6v/s6kQFhP
- /Ugeoqn9rd5wiB4n/lyvV8iKLVW5SK3EcK3H3hyOhI8WDL3YHhCpPrV7qf8qMYfscLNP+tM3cFc
- Cl56FxXgglEl85ZALNYsfCz/+9xFTuyjEBbmJnbKvinzDFOoZq9hT//zjh3BArtE4U1u95y43bP
- W87WlF7IToCi/B3fW0rGIvew0A3A8u+n5RKBc9VKA5pIiYr7Nfb7Uqg/fpQMqhQsfS49Iav+fJW
- tdGZWXAPpkAMNMZqWsl3siuImBKj+AzfwaWFQ/y42tFxzNQ81wyaJeWu0VM1ifcB+HKvDB92/Ft
- Bh/MDDfu9jYJvfK4woA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMCBTYWx0ZWRfX2+FQNiVgCY+y
- C0GeDvEgxkUrooasFsREuqEg49knbp3+qekx8TX0bB1H3eJVZOGZ+m49+uNtVn97E6EfLqPydKx
- /aYx3H2Bh6VB1bjNr4GQeJXzM1haHOU=
-X-Proofpoint-Virus-Version: 
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 spamscore=0 bulkscore=0 phishscore=0 suspectscore=0
- lowpriorityscore=0 priorityscore=1501 malwarescore=0 impostorscore=0
- clxscore=1011 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=-20 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070030
-X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	HTML_MESSAGE,SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no
-	version=4.0.1
+References: <CAD-QbAjm1E_rFbJkcFYoHKm9fsiX81uSs0Lwq9GfU0u10ZuHTQ@mail.gmail.com>
+ <TY4PR01MB56350620E64C85C711A64B3D9DD6572@TY4PR01MB563506.jpnprd01.prod.outlook.com>
+In-Reply-To: <TY4PR01MB56350620E64C85C711A64B3D9DD6572@TY4PR01MB563506.jpnprd01.prod.outlook.com>
+From: Simon-Pierre Allaire <sp.allaire93@gmail.com>
+Date: Mon, 7 Dec 2026 06:50:52 -0500
+X-Gm-Features: Aa3M54praSnXPbpoYsGwXuOnDCrGjQi_x1nsxXrOHb6KukjequAQ-hd-NkCSo7I
+Message-ID: <CAD-QbAhEfXoTiOwrrxQtq7rF+n-yds1EXMDFWQtYH4F7QpbF+A@mail.gmail.com>
+Subject: Re: [External] Request: Lenovo ISH firmware for ThinkPad X9-15p Gen 1
+ (PTL, 21VV)
+To: vsankar@lenovo.com
+Cc: linux-firmware@kernel.org, mpearson@squebb.ca, cchen50@lenovo.com, 
+	rjayme2@lenovo.com
+Content-Type: multipart/related; boundary="000000000000212214066209d7a4"
+X-Spam-Status: No, score=1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MIME_HTML_MOSTLY,
+	SPF_HELO_NONE,SPF_PASS,T_KAM_HTML_FONT_INVALID autolearn=no
+	autolearn_force=no version=4.0.1
+X-Spam-Level: *
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---_006_TY4PR01MB56350620E64C85C711A64B3D9DD6572TY4PR01MB563506_
-Content-Type: multipart/alternative;
-	boundary="_000_TY4PR01MB56350620E64C85C711A64B3D9DD6572TY4PR01MB563506_"
+--000000000000212214066209d7a4
+Content-Type: multipart/alternative; boundary="000000000000212212066209d7a3"
 
---_000_TY4PR01MB56350620E64C85C711A64B3D9DD6572TY4PR01MB563506_
-Content-Type: text/plain; charset="us-ascii"
+--000000000000212212066209d7a3
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Simon-Pierre,
-Thank you for the detailed information and testing results.
-We will discuss this with our firmware team and obtain the latest available=
- ISH firmware for the ThinkPad X9-15p Gen 1. We will then validate it on Li=
-nux and proceed with upstreaming it to linux-firmware.
-Thank you for offering to help with testing and validation.
-________________________________
+=F0=9F=8E=89
 
-Vishnu Sankar
-Staff Engineer, SW
-Minatomirai Center Bldg, 21F
-3-6-1 Minatomirai, Nishi-ku, Yokohama, Kanagawa
-220-0012 JAPAN
+Simon-Pierre reacted via Gmail
+<https://www.google.com/gmail/about/?utm_source=3Dgmail-in-product&utm_medi=
+um=3Det&utm_campaign=3Demojireactionemail#app>
 
-Open-Source Platform Engineering
-Lenovo Japan
+On Mon, Dec 7, 2026, 5:21=E2=80=AFa.m. Vishnu Sankar <vsankar@lenovo.com> w=
+rote:
 
-[Phone]
- [Email] vsankar@lenovo.com<mailto:%22%20+%20sEmail%20+%20%22>
-
-
-
-Lenovo.com<http://www.lenovo.com/>
-Facebook<http://www.facebook.com/lenovo> | Instagram<https://instagram.com/=
-lenovo> | LinkedIn<https://www.linkedin.com/company/lenovo> | TikTok<https:=
-//www.tiktok.com/@lenovo> | X<https://twitter.com/lenovo> | YouTube<https:/=
-/www.youtube.com/lenovovision> | Privacy<https://www.lenovo.com/gb/en/priva=
-cy-selector/>
-
-[cid:32075c68-275e-4733-8f8d-4c040bfe21a2]
-
-
-
-
-
-________________________________
-From: Simon-Pierre Allaire <sp.allaire93@gmail.com>
-Sent: 07 December 2026 13:02
-To: Vishnu Sankar <vsankar@lenovo.com>
-Cc: linux-firmware@kernel.org <linux-firmware@kernel.org>
-Subject: [External] Request: Lenovo ISH firmware for ThinkPad X9-15p Gen 1 =
-(PTL, 21VV)
-
-
-Hi Vishnu,
-
-Thanks for upstreaming the Lenovo ISH images. Could the ThinkPad X9-15p Gen=
- 1 (Panther Lake, MT 21VV) get one too? linux-firmware has no image for it =
-yet, so the kernel falls back to the generic intel/ish/ish_ptl.bin, which t=
-he ISH rejects:
-
-intel_ish_ipc 0000:00:12.0: ISH loader: cmd 2 failed 10
-
-
-and the sensors behind the ISH (human presence, hinge, ALS) never appear.
-
-The image from Lenovo's own Windows package works:
-
-  *   Package: "Intel Integrated Sensor Solution" n4qhi16w_v2.exe (v5.8.56/=
-57, 2026-03-10), from https://download.lenovo.com/catalog/21VV_Win11.xml
-  *   File: Lenovo/FwImage/0004/ishS_SI_5.8.1.7779.bin
-  *   Size 780800, sha256 e6b42bc5c0cd4814c92890501ca17126595589ad54a7260f7=
-047598b7eb67264
-
-Installed as intel/ish/ish_ptl_53c4ffad_126d57fb.bin:
-
-  *   53c4ffad =3D crc32(sys_vendor "LENOVO")
-  *   126d57fb =3D crc32(product_sku "LENOVO_MT_21VV_BU_Think_FM_ThinkPad X=
-9-15p Gen 1")
-  *   (c7fe11ef =3D crc32(product_name "21VVCTO1WW"), if a product_name lin=
-k is preferred)
-
-Result on kernel 7.0.0-44-generic (Ubuntu 26.04), BIOS N4QET38W (1.17):
-
-ISH loader: load firmware: intel/ish/ish_ptl_53c4ffad_126d57fb.bin
-ISH loader: firmware loaded. size:780800
-ISH loader: FW base version: 5.8.1.7779
-ISH loader: FW project version: 1.0.0.13192
-ish-hid ...: [hid-ish]: enum_devices_done OK, num_hid_devices=3D2
-
-
-The human presence sensor reports correctly through hid-sensor-prox / IIO, =
-and has worked on every boot since I installed it on 2026-12-04 (used to di=
-m and lock when away), including across suspend/resume.
-
-A WHENCE entry along the lines of the T14s 2-in-1 Gen 2 one would cover it,=
- e.g.:
-
-File: LENOVO/ish/ish_ptl_lenovo_X9-15p_gen1_5.8.1.7779.bin
-Link: intel/ish/ish_ptl_53c4ffad_126d57fb.bin -> ../../LENOVO/ish/ish_ptl_l=
-enovo_X9-15p_gen1_5.8.1.7779.bin
-
-
-Happy to test a submission and give a Tested-by.
-
-Thanks,
-Simon-Pierre Allaire
-
---_000_TY4PR01MB56350620E64C85C711A64B3D9DD6572TY4PR01MB563506_
-Content-Type: text/html; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+> Hi Simon-Pierre,
+> Thank you for the detailed information and testing results.
+> We will discuss this with our firmware team and obtain the latest
+> available ISH firmware for the ThinkPad X9-15p Gen 1. We will then valida=
+te
+> it on Linux and proceed with upstreaming it to linux-firmware.
+> Thank you for offering to help with testing and validation.
+> ------------------------------
 >
-<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
-ttom:0;} </style>
-</head>
-<body dir=3D"ltr">
-<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
-margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
-vice, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);=
-">
+> *Vishnu Sankar*
+> Staff Engineer, SW
+> Minatomirai Center Bldg, 21F
+> 3-6-1 Minatomirai, Nishi-ku, Yokohama, Kanagawa
+> <https://www.google.com/maps/search/3-6-1+Minatomirai,+Nishi-ku,+Yokohama=
+,+Kanagawa+%0D%0A220-0012+JAPAN?entry=3Dgmail&source=3Dg>
+> 220-0012 JAPAN
+> <https://www.google.com/maps/search/3-6-1+Minatomirai,+Nishi-ku,+Yokohama=
+,+Kanagawa+%0D%0A220-0012+JAPAN?entry=3Dgmail&source=3Dg>
+>
+> Open-Source Platform Engineering
+> Lenovo Japan
+>
+> [image: Phone]
+>  [image: Email]*vsankar@lenovo.com* <%22%20+%20sEmail%20+%20%22>
+>
+>
+>
+> *Lenovo.com* <http://www.lenovo.com/>
+> *Facebook* <http://www.facebook.com/lenovo> | *Instagram*
+> <https://instagram.com/lenovo> | *LinkedIn*
+> <https://www.linkedin.com/company/lenovo> | *TikTok*
+> <https://www.tiktok.com/@lenovo> | *X* <https://twitter.com/lenovo> |
+> *YouTube* <https://www.youtube.com/lenovovision> | *Privacy*
+> <https://www.lenovo.com/gb/en/privacy-selector/>
+>
+>
+>
+>
+> ------------------------------
+> *From:* Simon-Pierre Allaire <sp.allaire93@gmail.com>
+> *Sent:* 07 December 2026 13:02
+> *To:* Vishnu Sankar <vsankar@lenovo.com>
+> *Cc:* linux-firmware@kernel.org <linux-firmware@kernel.org>
+> *Subject:* [External] Request: Lenovo ISH firmware for ThinkPad X9-15p
+> Gen 1 (PTL, 21VV)
+>
+>
+> Hi Vishnu,
+>
+> Thanks for upstreaming the Lenovo ISH images. Could the ThinkPad X9-15p
+> Gen 1 (Panther Lake, MT 21VV) get one too? linux-firmware has no image fo=
+r
+> it yet, so the kernel falls back to the generic intel/ish/ish_ptl.bin,
+> which the ISH rejects:
+>
+> intel_ish_ipc 0000:00:12.0: ISH loader: cmd 2 failed 10
+>
+> and the sensors behind the ISH (human presence, hinge, ALS) never appear.
+>
+> The image from Lenovo's own Windows package works:
+>
+>    - Package: "Intel Integrated Sensor Solution" n4qhi16w_v2.exe
+>    (v5.8.56/57, 2026-03-10), from
+>    https://download.lenovo.com/catalog/21VV_Win11.xml
+>    - File: Lenovo/FwImage/0004/ishS_SI_5.8.1.7779.bin
+>    - Size 780800, sha256
+>    e6b42bc5c0cd4814c92890501ca17126595589ad54a7260f7047598b7eb67264
+>
+> Installed as intel/ish/ish_ptl_53c4ffad_126d57fb.bin:
+>
+>    - 53c4ffad =3D crc32(sys_vendor "LENOVO")
+>    - 126d57fb =3D crc32(product_sku "LENOVO_MT_21VV_BU_Think_FM_ThinkPad
+>    X9-15p Gen 1")
+>    - (c7fe11ef =3D crc32(product_name "21VVCTO1WW"), if a product_name li=
+nk
+>    is preferred)
+>
+> Result on kernel 7.0.0-44-generic (Ubuntu 26.04), BIOS N4QET38W (1.17):
+>
+> ISH loader: load firmware: intel/ish/ish_ptl_53c4ffad_126d57fb.bin
+> ISH loader: firmware loaded. size:780800
+> ISH loader: FW base version: 5.8.1.7779
+> ISH loader: FW project version: 1.0.0.13192
+> ish-hid ...: [hid-ish]: enum_devices_done OK, num_hid_devices=3D2
+>
+> The human presence sensor reports correctly through hid-sensor-prox / IIO=
+,
+> and has worked on every boot since I installed it on 2026-12-04 (used to
+> dim and lock when away), including across suspend/resume.
+>
+> A WHENCE entry along the lines of the T14s 2-in-1 Gen 2 one would cover
+> it, e.g.:
+>
+> File: LENOVO/ish/ish_ptl_lenovo_X9-15p_gen1_5.8.1.7779.bin
+> Link: intel/ish/ish_ptl_53c4ffad_126d57fb.bin -> ../../LENOVO/ish/ish_ptl=
+_lenovo_X9-15p_gen1_5.8.1.7779.bin
+>
+> Happy to test a submission and give a Tested-by.
+>
+> Thanks,
+> Simon-Pierre Allaire
+>
+
+--000000000000212212066209d7a3
+Content-Type: text/vnd.google.email-reaction+json; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+{
+  "emoji": "=F0=9F=8E=89",
+  "version": 1
+}
+--000000000000212212066209d7a3
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><p style=3D"font-size:50px;margin-top:0;margin-bottom:0">=F0=9F=8E=89<=
+/p><p style=3D"margin-top:10px;margin-bottom:0">Simon-Pierre reacted via <a=
+ style=3D"color:unset;text-decoration:underline" href=3D"https://www.google=
+.com/gmail/about/?utm_source=3Dgmail-in-product&amp;utm_medium=3Det&amp;utm=
+_campaign=3Demojireactionemail#app">Gmail</a></p></div><br><div class=3D"gm=
+ail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On M=
+on, Dec 7, 2026, 5:21=E2=80=AFa.m. Vishnu Sankar &lt;<a href=3D"mailto:vsan=
+kar@lenovo.com">vsankar@lenovo.com</a>&gt; wrote:<br></div><blockquote clas=
+s=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pad=
+ding-left:1ex">
+
+
+
+
+<div dir=3D"ltr">
+<div style=3D"line-height:20px;margin-top:1em;margin-bottom:1em;font-family=
+:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif;=
+font-size:12pt;color:rgb(0,0,0)">
 Hi Simon-Pierre,</div>
-<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
-margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
-vice, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);=
-">
+<div style=3D"line-height:20px;margin-top:1em;margin-bottom:1em;font-family=
+:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif;=
+font-size:12pt;color:rgb(0,0,0)">
 Thank you for the detailed information and testing results.</div>
-<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
-margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
-vice, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);=
-">
+<div style=3D"line-height:20px;margin-top:1em;margin-bottom:1em;font-family=
+:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif;=
+font-size:12pt;color:rgb(0,0,0)">
 We will discuss this with our firmware team and obtain the latest available=
  ISH firmware for the ThinkPad X9-15p Gen 1. We will then validate it on Li=
 nux and proceed with upstreaming it to linux-firmware.</div>
-<div class=3D"elementToProof" style=3D"line-height: 20px; margin-top: 1em; =
-margin-bottom: 1em; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontSer=
-vice, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);=
-">
+<div style=3D"line-height:20px;margin-top:1em;margin-bottom:1em;font-family=
+:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif;=
+font-size:12pt;color:rgb(0,0,0)">
 Thank you for offering to help with testing and validation.</div>
-<div id=3D"Signature" class=3D"elementToProof" data-signature-name=3D"Smart=
-er">
+<div id=3D"m_-6103616708866385687Signature">
 <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" style=3D"box-sizing=
-: border-box; border-collapse: collapse; border-spacing: 0px;">
+:border-box;border-collapse:collapse;border-spacing:0px">
 <tbody>
 <tr>
-<td colspan=3D"3" style=3D"padding: 0cm;">
-<div class=3D"elementToProof" style=3D"margin-top: 15pt; margin-bottom: 9pt=
-;">
-<hr align=3D"center" size=3D"1" style=3D"margin-right: 0cm; margin-left: 0c=
-m; width: 100%;">
+<td colspan=3D"3" style=3D"padding:0cm">
+<div style=3D"margin-top:15pt;margin-bottom:9pt">
+<hr align=3D"center" size=3D"1" style=3D"margin-right:0cm;margin-left:0cm;w=
+idth:100%">
 </div>
 </td>
 </tr>
 <tr>
-<td style=3D"padding: 0cm; vertical-align: top; width: 300pt;">
-<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" style=3D"width: 300=
-pt; box-sizing: border-box; border-collapse: collapse; border-spacing: 0px;=
-">
+<td style=3D"padding:0cm;vertical-align:top;width:300pt">
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" style=3D"width:300p=
+t;box-sizing:border-box;border-collapse:collapse;border-spacing:0px">
 <tbody>
 <tr>
-<td style=3D"padding: 0cm; vertical-align: top; width: 150pt;">
-<p class=3D"elementToProof" style=3D"margin: 0px 0cm;"><span style=3D"font-=
-family: Arial, sans-serif; font-size: 10pt; color: rgb(64, 64, 64);"><b>Vis=
-hnu Sankar</b></span><span style=3D"font-family: Calibri, sans-serif; font-=
-size: 11pt;"><br>
-</span><span style=3D"font-family: Arial, sans-serif; font-size: 9pt; color=
-: rgb(64, 64, 64);">Staff Engineer, SW</span><span style=3D"font-family: Ca=
-libri, sans-serif; font-size: 11pt;"><br>
-</span><span style=3D"font-family: Arial, sans-serif; font-size: 9pt; color=
-: rgb(64, 64, 64);">Minatomirai Center Bldg, 21F<br>
-3-6-1 Minatomirai, Nishi-ku, Yokohama, Kanagawa<br>
-220-0012 JAPAN<br>
-</span><span style=3D"font-family: Calibri, sans-serif; font-size: 11pt;"><=
-br>
-</span><span style=3D"font-family: Arial, sans-serif; font-size: 9pt; color=
-: rgb(64, 64, 64);">Open-Source Platform Engineering<br>
+<td style=3D"padding:0cm;vertical-align:top;width:150pt">
+<p style=3D"margin:0px 0cm"><span style=3D"font-family:Arial,sans-serif;fon=
+t-size:10pt;color:rgb(64,64,64)"><b>Vishnu Sankar</b></span><span style=3D"=
+font-family:Calibri,sans-serif;font-size:11pt"><br>
+</span><span style=3D"font-family:Arial,sans-serif;font-size:9pt;color:rgb(=
+64,64,64)">Staff Engineer, SW</span><span style=3D"font-family:Calibri,sans=
+-serif;font-size:11pt"><br>
+</span><span style=3D"font-family:Arial,sans-serif;font-size:9pt;color:rgb(=
+64,64,64)">Minatomirai Center Bldg, 21F<br>
+<a href=3D"https://www.google.com/maps/search/3-6-1+Minatomirai,+Nishi-ku,+=
+Yokohama,+Kanagawa+%0D%0A220-0012+JAPAN?entry=3Dgmail&amp;source=3Dg">3-6-1=
+ Minatomirai, Nishi-ku, Yokohama, Kanagawa</a><br><a href=3D"https://www.go=
+ogle.com/maps/search/3-6-1+Minatomirai,+Nishi-ku,+Yokohama,+Kanagawa+%0D%0A=
+220-0012+JAPAN?entry=3Dgmail&amp;source=3Dg">
+220-0012 JAPAN</a><br>
+</span><span style=3D"font-family:Calibri,sans-serif;font-size:11pt"><br>
+</span><span style=3D"font-family:Arial,sans-serif;font-size:9pt;color:rgb(=
+64,64,64)">Open-Source Platform Engineering<br>
 Lenovo Japan</span></p>
 </td>
-<td style=3D"padding: 0cm; vertical-align: top; width: 150pt;">
-<p class=3D"elementToProof" style=3D"margin: 0cm; font-family: Calibri, san=
-s-serif; font-size: 11pt;">
-<img alt=3D"Phone" width=3D"14" style=3D"width: 14px; height: auto; max-wid=
-th: 100%; margin: 0px; box-sizing: border-box;" size=3D"2027" data-outlook-=
-trace=3D"F:1|T:1" src=3D"cid:bf395cd2-467b-4bf6-b899-b12a71f9c60a"><br>
-&nbsp;<img alt=3D"Email" width=3D"14" style=3D"width: 14px; height: auto; m=
-ax-width: 100%; margin: 0px; box-sizing: border-box;" size=3D"1628" data-ou=
-tlook-trace=3D"F:1|T:1" src=3D"cid:8c610611-ed9d-4b2f-8adc-add72188638a"><s=
-pan style=3D"font-family: Arial, sans-serif; font-size: 9pt; color: rgb(64,=
- 64, 64);"><a href=3D"mailto:%22%20+%20sEmail%20+%20%22" style=3D"color: rg=
-b(64, 64, 64); margin-top: 0px; margin-bottom: 0px;"><u>vsankar@lenovo.com<=
-/u></a></span></p>
+<td style=3D"padding:0cm;vertical-align:top;width:150pt">
+<p style=3D"margin:0cm;font-family:Calibri,sans-serif;font-size:11pt">
+<img alt=3D"Phone" width=3D"14" style=3D"width:14px;height:auto;max-width:1=
+00%;margin:0px;box-sizing:border-box" size=3D"2027" src=3D"cid:bf395cd2-467=
+b-4bf6-b899-b12a71f9c60a"><br>
+=C2=A0<img alt=3D"Email" width=3D"14" style=3D"width:14px;height:auto;max-w=
+idth:100%;margin:0px;box-sizing:border-box" size=3D"1628" src=3D"cid:8c6106=
+11-ed9d-4b2f-8adc-add72188638a"><span style=3D"font-family:Arial,sans-serif=
+;font-size:9pt;color:rgb(64,64,64)"><a href=3D"mailto:%22%20+%20sEmail%20+%=
+20%22" style=3D"color:rgb(64,64,64);margin-top:0px;margin-bottom:0px" targe=
+t=3D"_blank" rel=3D"noreferrer"><u>vsankar@lenovo.com</u></a></span></p>
 </td>
 </tr>
 <tr>
-<td colspan=3D"2" style=3D"padding: 0cm;">
-<p class=3D"elementToProof" style=3D"margin: 0cm; font-family: Calibri, san=
-s-serif; font-size: 11pt;">
-&nbsp;</p>
+<td colspan=3D"2" style=3D"padding:0cm">
+<p style=3D"margin:0cm;font-family:Calibri,sans-serif;font-size:11pt">
+=C2=A0</p>
 </td>
 </tr>
 <tr>
-<td colspan=3D"2" style=3D"padding: 0cm; vertical-align: top;">
-<p class=3D"elementToProof" style=3D"margin: 0cm; font-family: Calibri, san=
-s-serif; font-size: 11pt;">
-<span style=3D"font-family: Arial, sans-serif; font-size: 8pt; color: rgb(6=
-4, 64, 64);"><a href=3D"http://www.lenovo.com/" style=3D"color: rgb(64, 64,=
- 64); margin-top: 0px; margin-bottom: 0px;"><u>Lenovo.com</u></a><br>
-<a href=3D"http://www.facebook.com/lenovo" style=3D"color: rgb(64, 64, 64);=
- margin-top: 0px; margin-bottom: 0px;"><u>Facebook</u></a></span><span styl=
-e=3D"font-family: Arial, sans-serif; font-size: 5pt; color: rgb(64, 64, 64)=
-;">&nbsp;</span><span style=3D"font-family: Arial, sans-serif; font-size: 8=
-pt; color: rgb(64, 64, 64);">|</span><span style=3D"font-family: Arial, san=
-s-serif; font-size: 5pt; color: rgb(64, 64, 64);">&nbsp;</span><span style=
-=3D"font-family: Arial, sans-serif; font-size: 8pt; color: rgb(64, 64, 64);=
-"><a href=3D"https://instagram.com/lenovo" style=3D"color: rgb(64, 64, 64);=
- margin-top: 0px; margin-bottom: 0px;"><u>Instagram</u></a></span><span sty=
-le=3D"font-family: Arial, sans-serif; font-size: 5pt; color: rgb(64, 64, 64=
-);">&nbsp;</span><span style=3D"font-family: Arial, sans-serif; font-size: =
-8pt; color: rgb(64, 64, 64);">|</span><span style=3D"font-family: Arial, sa=
-ns-serif; font-size: 5pt; color: rgb(64, 64, 64);">&nbsp;</span><span style=
-=3D"font-family: Arial, sans-serif; font-size: 8pt; color: rgb(64, 64, 64);=
-"><a href=3D"https://www.linkedin.com/company/lenovo" style=3D"color: rgb(6=
-4, 64, 64); margin-top: 0px; margin-bottom: 0px;"><u>LinkedIn</u></a></span=
-><span style=3D"font-family: Arial, sans-serif; font-size: 5pt; color: rgb(=
-64, 64, 64);">&nbsp;</span><span style=3D"font-family: Arial, sans-serif; f=
-ont-size: 8pt; color: rgb(64, 64, 64);">|</span><span style=3D"font-family:=
- Arial, sans-serif; font-size: 5pt; color: rgb(64, 64, 64);">&nbsp;</span><=
-span style=3D"font-family: Arial, sans-serif; font-size: 8pt; color: rgb(64=
-, 64, 64);"><a href=3D"https://www.tiktok.com/@lenovo" style=3D"color: rgb(=
-64, 64, 64); margin-top: 0px; margin-bottom: 0px;"><u>TikTok</u></a></span>=
-<span style=3D"font-family: Arial, sans-serif; font-size: 5pt; color: rgb(6=
-4, 64, 64);">&nbsp;</span><span style=3D"font-family: Arial, sans-serif; fo=
-nt-size: 8pt; color: rgb(64, 64, 64);">|</span><span style=3D"font-family: =
-Arial, sans-serif; font-size: 5pt; color: rgb(64, 64, 64);">&nbsp;</span><s=
-pan style=3D"font-family: Arial, sans-serif; font-size: 8pt; color: rgb(64,=
- 64, 64);"><a href=3D"https://twitter.com/lenovo" style=3D"color: rgb(64, 6=
-4, 64); margin-top: 0px; margin-bottom: 0px;"><u>X</u></a></span><span styl=
-e=3D"font-family: Arial, sans-serif; font-size: 5pt; color: rgb(64, 64, 64)=
-;">&nbsp;</span><span style=3D"font-family: Arial, sans-serif; font-size: 8=
-pt; color: rgb(64, 64, 64);">|</span><span style=3D"font-family: Arial, san=
-s-serif; font-size: 5pt; color: rgb(64, 64, 64);">&nbsp;</span><span style=
-=3D"font-family: Arial, sans-serif; font-size: 8pt; color: rgb(64, 64, 64);=
-"><a href=3D"https://www.youtube.com/lenovovision" style=3D"color: rgb(64, =
-64, 64); margin-top: 0px; margin-bottom: 0px;"><u>YouTube</u></a></span><sp=
-an style=3D"font-family: Arial, sans-serif; font-size: 5pt; color: rgb(64, =
-64, 64);">&nbsp;</span><span style=3D"font-family: Arial, sans-serif; font-=
-size: 8pt; color: rgb(64, 64, 64);">|</span><span style=3D"font-family: Ari=
-al, sans-serif; font-size: 5pt; color: rgb(64, 64, 64);">&nbsp;</span><span=
- style=3D"font-family: Arial, sans-serif; font-size: 8pt; color: rgb(64, 64=
-, 64);"><a href=3D"https://www.lenovo.com/gb/en/privacy-selector/" style=3D=
-"color: rgb(64, 64, 64); margin-top: 0px; margin-bottom: 0px;"><u>Privacy</=
-u></a></span></p>
+<td colspan=3D"2" style=3D"padding:0cm;vertical-align:top">
+<p style=3D"margin:0cm;font-family:Calibri,sans-serif;font-size:11pt">
+<span style=3D"font-family:Arial,sans-serif;font-size:8pt;color:rgb(64,64,6=
+4)"><a href=3D"http://www.lenovo.com/" style=3D"color:rgb(64,64,64);margin-=
+top:0px;margin-bottom:0px" target=3D"_blank" rel=3D"noreferrer"><u>Lenovo.c=
+om</u></a><br>
+<a href=3D"http://www.facebook.com/lenovo" style=3D"color:rgb(64,64,64);mar=
+gin-top:0px;margin-bottom:0px" target=3D"_blank" rel=3D"noreferrer"><u>Face=
+book</u></a></span><span style=3D"font-family:Arial,sans-serif;font-size:5p=
+t;color:rgb(64,64,64)">=C2=A0</span><span style=3D"font-family:Arial,sans-s=
+erif;font-size:8pt;color:rgb(64,64,64)">|</span><span style=3D"font-family:=
+Arial,sans-serif;font-size:5pt;color:rgb(64,64,64)">=C2=A0</span><span styl=
+e=3D"font-family:Arial,sans-serif;font-size:8pt;color:rgb(64,64,64)"><a hre=
+f=3D"https://instagram.com/lenovo" style=3D"color:rgb(64,64,64);margin-top:=
+0px;margin-bottom:0px" target=3D"_blank" rel=3D"noreferrer"><u>Instagram</u=
+></a></span><span style=3D"font-family:Arial,sans-serif;font-size:5pt;color=
+:rgb(64,64,64)">=C2=A0</span><span style=3D"font-family:Arial,sans-serif;fo=
+nt-size:8pt;color:rgb(64,64,64)">|</span><span style=3D"font-family:Arial,s=
+ans-serif;font-size:5pt;color:rgb(64,64,64)">=C2=A0</span><span style=3D"fo=
+nt-family:Arial,sans-serif;font-size:8pt;color:rgb(64,64,64)"><a href=3D"ht=
+tps://www.linkedin.com/company/lenovo" style=3D"color:rgb(64,64,64);margin-=
+top:0px;margin-bottom:0px" target=3D"_blank" rel=3D"noreferrer"><u>LinkedIn=
+</u></a></span><span style=3D"font-family:Arial,sans-serif;font-size:5pt;co=
+lor:rgb(64,64,64)">=C2=A0</span><span style=3D"font-family:Arial,sans-serif=
+;font-size:8pt;color:rgb(64,64,64)">|</span><span style=3D"font-family:Aria=
+l,sans-serif;font-size:5pt;color:rgb(64,64,64)">=C2=A0</span><span style=3D=
+"font-family:Arial,sans-serif;font-size:8pt;color:rgb(64,64,64)"><a href=3D=
+"https://www.tiktok.com/@lenovo" style=3D"color:rgb(64,64,64);margin-top:0p=
+x;margin-bottom:0px" target=3D"_blank" rel=3D"noreferrer"><u>TikTok</u></a>=
+</span><span style=3D"font-family:Arial,sans-serif;font-size:5pt;color:rgb(=
+64,64,64)">=C2=A0</span><span style=3D"font-family:Arial,sans-serif;font-si=
+ze:8pt;color:rgb(64,64,64)">|</span><span style=3D"font-family:Arial,sans-s=
+erif;font-size:5pt;color:rgb(64,64,64)">=C2=A0</span><span style=3D"font-fa=
+mily:Arial,sans-serif;font-size:8pt;color:rgb(64,64,64)"><a href=3D"https:/=
+/twitter.com/lenovo" style=3D"color:rgb(64,64,64);margin-top:0px;margin-bot=
+tom:0px" target=3D"_blank" rel=3D"noreferrer"><u>X</u></a></span><span styl=
+e=3D"font-family:Arial,sans-serif;font-size:5pt;color:rgb(64,64,64)">=C2=A0=
+</span><span style=3D"font-family:Arial,sans-serif;font-size:8pt;color:rgb(=
+64,64,64)">|</span><span style=3D"font-family:Arial,sans-serif;font-size:5p=
+t;color:rgb(64,64,64)">=C2=A0</span><span style=3D"font-family:Arial,sans-s=
+erif;font-size:8pt;color:rgb(64,64,64)"><a href=3D"https://www.youtube.com/=
+lenovovision" style=3D"color:rgb(64,64,64);margin-top:0px;margin-bottom:0px=
+" target=3D"_blank" rel=3D"noreferrer"><u>YouTube</u></a></span><span style=
+=3D"font-family:Arial,sans-serif;font-size:5pt;color:rgb(64,64,64)">=C2=A0<=
+/span><span style=3D"font-family:Arial,sans-serif;font-size:8pt;color:rgb(6=
+4,64,64)">|</span><span style=3D"font-family:Arial,sans-serif;font-size:5pt=
+;color:rgb(64,64,64)">=C2=A0</span><span style=3D"font-family:Arial,sans-se=
+rif;font-size:8pt;color:rgb(64,64,64)"><a href=3D"https://www.lenovo.com/gb=
+/en/privacy-selector/" style=3D"color:rgb(64,64,64);margin-top:0px;margin-b=
+ottom:0px" target=3D"_blank" rel=3D"noreferrer"><u>Privacy</u></a></span></=
+p>
 </td>
 </tr>
 </tbody>
 </table>
 </td>
-<td style=3D"background-color: white; padding: 0cm; vertical-align: top;">
-<div align=3D"right" class=3D"elementToProof">
+<td style=3D"background-color:white;padding:0cm;vertical-align:top">
+<div align=3D"right">
 <table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" style=3D"box-sizing=
-: border-box; border-collapse: collapse; border-spacing: 0px;">
+:border-box;border-collapse:collapse;border-spacing:0px">
 <tbody>
 <tr>
-<td style=3D"padding: 0cm; vertical-align: top;">
-<p class=3D"elementToProof" style=3D"margin: 0cm; font-family: Calibri, san=
-s-serif; font-size: 11pt;">
-<img width=3D"324" style=3D"width: 324px; height: auto; max-width: 100%; ma=
-rgin: 0px; box-sizing: border-box;" size=3D"9878" data-outlook-trace=3D"F:1=
-|T:1" src=3D"cid:32075c68-275e-4733-8f8d-4c040bfe21a2"></p>
+<td style=3D"padding:0cm;vertical-align:top">
+<p style=3D"margin:0cm;font-family:Calibri,sans-serif;font-size:11pt">
+<img width=3D"324" style=3D"width:324px;height:auto;max-width:100%;margin:0=
+px;box-sizing:border-box" size=3D"9878" src=3D"cid:32075c68-275e-4733-8f8d-=
+4c040bfe21a2"></p>
 </td>
 </tr>
 </tbody>
 </table>
 </div>
 </td>
-<td style=3D"padding: 0cm;"></td>
+<td style=3D"padding:0cm"></td>
 </tr>
 </tbody>
 </table>
-<p class=3D"elementToProof" style=3D"margin: 0cm; font-family: Calibri, san=
-s-serif; font-size: 11pt;">
-&nbsp;</p>
-<p class=3D"elementToProof" style=3D"margin: 0cm; font-family: Calibri, san=
-s-serif; font-size: 11pt;">
-&nbsp;</p>
+<p style=3D"margin:0cm;font-family:Calibri,sans-serif;font-size:11pt">
+=C2=A0</p>
+<p style=3D"margin:0cm;font-family:Calibri,sans-serif;font-size:11pt">
+=C2=A0</p>
 </div>
-<div id=3D"appendonsend"></div>
-<hr style=3D"display:inline-block;width:98%" tabindex=3D"-1">
-<div id=3D"divRplyFwdMsg" dir=3D"ltr"><font face=3D"Calibri, sans-serif" st=
-yle=3D"font-size:11pt" color=3D"#000000"><b>From:</b> Simon-Pierre Allaire =
-&lt;sp.allaire93@gmail.com&gt;<br>
+<div id=3D"m_-6103616708866385687appendonsend"></div>
+<hr style=3D"display:inline-block;width:98%">
+<div id=3D"m_-6103616708866385687divRplyFwdMsg" dir=3D"ltr"><font face=3D"C=
+alibri, sans-serif" style=3D"font-size:11pt" color=3D"#000000"><b>From:</b>=
+ Simon-Pierre Allaire &lt;<a href=3D"mailto:sp.allaire93@gmail.com" target=
+=3D"_blank" rel=3D"noreferrer">sp.allaire93@gmail.com</a>&gt;<br>
 <b>Sent:</b> 07 December 2026 13:02<br>
-<b>To:</b> Vishnu Sankar &lt;vsankar@lenovo.com&gt;<br>
-<b>Cc:</b> linux-firmware@kernel.org &lt;linux-firmware@kernel.org&gt;<br>
+<b>To:</b> Vishnu Sankar &lt;<a href=3D"mailto:vsankar@lenovo.com" target=
+=3D"_blank" rel=3D"noreferrer">vsankar@lenovo.com</a>&gt;<br>
+<b>Cc:</b> <a href=3D"mailto:linux-firmware@kernel.org" target=3D"_blank" r=
+el=3D"noreferrer">linux-firmware@kernel.org</a> &lt;<a href=3D"mailto:linux=
+-firmware@kernel.org" target=3D"_blank" rel=3D"noreferrer">linux-firmware@k=
+ernel.org</a>&gt;<br>
 <b>Subject:</b> [External] Request: Lenovo ISH firmware for ThinkPad X9-15p=
  Gen 1 (PTL, 21VV)</font>
-<div>&nbsp;</div>
+<div>=C2=A0</div>
 </div>
 <div>
 <div dir=3D"ltr">
@@ -532,12 +459,12 @@ h the ISH rejects:</p>
 </code></pre>
 <p>and the sensors behind the ISH (human presence, hinge, ALS) never appear=
 .</p>
-<p>The image from Lenovo's own Windows package works:</p>
+<p>The image from Lenovo&#39;s own Windows package works:</p>
 <ul>
 <li>Package: &quot;Intel Integrated Sensor Solution&quot; n4qhi16w_v2.exe (=
 v5.8.56/57, 2026-03-10), from
-<a href=3D"https://download.lenovo.com/catalog/21VV_Win11.xml" class=3D"x_e=
-xternal-link" target=3D"_blank" rel=3D"noopener nofollow">
+<a href=3D"https://download.lenovo.com/catalog/21VV_Win11.xml" rel=3D"noope=
+ner nofollow noreferrer" target=3D"_blank">
 https://download.lenovo.com/catalog/21VV_Win11.xml</a></li><li>File: Lenovo=
 /FwImage/0004/ishS_SI_5.8.1.7779.bin</li><li>Size 780800, sha256 e6b42bc5c0=
 cd4814c92890501ca17126595589ad54a7260f7047598b7eb67264</li></ul>
@@ -570,19 +497,17 @@ l_lenovo_X9-15p_gen1_5.8.1.7779.bin
 Simon-Pierre Allaire<span name=3D""></span></p>
 </div>
 </div>
-</body>
-</html>
+</div>
 
---_000_TY4PR01MB56350620E64C85C711A64B3D9DD6572TY4PR01MB563506_--
+</blockquote></div>
 
---_006_TY4PR01MB56350620E64C85C711A64B3D9DD6572TY4PR01MB563506_
+--000000000000212212066209d7a3--
+--000000000000212214066209d7a4
 Content-Type: image/png; name="image.png"
-Content-Description: image.png
-Content-Disposition: inline; filename="image.png"; size=2027;
-	creation-date="Mon, 07 Dec 2026 10:20:45 GMT";
-	modification-date="Mon, 07 Dec 2026 10:20:45 GMT"
-Content-ID: <bf395cd2-467b-4bf6-b899-b12a71f9c60a>
+Content-Disposition: inline; filename="image.png"
 Content-Transfer-Encoding: base64
+Content-ID: <bf395cd2-467b-4bf6-b899-b12a71f9c60a>
+X-Attachment-Id: 
 
 iVBORw0KGgoAAAANSUhEUgAAAEsAAAAzCAYAAADfP/VGAAAACXBIWXMAAAsTAAALEwEAmpwYAAAG
 uWlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0w
@@ -620,15 +545,12 @@ cGFja2V0IGVuZD0iciI/Pk6xYQoAAADYSURBVGiB7dfBDcIwEAXRv4gC6AQ6gBIpAToJHVACJaSD
 avncqapTksPgedckx5V770lug3Pm7n4Ofjvs47nzzSWqagbbX909jc76BX9DwFiAsQBjAcYCjAUY
 CzAWYCzAWICxAGMBxgKMBRgLMBZgLMBYgLEAYwHGAowFGAswFmAswFiAsQBjAcYCjAUYCzAWYCzA
 WICxAGMBxgKMBbwBNAsbwPtT/JMAAAAASUVORK5CYII=
-
---_006_TY4PR01MB56350620E64C85C711A64B3D9DD6572TY4PR01MB563506_
+--000000000000212214066209d7a4
 Content-Type: image/png; name="image.png"
-Content-Description: image.png
-Content-Disposition: inline; filename="image.png"; size=1628;
-	creation-date="Mon, 07 Dec 2026 10:20:46 GMT";
-	modification-date="Mon, 07 Dec 2026 10:20:46 GMT"
-Content-ID: <8c610611-ed9d-4b2f-8adc-add72188638a>
+Content-Disposition: inline; filename="image.png"
 Content-Transfer-Encoding: base64
+Content-ID: <8c610611-ed9d-4b2f-8adc-add72188638a>
+X-Attachment-Id: 
 
 iVBORw0KGgoAAAANSUhEUgAAAEsAAAAzCAYAAADfP/VGAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF
 G2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0w
@@ -659,15 +581,12 @@ Pk3DJBQAAADnSURBVGiB7dtBCsIwFAbhRDxYvZmeTHuT3uR3Iy5sFx14sQrzbQsvMLQQ0rYnaZ96
 YwHGAko2pa9j6FGWJMvA+buVxGpjz+tvrbXrwPm7+RgCxgKMBRgLMBZgLMBYgLGAqk3pXDRnyzJw
 NlJ1Bj9VzPl1PoaAsQBjAcYCjAUYCzAWYCzAWEDVC4v1x/TjXJI8vrjem3cWYCzAWICxAGMBxgKM
 BRgLMBbQt/5k1bYnyD4fBzUDe7MAAAAASUVORK5CYII=
-
---_006_TY4PR01MB56350620E64C85C711A64B3D9DD6572TY4PR01MB563506_
+--000000000000212214066209d7a4
 Content-Type: image/png; name="image.png"
-Content-Description: image.png
-Content-Disposition: inline; filename="image.png"; size=9878;
-	creation-date="Mon, 07 Dec 2026 10:20:47 GMT";
-	modification-date="Mon, 07 Dec 2026 10:20:47 GMT"
-Content-ID: <32075c68-275e-4733-8f8d-4c040bfe21a2>
+Content-Disposition: inline; filename="image.png"
 Content-Transfer-Encoding: base64
+Content-ID: <32075c68-275e-4733-8f8d-4c040bfe21a2>
+X-Attachment-Id: 
 
 iVBORw0KGgoAAAANSUhEUgAAAUQAAACkCAYAAADv2VfwAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJ
 bWFnZVJlYWR5ccllPAAAA4BpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdp
@@ -843,5 +762,4 @@ BZEQQiiIhBBCQSSEEAoiIYRQEAkhhIJICCEUREIIoSASQggFkRBCKIiEEEJBJIQQCiIhhFAQCSGE
 gkgIIRREQgihIBJCCAWREEIoiIQQQkEkhBAKIiGEUBAJIYSCSAghFERCCKEgEkIIBZEQQiiIhBBC
 QSSEEAoiIYRQEAkhhIJICCEUREIIoSASQgihIBJCCAWREEIoiIQQQkEkhBAKIiGEdIP/L8AAx7R7
 aKMtkZwAAAAASUVORK5CYII=
-
---_006_TY4PR01MB56350620E64C85C711A64B3D9DD6572TY4PR01MB563506_--
+--000000000000212214066209d7a4--
