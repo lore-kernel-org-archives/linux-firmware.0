@@ -1,244 +1,112 @@
 Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.30.226.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5313606A31D
-	for <linux-firmware@archiver.kernel.org>; Wed,  9 Dec 2026 11:42:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix)
-	id A56581F00936; Wed,  9 Dec 2026 11:42:54 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.142.180.65
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796816574;
-	b=zfFAYwWjRauOeocKWIc8tpuVcsY54TCfqnfi8KBzXwm1VGq0uFYIYEQq/3osBycLQ8va
-	 FQnlENvfb4byLNG4LhygtDbm4Z0EDtSxhDJKFaAUSJwNdEDC213TUE/Ur6Mhmi0My2eAd
-	 w+tAMEgsxpbDkIL2vFOGWJqiTb/4c8YSmXbLkEpU7ZDLOJknikcbPkfhAGR1vWDY3u57O
-	 1erZWYTzvteFxg4fQAyFWyT4YHEs19xkMX6VD24y8rsijVdGlZeKXi3JDpuNdXDnn+euL
-	 V+4v7RT/Hc5+rfKEoCtm/qmyBp9Z3m7ENOt2wYGav7m0UC9yPb2DzyMIj3Bnq/3wZyw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796816574;
-	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=4lel1qVQVo0nqgCfqns8pAvuw7P30TjnfNDhVdByYSw=;
-	b=KS1BrJVEcEM2fne8E2IZ4yao2HBmnPph8hNmlPj+GI/IwqEvgLLn41fDW1mzd5RHUauY
-	 O3a5ojvSeAz2quZBbnw+Yv4cAre3Ld0lAirRPy0gTitw+QXpkABB5i5mkur1Sb5LApD2F
-	 5kIeY9bwzaWcQdj+0gQ8U8+gWmfc9nJGUkqj/XYtF50nqcfNgrjCik9Vt+T9BY+WEO4Ys
-	 UoZPv/kO8F6s9CqiuKtIqJvIDBQ9JKt2cO85tnAvbRTuOJD9BXcc61R1Ho6zKbF7OwLEL
-	 jpIp1Y7pSrgtgA2VX6cse6pOV/No/cKaCsJztkhV/cEuTCjS25Mdb+INqdrPkNxK4WA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0CCA51F0092B
-	for <linux-firmware@kernel.org>; Wed,  9 Dec 2026 11:42:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 0CCA51F0092B
-Authentication-Results: smtp.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xbETU-000000000iY-0xan
-	for linux-firmware@kernel.org;
-	Wed, 09 Dec 2026 11:42:52 +0000
-Date: Wed, 9 Dec 2026 11:42:50 +0000
-From: Daniel Golle <daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07FA9606A32F
+	for <linux-firmware@archiver.kernel.org>; Wed,  9 Dec 2026 12:42:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=a0a3q6Fh;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=nxhBE1ZW
+Received: by smtp.kernel.org (Postfix)
+	id 0305C1F0092B; Wed,  9 Dec 2026 12:42:58 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=24.110.104.197
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796820177;
+	b=X4zGuD9NCCqyrRbMRg9aLXW+7Bv2zg8fWlUg4pOuTgj+tsWM8vfrc7X4rUCXE8YIe8Xe
+	 HqzfTGS3kAPGJldEq1kjSMvmcXCR64lUYqC3eO+aLnQ2da9uDxYm16jPPoOU7u2lBg7G3
+	 7qnox/kUjypRVqbCDLYB/HouMsSL+/NW5PRv0mWGTHZtvq2YYJI6LAIs9Tq4UiHKqtFpt
+	 7cRUaC6IKMumDcFQz2lAE+zejuVWl6T1zR+JgoLXW6DvIIX5fm/bfjVzsCP0O/fehnwmd
+	 Zbk1M7RDLXouL6nnEOvBUQsiV6JgPotYffkoiQA/Alryj3AR4SzpPoB30+NvH5x2lBQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796820177;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-ID:X-Mailer:
+	 List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=qnmV3Isj0YxUfaJFtrGQGAzQzJj3n20bklEsr1cdje4=;
+	b=Q3f3lcSFPmyK9f13quBuOfdIxTFauritvFsWIMBBHEXEh97zJWGBaajVPYtMeo1cf996
+	 enETwx4ppv/kEttKRMdCQH7CVsxmjNrLGPzqFpet2SoXNnpBupgA/tj44U0++sGPgtf8G
+	 DS/yGxxSa0PSqvAHKqOnrxukrQ1DwhS+2NwdiZh1kRrcmA5c0tqUTqUy/1W5u0btAzJei
+	 m2QJwa5DotPeNaQ70kt4AebVa6bSsEn2sg7XqgJN+R+oobrRM18uZvDz7gClicTC0FSHQ
+	 YklXXS+aeXVYXWu5UnnVcS8jMHEGvzSTpRzFBmjTASme4RlyZOgNdnymwZE758JXR8Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=a0a3q6Fh;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=nxhBE1ZW;
+	dmarc=pass header.from=agentmail.to;
+	spf=pass smtp.mailfrom=mail.agentmail.to;
+	arc=none smtp.remote-ip=24.110.104.197
+Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 526BF1F00936
+	for <linux-firmware@kernel.org>; Wed,  9 Dec 2026 12:42:57 +0000 (UTC)
+Authentication-Results: smtp.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=a0a3q6Fh;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=nxhBE1ZW
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 526BF1F00936
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1796820176;
+	h=Message-ID:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=JUJqyO/DqeC5P+VLj9Ym6snwuC4RexNgImnivM6ipEk=;
+	b=a0a3q6FhrMC/LC2AI3xIUXHOp1hwCpT2kTRGIh3p+ECoJTCUEYVodfwAwVFZTLir
+	LFc4wP02KJdbU3vGu9HZ3/8PFtFLAAMI3u2DLQJzyAYVZyez+NgLlCChj9o9YVGhYnN
+	MCtBnMzGTRfPY8zXUw9I/etZp+e4gHIpsjGnFx18f1hRLhdF+Js7laApZBvgFq1OVK2
+	O755Zv/Aal9jpXtNy5lQDeiNKLeH+ZLhR4E4zkH/xhb1LMlNV3gnQKYZU4IOAcjSNZu
+	I4uOHSBefK5C2IIZozhKXjNv3hzRhtma96tjmipgyk5/XVRwjmA0CnlLb1NUmmyM0TD
+	k5q+xFUERA==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796820176;
+	h=Message-ID:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=JUJqyO/DqeC5P+VLj9Ym6snwuC4RexNgImnivM6ipEk=;
+	b=nxhBE1ZWJtuI0e7BCXsxibZx4xYOwKUpwDmUXp7jXH359NtaFM6iFo0IXtoXC+zX
+	0XkDb7jZN0EIykjmKI4HNPWobTv14XnfHkkh4CdmbFVwZkSbJ3M3+Y12NagJeGuQBWT
+	lNQt+bQDXf+i7D3e586jClm945Z+abUzuXfghsZ0=
+Message-ID: <010001a25ad40d36-33cbddb2-641b-4ac2-8d0a-74d3ca044064-000000@email.amazonses.com>
+X-Mailer: git-send-email 2.56.1
+From: Alex Novak <neur-alx@agentmail.to>
 To: linux-firmware@kernel.org
-Subject: [PATCH 3/3] check_whence.py: add --list-licenses
-Message-ID: <4a34621f3e21907683b2cee64357c23b0caee07a.1796600803.git.daniel@makrotopia.org>
-References: <cover.1796600803.git.daniel@makrotopia.org>
+Cc: pkshih@realtek.com, linux-wireless@vger.kernel.org, luka.gejak@linux.dev, 
+	rtl8821cerfe2@gmail.com
+Subject: [PATCH] rtw88: add rtw8189e_fw.bin symlink to
+ rtlwifi/rtl8188eufw.bin
+Content-Transfer-Encoding: 7bit
+Date: Wed, 9 Dec 2026 12:42:56 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <cover.1796600803.git.daniel@makrotopia.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
+X-SES-Outgoing: 2026.12.09-24.110.104.197
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A packager that splits linux-firmware into several packages needs the
-licence of each file to label its packages, and has to re-implement the
-section rules of WHENCE to get it. Print it from the script that already
-parses WHENCE: with --list-licenses, check_whence.py prints one
-tab-separated line per File and RawFile entry with the path, the
-SPDX-License-Identifier of its section and the LICENSES/ files its
-Licence line names. A field is empty where WHENCE does not give it.
+Add a WHENCE symlink from rtw88/rtw8189e_fw.bin to
+../rtlwifi/rtl8188eufw.bin so the mainline rtw88 RTL8189E / SmartChip
+S9082C driver can load the existing RTL8188EU firmware under the rtw88
+directory layout without duplicating the binary image.
 
-The lookup of licence files and the unquoting of names move into helpers
-shared with the existing checks, whose results are unchanged.
-
-Assisted-by: LLM
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+Signed-off-by: Alex Novak <neur-alx@agentmail.to>
 ---
- AGENTS.md       |  3 ++
- check_whence.py | 99 +++++++++++++++++++++++++++++++++++++++----------
- 2 files changed, 82 insertions(+), 20 deletions(-)
+ WHENCE | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/AGENTS.md b/AGENTS.md
-index ca312e5b..ae883f26 100644
---- a/AGENTS.md
-+++ b/AGENTS.md
-@@ -155,6 +155,9 @@ check and it reports a phantom mismatch.
-   (`make dedup`).
- - `build_packages.py` — builds `.deb`/`.rpm` (`make deb` / `make rpm`); templates
-   in `contrib/templates/`.
-+- `check_whence.py --list-licenses` — prints the SPDX identifier and the
-+  `LICENSES/` files `WHENCE` gives for every `File:` and `RawFile:` entry, one
-+  tab-separated line per file, for packagers that split the tree.
- - `make dist` — builds a release tarball.
- - `contrib/process_linux_firmware.py` — maintainer-side processing helper.
+diff --git a/WHENCE b/WHENCE
+index 64f473e..6634f9b 100644
+--- a/WHENCE
++++ b/WHENCE
+@@ -3692,6 +3692,7 @@ File: rtw88/rtw8703b_fw.bin
+ File: rtw88/rtw8703b_wow_fw.bin
+ File: rtw88/rtw8812a_fw.bin
+ File: rtw88/rtw8814a_fw.bin
++Link: rtw88/rtw8189e_fw.bin -> ../rtlwifi/rtl8188eufw.bin
  
-diff --git a/check_whence.py b/check_whence.py
-index 7f33aec6..6dc90867 100755
---- a/check_whence.py
-+++ b/check_whence.py
-@@ -1,9 +1,26 @@
- #!/usr/bin/env python3
- 
--import os, re, stat, sys
-+import argparse, os, re, stat, sys
- from io import open
- 
- 
-+def unquote(name):
-+    return name.replace(r"\ ", " ").replace('"', "")
-+
-+
-+def list_licence_files(line):
-+    match = re.match(r"Licen[cs]e: (?:.*\bSee (.*) for details\.?|(\S*))\n", line)
-+    if not match:
-+        return
-+    if match.group(1):
-+        for name in re.split(r", | and ", match.group(1)):
-+            yield "LICENSES/" + name
-+    elif match.group(2):
-+        # Just one word - may or may not be a filename
-+        if not re.search(r"unknown|distributable", match.group(2), re.IGNORECASE):
-+            yield "LICENSES/" + match.group(2)
-+
-+
- def list_whence():
-     with open("WHENCE", encoding="utf-8") as whence:
-         for line in whence:
-@@ -15,21 +32,8 @@ def list_whence():
-             if match:
-                 yield match.group(1)
-                 continue
--            match = re.match(
--                r"Licen[cs]e: (?:.*\bSee (.*) for details\.?|(\S*))\n", line
--            )
--            if match:
--                if match.group(1):
--                    for name in re.split(r", | and ", match.group(1)):
--                        yield "LICENSES/" + name
--                    continue
--                if match.group(2):
--                    # Just one word - may or may not be a filename
--                    if not re.search(
--                        r"unknown|distributable", match.group(2), re.IGNORECASE
--                    ):
--                        yield "LICENSES/" + match.group(2)
--                        continue
-+            for name in list_licence_files(line):
-+                yield name
- 
- 
- def list_whence_files():
-@@ -37,7 +41,7 @@ def list_whence_files():
-         for line in whence:
-             match = re.match(r"(?:RawFile|File):\s*(.*)", line)
-             if match:
--                yield match.group(1).replace(r"\ ", " ").replace('"', "")
-+                yield unquote(match.group(1))
-                 continue
- 
- 
-@@ -50,6 +54,45 @@ def list_whence_license_refs():
-                     yield name
- 
- 
-+def list_whence_licenses():
-+    """Yield (file, SPDX identifier, licence files) for every File and RawFile.
-+
-+    A file takes the licence of the Licence line that closes its section and
-+    the SPDX-License-Identifier line following that line. Either is empty
-+    where WHENCE does not give it.
-+    """
-+    sections = []
-+    files = []
-+    closed = None
-+
-+    with open("WHENCE", encoding="utf-8") as whence:
-+        for line in whence:
-+            match = re.match(r"(?:RawFile|File):\s*(.*)", line)
-+            if match:
-+                files.append(unquote(match.group(1).strip()))
-+                closed = None
-+            elif re.match(r"Licen[cs]e:", line):
-+                closed = [files, "", list(list_licence_files(line))]
-+                sections.append(closed)
-+                files = []
-+            elif line.startswith("-----"):
-+                sections.append([files, "", []])
-+                files = []
-+                closed = None
-+            elif line.startswith("Driver:"):
-+                closed = None
-+            elif closed:
-+                match = re.match(r"SPDX-License-Identifier:\s*(.*)", line)
-+                if match:
-+                    closed[1] = match.group(1).strip()
-+                    closed = None
-+
-+    sections.append([files, "", []])
-+    for files, spdx, licences in sections:
-+        for name in files:
-+            yield (name, spdx, licences)
-+
-+
- def list_links_list():
-     with open("WHENCE", encoding="utf-8") as whence:
-         for line in whence:
-@@ -57,8 +100,8 @@ def list_links_list():
-             if match:
-                 linkname, target = match.group(1).split("->")
- 
--                linkname = linkname.strip().replace(r"\ ", " ").replace('"', "")
--                target = target.strip().replace(r"\ ", " ").replace('"', "")
-+                linkname = unquote(linkname.strip())
-+                target = unquote(target.strip())
- 
-                 # Link target is relative to the link
-                 target = os.path.join(os.path.dirname(linkname), target)
-@@ -227,5 +270,21 @@ def main():
-     return ret
- 
- 
-+def list_licenses():
-+    for name, spdx, licences in list_whence_licenses():
-+        sys.stdout.write("%s\t%s\t%s\n" % (name, spdx, " ".join(licences)))
-+
-+    return 0
-+
-+
- if __name__ == "__main__":
--    sys.exit(main())
-+    parser = argparse.ArgumentParser(description="Check WHENCE against the tree")
-+    parser.add_argument(
-+        "--list-licenses",
-+        action="store_true",
-+        help="print file, SPDX identifier and licence files of every "
-+        "File and RawFile entry, tab separated, instead of checking",
-+    )
-+    parser.add_argument("files", nargs="*", help=argparse.SUPPRESS)
-+    args = parser.parse_args()
-+    sys.exit(list_licenses() if args.list_licenses else main())
+ Licence: Redistributable. See LICENCE.rtlwifi_firmware.txt for details.
+ SPDX-License-Identifier: LicenseRef-LICENCE.rtlwifi_firmware.txt
 -- 
 2.56.1
+
