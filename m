@@ -2,167 +2,115 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52FCD606A334
-	for <linux-firmware@archiver.kernel.org>; Wed,  9 Dec 2026 01:55:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=NRARcRT6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC59606A330
+	for <linux-firmware@archiver.kernel.org>; Wed,  9 Dec 2026 11:41:58 +0000 (UTC)
 Received: by smtp.kernel.org (Postfix)
-	id 4D5341F00A10; Wed,  9 Dec 2026 01:55:56 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+	id 22C2D1F00936; Wed,  9 Dec 2026 11:41:58 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796781356;
-	b=Ya+yUpfDjlH1jvC0oaho+0X95Xc317WQgBfd16V6wV37VdqvMijbuLxHLs93zy/TS8Hp
-	 0VDf33I/Ow3DW0HclUtzLfnguwz54nwaYBOoE/ZT8FlNdiR8I7TmXusgiON/1sQVoJajk
-	 aQaxP8P70h/IXIUZ4NrTvVFLQ82Plq+9GhMQVfmtNcdfxdikdQWhIrXGSrja827y2V1eP
-	 E8Sld7eIwiXkMI2BCST8VOZMHhnzYftU7eytvZ3ViwSf8ZbLzX9QdFNl+B7Lc6b0bWD/K
-	 ca31ik7N3wfHQVd5IMj0ejYNmRulumv/Szwr1rc5JENf3MainU4VrFXRi9oftDSGF3g==
+	t=1796816518;
+	b=aS5V6znCqH//SUQuTnDHznPLhQzbx9rrCy0QJ2ilGLtOPNExNX6h2OaB3L4F7rZa5XUy
+	 wtf0FgpTcvZ/SjcTn53rDWrJj7s1wPi1nvv7LFzqkDLdNOkqirHpI/drUjfy/AEZBIMgg
+	 NaUg9Wn/Ci61Nhsj2kVogxVm2/gD7/ZKmwBiAdQwA0NCksSn6Ei8aF+f/iADvrDiKvGrc
+	 3CyDkLw8PFWy+PdWBCSy9W72YSxqME7lCt0lZvWYsCeFEmnjaN8gBYFWbueZNgzhh2h97
+	 U1DBxDfGWpJK/wXHLzDldFq0FgHpM5aGJqhdwmd7L1GAo5lrkaDRU+c8GnAwKOAu/Uw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796781356;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=wgi/bnJbwgkcDIOeuIVSrTMxv91dbqqs0my6uS0W0MA=;
-	b=CwI4EkQKiu1swGnuzbj7qAeqGDbovaXVM+wjbnjrpKBtK8rF+NxzYEO0KKx4FMPh45n3
-	 MjAB5ozl9XE1MKJpsPysiYDGkOMyZa2mTlidgWDNPDtPgH1QAEGbluKksLhoNzpu2up3c
-	 XRgkg8eC9o9pHU8rpfvg9wGCsHmNtiZCSp81zJvO8skHphfCr3o42B0OVxjWiM4Q8D55E
-	 04ul6vT536HTHVoK7J9os0lXvWm3wgXChVkalNYD8wkgIfSZIzme331J0m4emcbVrbxAK
-	 9XMpCrFHEswiDXrkdtsSLjDaa/NODR/99uJi4xaXc60cUJBcBVChpEnz1hlWWVZXIhw==
+	c=relaxed/relaxed; t=1796816518;
+	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=bnXwvoW8sgWB/mxp0Lo8055iuCd4N6bUgIEjPFlLCb8=;
+	b=d/uP1qooTBL3a5itaqY4SmshDSe6/vc4a+acdX3W+yVPDnjQgibzv74YxLovpFOpXX1d
+	 BcgnfPzGWPcF/IvL5ywfJuaMD5hTLj4SVkBwPHm7TPTYvckERNEJ1vThCvjhmrdYcUIqL
+	 xTDKoWsCRudCgs2FjUzigMGruWfyLI4BAhrqIvbqTNWj/+qx+WfFeGhmigCTPFJtOVmhq
+	 lw2OTdW9zd07yFLhjstgCZsmAaiOsx6yU7Jhb5bb5og0exYAyrl4TB/jPEcAqjfs+aNHU
+	 W17RJtpU1KTU3CXSp4kTUo/JmcXncmlHcYStPbhxfU6vgZPyAO6myNm5FqvdiLdtL0Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=NRARcRT6;
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.kernel.org (Postfix) with ESMTP id 9FFF91F00A07
-	for <linux-firmware@kernel.org>; Wed,  9 Dec 2026 01:55:52 +0000 (UTC)
-Authentication-Results: smtp.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=NRARcRT6
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 9FFF91F00A07
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=wgi/bnJbwg
-	kcDIOeuIVSrTMxv91dbqqs0my6uS0W0MA=; b=NRARcRT636Ldve2PBCNcYgl9jb
-	qNq3eXbnm3v250O6XX5o9j47WHRcfIHBqLf4KnJw5T1fgrfrIHz57Dndapbu/8+U
-	d0Ogmlt7IV3zRnW+QNHYCpIkupuFrAt2qAWx3VGDtu6KLXIMiEbsgWhEsrtsvKlF
-	xarHi95914n/nZaVA=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.183.134])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgAHbiIetRhr0g5BAQ--.3599S2;
-	Wed, 09 Dec 2026 09:55:42 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A46DE1F0092B
+	for <linux-firmware@kernel.org>; Wed,  9 Dec 2026 11:41:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org A46DE1F0092B
+Authentication-Results: smtp.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xbESZ-000000000fb-10t1
+	for linux-firmware@kernel.org;
+	Wed, 09 Dec 2026 11:41:55 +0000
+Date: Wed, 9 Dec 2026 11:41:53 +0000
+From: Daniel Golle <daniel@makrotopia.org>
 To: linux-firmware@kernel.org
-Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org
-Subject: [PATCH] qcom: add audioreach tplg for Lenovo Legion Y700 Gen4 (TB322FC)
-Date: Wed,  9 Dec 2026 09:55:42 +0800
-Message-ID: <20261209015542.2776979-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+Subject: [PATCH 0/3] WHENCE: valid LicenseRef identifiers and a licence
+ listing
+Message-ID: <cover.1796600803.git.daniel@makrotopia.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgAHbiIetRhr0g5BAQ--.3599S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxuF1xXr45Kr47JFW3Kry5twb_yoWrKw1rp3
-	4xAFsruw40gwnrAFn7GFWjq395tr1qkas8Kr4DJa4SkrWrAr1Dt3Z0k3sYk343Gw10gas8
-	J3yDXFyjvr9rJaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUy2b7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8Jw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2Ij64vIr41l4I8I
-	3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxV
-	WUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAF
-	wI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcI
-	k0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j
-	6r4UYxBIdaVFxhVjvjDU0xZFpf9x07jnNVgUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREPB2sXQaNxMAAksj
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Built from linux-msm/audioreach-topology at
-993a17dcb672357998a463a73f120064d6c74f4f, the last upstream commit
-that reproduces this binary byte for byte with m4 + alsatplg.
+A distribution that splits linux-firmware into many packages wants each
+package to carry the licence of exactly the blobs it ships. OpenWrt
+builds about 150 packages from the tree and today uses a second parser
+for the section rules of WHENCE on the packaging side to get there:
+https://github.com/openwrt/openwrt/pull/27269
 
-The kernel asks for qcom/<card driver_name>/<card name>-tplg.bin, which
-on this board is qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin, so ship the file
-under the model path and provide that name as a Link.
+Review of that work showed that 26 of the LicenseRef identifiers in
+WHENCE are not valid SPDX: they contain "_", which SPDX does not allow
+after "LicenseRef-", so SPDX expression parsers reject them. Patch 1
+replaces "_" with "-" in the identifiers on 74 lines; the licence files
+keep their names. Patch 2 makes check_whence.py report such an
+identifier.
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
- WHENCE                                         |   2 ++
- qcom/sm8750/LENOVO/TB322FC/audioreach-tplg.bin | Bin 0 -> 18236 bytes
- 2 files changed, 2 insertions(+)
- create mode 100644 qcom/sm8750/LENOVO/TB322FC/audioreach-tplg.bin
+Patch 3 adds "check_whence.py --list-licenses", which prints the path,
+the SPDX identifier and the LICENSES/ files of every File and RawFile
+entry, one tab-separated line per file:
 
-diff --git a/WHENCE b/WHENCE
-index 69f3a7c..aa30ca3 100644
---- a/WHENCE
-+++ b/WHENCE
-@@ -10997,6 +10997,8 @@ File: qcom/sm8650/ayaneo/ps2/SM8650-APS2-tplg.bin
- File: qcom/sm8650/SM8650-HDK-tplg.bin
- File: qcom/sm8650/SM8650-QRD-tplg.bin
- File: qcom/sm8650/SM8650-MTP-tplg.bin
-+File: qcom/sm8750/LENOVO/TB322FC/audioreach-tplg.bin
-+Link: qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin -> LENOVO/TB322FC/audioreach-tplg.bin
- File: qcom/sm8750/SM8750-MTP-tplg.bin
- File: qcom/sm8750/SM8750-QRD-tplg.bin
- File: qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin
-diff --git a/qcom/sm8750/LENOVO/TB322FC/audioreach-tplg.bin b/qcom/sm8750/LENOVO/TB322FC/audioreach-tplg.bin
-new file mode 100644
-index 0000000000000000000000000000000000000000..ef5556029d12742a27695f30d7b3605b72beb738
-GIT binary patch
-literal 18236
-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
-JWGEJ^{{TaQwkZGr
+brcm/BCM-0bb4-0306.hcd	LicenseRef-LICENCE.cypress	LICENSES/LICENCE.cypress
 
-literal 0
-HcmV?d00001
+It reports only what WHENCE says: a file takes the Licence line that
+closes its section and the SPDX-License-Identifier line following it.
+With this series all 4844 files get at least one of the two fields; 12
+files have no SPDX identifier (eight aw88399 files and the
+qcdxkmsuc*.mbn files of four laptops), and 340 have an identifier and
+name no file under LICENSES/. Link entries are not listed; a link has
+the licence of its target. Without the option the script behaves as
+before, and it still accepts the file name pre-commit passes.
 
+"make check" (pre-commit, all files) passes every hook on each of the
+three patches in the project's CI image
+registry.gitlab.com/kernel-firmware/linux-firmware. The listing is
+identical for all 4844 files to the one computed by the parser in the
+OpenWrt pull request above.
+
+The series was written with an LLM coding agent under my direction and
+reviewed by me.
+
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+
+Daniel Golle (3):
+  WHENCE: use valid SPDX LicenseRef identifiers
+  check_whence.py: check the LicenseRef identifiers
+  check_whence.py: add --list-licenses
+
+ AGENTS.md       |   3 +
+ WHENCE          | 148 ++++++++++++++++++++++++------------------------
+ check_whence.py | 113 +++++++++++++++++++++++++++++-------
+ 3 files changed, 170 insertions(+), 94 deletions(-)
+
+
+base-commit: f567178d07c4873df35be4c7ae6bf2f3d289e860
 -- 
-2.53.0
-
+2.56.1
