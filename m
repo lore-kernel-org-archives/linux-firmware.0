@@ -2,251 +2,194 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F01606A327
-	for <linux-firmware@archiver.kernel.org>; Sun, 13 Dec 2026 10:53:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A995A606A31D
+	for <linux-firmware@archiver.kernel.org>; Sun, 13 Dec 2026 15:19:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MCQJvZUe
 Received: by smtp.kernel.org (Postfix)
-	id C92151F01562; Sun, 13 Dec 2026 10:53:42 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.142.180.65
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797159222;
-	b=B4FgdFyNNh4jF7s3w+7Emh8kfFBwFb/jPyP3cbafRq9Uf7UkYw+10iXMk80dtidjwTS8
-	 hkoIN+RutRjsN3NP0ktio/4CmcdeSWftuv7kVZirsXD9qFMsn6oCDQe3r+9KBS6dThsde
-	 V4ZnOKgro83kUKqG/4lU/Fk3UWes7QNQJysRfWfm2EcrrFYeYLPqfN/pyYAyIauD289Fw
-	 e98lsylYxvSCrW7jxvx052QmaJoGyYBFFd0UsTHLU73aGEKDP58PeaijONj+KK4fuHSXY
-	 2gome+qITX1h43UYSFXTYLRHzLWMDpmfqy4blJKP/VqBO09NZPvpHArtCz/OI6Lv6dw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797159222;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
+	id A293F1F01562; Sun, 13 Dec 2026 15:19:41 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
+	t=1797175181;
+	b=gJVu1emHKrEw/Kncr/tmTmt+ARcuZAONZlEGZelH5LiaOkzZtegHY50u/8jCNSDo3QMr
+	 XF6Y6roXFXXfxmGIcyUbrIKv8IpLy9zqrvCKgw5hGdjjHRu1/eXK7K8tIO2eJUdmrFYWf
+	 Vo36q5u9Yicf3ZUzsrVqMIfJOWxHD2FNXoGkEVSa/aBgIDbMs38/WZsCS13tEoNhb602C
+	 NmebJZxFfOJkSbhkSDbbxxjsR2xspfRPuN/I4N3zFsbBJf7L9PHnVRogQv75bcf0f/BSj
+	 7ube/rSP3OFqaA4LvNQPQZclKyUC+ngA26AyfyuvzdSdKaw2EB1syW+wN6hg/8WyafQ==
+ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797175181;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=nUZn4vEHJoMp8bv89EvnAt/NL2PTUfEWnLixEmB+cd8=;
-	b=k0jI44P8O867fzSaT/aQrY00WkaoMFMqhjpjqnEwscuHtM/J5+SCsgMx8uuCyxqi574f
-	 EESMspJshJeGAg0QGff4qYyq8nTqZRFr4j+o/wUunKDKzuZ9X7PIUV/6uUZgJna4b4Vpc
-	 O/91S4vmbVkt4BR2tz1eA5ZBxraE8yl2RCawSFmCZUbnfpbf8Jv+3Xlu4bzri85YiG7X5
-	 QD4UH5/0R7kSSU8uXwxzhCNeZGhvcW5IhEWBuAYQ6x+C+EQ9SJ63NhE2UAH0a10TGzT2n
-	 lBuNgODTi6zYQu0YKgW5X2KA6wKVMVP0gI9CvxWqXz+0vdf3xzdhBYDzDhx5AmCqvUw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=s82S0/MIaSEtHGUamb06NWQG/GSwdGe4hYMqpfTAW8A=;
+	b=RIcL9FqEjFWQfF7zZJD6D3oRS+bG645xR7G46HseSF49KKH3/CV9wbv0qNTlwmuFu7Iw
+	 aphu6XzZ7v18RqDFItMi7QAOAXTh9g6DGWuLygWrAmlH4b39hclpYqsgfxHX34Xez/9Hj
+	 mq9IzaeN7PeYYiD1AHDc2Kge2ZBoGo9178PFwszf44v2BUf4pnQIpv4/dYdVWo6mngGzI
+	 l0eEmUuSbz2Q9JpALn3erTNlUWNFSMYd/gz0FpucTFzffPzhJiSufzFbSqJcdgla9hetN
+	 5clTz4/ZhGSR30xy+C8d1tDQYzye/r/tP3Fqci+ZH9ZASP15MBHwllVBtzpBH2juU9A==
+ARC-Authentication-Results: i=2; smtp.kernel.org; 
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MCQJvZUe;
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B789C1F00936
-	for <linux-firmware@kernel.org>; Sun, 13 Dec 2026 10:53:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org B789C1F00936
-Authentication-Results: smtp.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xcfc3-0000000036y-0Qb9;
-	Sun, 13 Dec 2026 10:53:39 +0000
-Date: Sun, 13 Dec 2026 10:53:32 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: linux-firmware@kernel.org
-Cc: Mario Limonciello <mario.limonciello@amd.com>
-Subject: [PATCH v2 RESEND] check_whence.py: add --list-licenses
-Message-ID: <e90d4ad9dcdfa734cbc16c8a0535953604ae63ec.1796931687.git.daniel@makrotopia.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 01E1F1F00936
+	for <linux-firmware@kernel.org>; Sun, 13 Dec 2026 15:19:40 +0000 (UTC)
+Authentication-Results: smtp.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MCQJvZUe
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 01E1F1F00936
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c521de65d01so408592866b.1
+        for <linux-firmware@kernel.org>; Sun, 13 Dec 2026 07:19:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797175179; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hZOrz2apVnttbSP7lbMHsIA24ydfPE1qqD0QlsDTOaREbZWv+vsfTiUk+TnMzAdZWf
+         OmnZUMhIpXyZPm2pVhdUiu1nUWz48BLi6qZAtLpwwjAegDNxJMY39zHHwWRaoPwGbD1B
+         Dwf+yG/Tu6YdtsF5OwUc9tjzLsRFMELsXKt5B7hmeP/5UlYtO9K6mOKAMPr3xLuZ3ByQ
+         M4JEd15JxU6VZRP7o2Ih143io0XE46Ahb+0aKe950DH6XElM34md9Y6KXrgeYAtgvTiX
+         IT+7jZsVgVpS4uVV4fsOc20rQcKt3Hosz7St5HrHHacCfYC1dGLoIzeR2tbc6YKMvdqv
+         rllg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date
+         :mime-version:from:dkim-signature;
+        bh=s82S0/MIaSEtHGUamb06NWQG/GSwdGe4hYMqpfTAW8A=;
+        fh=p7VkLOXqO8eQfzEMRxz9d+ggiRHxPj0e+7BkN/i6FtQ=;
+        b=WQCrYSSEPNch6cjjo4MEKNkdiDxN/sf4zL+v0BAcrKjqt0TTtXaqVKr6KdACMokv5J
+         fiePAXwGBjILv1Pd8jGeY3tD/XmAMbiIIQVjSuBy0UuQtYrfd5O1HVsHTCBhViRjrEq3
+         SW3FtTMzBfwYWhqx0ggiJpQ49BgGTovIIx2zzqCfH792cikf2BirVx6plCI38dAYb8+x
+         JvbiuabzV7i3Ve3dsGIENInyUFgPf18VwDRSq+36WIK+sUeJWjtMH67ztN4J7f89pnIP
+         9jVR9NWvSUbNum25FVw2Cfy7PxAGRJyPL/kvo2dJA0qNtN6IxvdFbGnucY7npJYW+snS
+         GEnQ==;
+        darn=kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797175179; x=1797779979; darn=kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:mime-version:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s82S0/MIaSEtHGUamb06NWQG/GSwdGe4hYMqpfTAW8A=;
+        b=MCQJvZUem+3ELdYsKwZssKxz9iuSUtGy2yIulVAOg/edP+itBbVaa+t3Pzlx8y1PuR
+         2hqKKzkfI7Zy+ScYbx2iFf2S41WnUaxvbd2mXGhqrw7s5d5UCjwuNbJytREHs4AJ0aFs
+         /vQ/zu8VM5qrAblEFCuasa6ASfuvZozHDwD/mzV2esEwKrEDpoVSUB5lrP6k0QVFqjRk
+         5bQCcpf5pi5M2Y/LEfdfwFd3k1sclD/Aip+i9P1d56RdITLrT1XvwvsmXvm9cq+sFrSD
+         red5U0sdC89r8atznFeVzvPN5Xmmj6oOTk269KSoxJUXRK/jNWE2hMv8Xd+UFuybgKQ+
+         yEvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797175179; x=1797779979;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=s82S0/MIaSEtHGUamb06NWQG/GSwdGe4hYMqpfTAW8A=;
+        b=brvwTDF4tgizleX0gNZBZUMgB6VTKL/sbJKuvreQ6iOCqYmYCo4fiojM3EPWxErL34
+         S76xexzZjpQUHZayZ7ExW8GHxQN726y2wYomtRAhwFyWd1YyZYiHg1LWP3ayVu3Nu6OP
+         tGt6KCE2dTgdWet1rDRQgWauyTkKWefloVuVsW9z4IZQ+ejpiZNPaNCO7rSWaKi1L4Td
+         eIv7BDdLCeyT0BxSFPhdr/QCSKyx3KfmwQZ+OCA6UkrkyaVkl9c6P5HR4/1PGIaKo4l5
+         xfNyVEDyzA6AMFibp2K/sA0cGyGXmrP1QXZukU7oQMD0eNgqulo9Ft5Dd430eeSYAOhH
+         7jhA==
+X-Gm-Message-State: APuU4Z/q+ZS+2N5PlX6wGRKhG3eiJH8OqHnktXAsEXbi8bmr3jP9zUTM
+	QZ7M3UqOV8cMsav1Chd++InTjNM2bZ2aoGYGQSgGWRESl7W58wsIvGSZfTk88TCSnCoCOrydrbn
+	527ilqC2luWGhpJDqbXdEhULwHqEV0lC5apOW
+X-Gm-Gg: AZFdTZcRFitDxdDe15dNo7U388kWVwGACFHyoMdShJCj2SKpdgeesXbKJkIr+u2+JSp
+	dwPjSCsfIK77+birXmt3RPFUD7EW957Qv89Oqyrrd0QhT0rTIA6FmTJa4dnKP2ry+eJGyYZnb4I
+	JecTL19EXlhXCsVirt1jWwIWdidp8pnU6ellXWATpIhI3rWQj4h0VohZg/vfRKSOERjUwuIYEXH
+	FLOVtUJwP9m/UsPQzxzqWPMgKtXLgrp+EDAaVhNvRgQ5K1thCdk3qOB50r6aFxmjGyCxsEeCHxk
+	kVjWQ1iUw1mHdNK7mtpkbIvmPyIc/djqo89kU7tQy6WBXnWfhqzELNn4DP5Gab1KPDnJXT+SWBb
+	rSJYT9PPOS0fmkD11eOa4P3R9RkCkA0X2
+X-Received: by 2002:a05:6938:a091:10b0:c55:f536:2a3a with SMTP id
+ a640c23a62f3a-c55f5369a11mr126671166b.40.1797175179087; Sun, 13 Dec 2026
+ 07:19:39 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 13 Dec 2026 07:19:38 -0800
+From: lxldev.contact@gmail.com
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Date: Sun, 13 Dec 2026 07:19:38 -0800
+X-Gm-Features: Aa3M54oXgmciPgVyvqynwVlaRAy1WuOfxk37U1Xuk14vtcJ6JL8s9Oq1GDPAt50
+Message-ID: <CAN0v7AqCZQYZB=oz8kZiAtEeEynBXRQydwi4gb3jVQ9pGp1HGA@mail.gmail.com>
+Subject: [Firmware request] ASUS Zenbook S14 UX5406AA: missing OEM Panther
+ Lake ISH firmware
+To: linux-firmware@kernel.org
+Cc: srinivas.pandruvada@linux.intel.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-2.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A packager that splits linux-firmware into several packages needs the
-licence of each file to label its packages, and has to re-implement the
-section rules of WHENCE to get it. Print it from the script that already
-parses WHENCE: with --list-licenses, check_whence.py prints one
-tab-separated line per File and RawFile entry with the path, the
-SPDX-License-Identifier of its section and the LICENSES/ files its
-Licence line names. A field is empty where WHENCE does not give it.
+Hello,
 
-The lookup of licence files and the unquoting of names move into helpers
-shared with the existing checks, whose results are unchanged.
+I would like to report a missing OEM-specific Intel ISH firmware image
+for the ASUS Zenbook S14 UX5406AA and request an authorized upstream
+submission.
 
-Assisted-by: LLM
-Cc: Mario Limonciello <mario.limonciello@amd.com>
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
-v2 RESEND: resend of patch 3/3 of v2, unchanged, on its own:
-    https://lore.kernel.org/linux-firmware/4ce52bf7792e559a60cce8b3ff15f0a4898af3cd.1796930126.git.daniel@makrotopia.org/
-    It needs commit cdf50e59a9ee ("check_whence.py: check the LicenseRef
-    identifiers"), which is in main now; the linux-firmware robot imports
-    each mail on its own, so it could not apply as part of the series.
-v2: no change
+System:
+  ASUS Zenbook S14 UX5406AA, Intel Core Ultra 9 386H (Panther Lake)
+  BIOS UX5406AA.310
+  Arch Linux, kernel 7.3.8-arch1-1
+  linux-firmware-intel 20261124-1
+  Intel ISH PCI ID 8086:e345, address 0000:00:12.0
+  DMI sys_vendor: ASUS
+  DMI product_name: Zenbook S14 UX5406AA
+  DMI board_name: UX5406AA
 
- AGENTS.md       |  3 ++
- check_whence.py | 99 +++++++++++++++++++++++++++++++++++++++----------
- 2 files changed, 82 insertions(+), 20 deletions(-)
+Before:
+  intel_ish_ipc 0000:00:12.0: ISH loader: load firmware: intel/ish/ish_ptl.=
+bin
+  intel_ish_ipc 0000:00:12.0: ISH loader: cmd 2 failed 10
 
-diff --git a/AGENTS.md b/AGENTS.md
-index ca312e5b..ae883f26 100644
---- a/AGENTS.md
-+++ b/AGENTS.md
-@@ -155,6 +155,9 @@ check and it reports a phantom mismatch.
-   (`make dedup`).
- - `build_packages.py` — builds `.deb`/`.rpm` (`make deb` / `make rpm`); templates
-   in `contrib/templates/`.
-+- `check_whence.py --list-licenses` — prints the SPDX identifier and the
-+  `LICENSES/` files `WHENCE` gives for every `File:` and `RawFile:` entry, one
-+  tab-separated line per file, for packagers that split the tree.
- - `make dist` — builds a release tarball.
- - `contrib/process_linux_firmware.py` — maintainer-side processing helper.
- 
-diff --git a/check_whence.py b/check_whence.py
-index ce8c6e84..cf6096f8 100755
---- a/check_whence.py
-+++ b/check_whence.py
-@@ -1,9 +1,26 @@
- #!/usr/bin/env python3
- 
--import os, re, stat, sys
-+import argparse, os, re, stat, sys
- from io import open
- 
- 
-+def unquote(name):
-+    return name.replace(r"\ ", " ").replace('"', "")
-+
-+
-+def list_licence_files(line):
-+    match = re.match(r"Licen[cs]e: (?:.*\bSee (.*) for details\.?|(\S*))\n", line)
-+    if not match:
-+        return
-+    if match.group(1):
-+        for name in re.split(r", | and ", match.group(1)):
-+            yield "LICENSES/" + name
-+    elif match.group(2):
-+        # Just one word - may or may not be a filename
-+        if not re.search(r"unknown|distributable", match.group(2), re.IGNORECASE):
-+            yield "LICENSES/" + match.group(2)
-+
-+
- def list_whence():
-     with open("WHENCE", encoding="utf-8") as whence:
-         for line in whence:
-@@ -15,21 +32,8 @@ def list_whence():
-             if match:
-                 yield match.group(1)
-                 continue
--            match = re.match(
--                r"Licen[cs]e: (?:.*\bSee (.*) for details\.?|(\S*))\n", line
--            )
--            if match:
--                if match.group(1):
--                    for name in re.split(r", | and ", match.group(1)):
--                        yield "LICENSES/" + name
--                    continue
--                if match.group(2):
--                    # Just one word - may or may not be a filename
--                    if not re.search(
--                        r"unknown|distributable", match.group(2), re.IGNORECASE
--                    ):
--                        yield "LICENSES/" + match.group(2)
--                        continue
-+            for name in list_licence_files(line):
-+                yield name
- 
- 
- def list_whence_files():
-@@ -37,7 +41,7 @@ def list_whence_files():
-         for line in whence:
-             match = re.match(r"(?:RawFile|File):\s*(.*)", line)
-             if match:
--                yield match.group(1).replace(r"\ ", " ").replace('"', "")
-+                yield unquote(match.group(1))
-                 continue
- 
- 
-@@ -50,6 +54,45 @@ def list_whence_license_refs():
-                     yield name
- 
- 
-+def list_whence_licenses():
-+    """Yield (file, SPDX identifier, licence files) for every File and RawFile.
-+
-+    A file takes the licence of the Licence line that closes its section and
-+    the SPDX-License-Identifier line following that line. Either is empty
-+    where WHENCE does not give it.
-+    """
-+    sections = []
-+    files = []
-+    closed = None
-+
-+    with open("WHENCE", encoding="utf-8") as whence:
-+        for line in whence:
-+            match = re.match(r"(?:RawFile|File):\s*(.*)", line)
-+            if match:
-+                files.append(unquote(match.group(1).strip()))
-+                closed = None
-+            elif re.match(r"Licen[cs]e:", line):
-+                closed = [files, "", list(list_licence_files(line))]
-+                sections.append(closed)
-+                files = []
-+            elif line.startswith("-----"):
-+                sections.append([files, "", []])
-+                files = []
-+                closed = None
-+            elif line.startswith("Driver:"):
-+                closed = None
-+            elif closed:
-+                match = re.match(r"SPDX-License-Identifier:\s*(.*)", line)
-+                if match:
-+                    closed[1] = match.group(1).strip()
-+                    closed = None
-+
-+    sections.append([files, "", []])
-+    for files, spdx, licences in sections:
-+        for name in files:
-+            yield (name, spdx, licences)
-+
-+
- def list_links_list():
-     with open("WHENCE", encoding="utf-8") as whence:
-         for line in whence:
-@@ -57,8 +100,8 @@ def list_links_list():
-             if match:
-                 linkname, target = match.group(1).split("->")
- 
--                linkname = linkname.strip().replace(r"\ ", " ").replace('"', "")
--                target = target.strip().replace(r"\ ", " ").replace('"', "")
-+                linkname = unquote(linkname.strip())
-+                target = unquote(target.strip())
- 
-                 # Link target is relative to the link
-                 target = os.path.join(os.path.dirname(linkname), target)
-@@ -230,5 +273,21 @@ def main():
-     return ret
- 
- 
-+def list_licenses():
-+    for name, spdx, licences in list_whence_licenses():
-+        sys.stdout.write("%s\t%s\t%s\n" % (name, spdx, " ".join(licences)))
-+
-+    return 0
-+
-+
- if __name__ == "__main__":
--    sys.exit(main())
-+    parser = argparse.ArgumentParser(description="Check WHENCE against the tree")
-+    parser.add_argument(
-+        "--list-licenses",
-+        action="store_true",
-+        help="print file, SPDX identifier and licence files of every "
-+        "File and RawFile entry, tab separated, instead of checking",
-+    )
-+    parser.add_argument("files", nargs="*", help=argparse.SUPPRESS)
-+    args = parser.parse_args()
-+    sys.exit(list_licenses() if args.list_licenses else main())
+The error repeats three times.
 
-base-commit: 17f11231e81a439d5f29a3fd8fa74992736dd07c
--- 
-2.56.1
+I downloaded ASUS's Intel Integrated Sensor Solution Driver 5.8.62.0
+from the official model-specific support page:
+https://www.asus.com/us/laptops/for-home/zenbook/asus-zenbook-s-14-ux5406/h=
+elpdesk_download?model2Name=3DUX5406AA
+
+Package: SensorHub_DCH_Intel_Z_V5.8.62.0_48536.exe
+I verified its SHA256 against ASUS's published value, extracted the PE
+resource .rsrc/ZIP/103 using 7-Zip, and extracted the embedded archive
+without executing the Windows installer.
+
+The extension INF selects the following PTL image:
+IshHeciExtensionTemplate/x64/FWImage/0004/AsusSign_ishS_SI_CommonPTL_5.8.1.=
+7779_V0018.bin
+
+Image SHA256:
+e031f54f5a4fbdc51dc9beb3937f52fdc5d2ba00f005313cf73a8cfe0f9b2060
+
+I installed this image locally as:
+ /usr/lib/firmware/updates/intel/ish/ish_ptl_59b8d9f2_2437a9ce.bin
+
+After reboot:
+  intel_ish_ipc 0000:00:12.0: ISH loader: load firmware:
+intel/ish/ish_ptl_59b8d9f2_2437a9ce.bin
+  intel_ish_ipc 0000:00:12.0: ISH loader: firmware loaded. size:477696
+  intel_ish_ipc 0000:00:12.0: ISH loader: FW base version: 5.8.1.7779
+  intel_ish_ipc 0000:00:12.0: ISH loader: FW project version: 52.7779.18.13=
+177
+
+The ISH HID sensor hub enumerated and its ambient light sensor (als)
+appeared under /sys/bus/iio/devices. iio-sensor-proxy 3.9 successfully
+reported changing light readings (approximately 12.6=E2=80=9314.1 lux).
+
+Would Intel and/or ASUS be able to arrange an authorized submission of
+this image with the appropriate redistribution license and
+model-specific firmware name?
+
+I am not attaching or redistributing the firmware binary, since I have
+not verified redistribution authorization. This is a request/report,
+not a firmware patch. I have not tested other models or an unmodified
+upstream mainline kernel.
+
+This report was prepared with AI assistance; the device logs and local
+test results are from my actual hardware.
+
+Best regards,
+Eser Kubali
