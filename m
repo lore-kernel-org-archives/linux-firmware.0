@@ -2,192 +2,156 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E3A606A31A
-	for <linux-firmware@archiver.kernel.org>; Thu, 24 Dec 2026 13:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7002D606A31A
+	for <linux-firmware@archiver.kernel.org>; Fri, 25 Dec 2026 06:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HSaAUauw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Sleg76Tp
+	dkim=pass (2048-bit key, unprotected) header.d=subjective-work.20260707.gappssmtp.com header.i=@subjective-work.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=miP8GbLt
 Received: by smtp.kernel.org (Postfix)
-	id 500D11F000D9; Thu, 24 Dec 2026 13:18:01 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+	id 691261F000DE; Fri, 25 Dec 2026 06:32:53 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798118281;
-	b=sqyhJH3eJL4xuv13HSNLsQrgR/RSQaO33vOCL2nzz1nIov5S2YVK4So6l5mxPLwBZpek
-	 iUQv6f1cCdn5FDCOxTv1B/rrWBLFAMsw2seC9NhV+D0AunDoAL3eig3bRf21E0WlQtjgd
-	 OnPkppErKFoPXy2xgS7rrOutBltIZh0lt1EusJ5cGvuIWt3622ajAHdIvNfYnrPJPA5bl
-	 M9vz63FRxYJkNVvQ69Smk2PacPc7OQmJZyYff8WmaRbQb3vRV4mnKbVcwyJbx3/lvxWsW
-	 BjwTTZ8ctDZNg9wJyQV7nvag0AkilVofnKKuUOjJKaSdoF5OfeVugy3I9KrBLd5MPxQ==
+	t=1798180373;
+	b=O5uQJzLA4u9NBnssmmxqnsViyTCUJVkljE5DnY2DdJ5/4oFhdo4eWJUtWr9XKKSXjTB8
+	 f8gaSremfWY3jmg369WJFhCLYB/YRnX6vic5NXer6PQ1hCv1G2W8r5cLdxQYq4hBZPcW0
+	 hwJ0Gf0FLDo58237XpHNXI+Hu4kp8i9Wj/d9/ckWWLtQaaRMq0kkOrjOAVFXNKscFFCuB
+	 1iU+QcevgpXNLJsAzniSezx0NZNSbdYIWNTViDnVI+3Ob2XrHSdPmnovi+MltIVesALWG
+	 bo0lLn12rMrY8+jdt9c1mYLmJhxtOgAuElH4JxPwTlJ4fZVTGbFHhuZwbIiS6nr90oA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798118281;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=PUlLNjiymKrk2i3L3Gd2av9rFa2iZkNLR9D5/eW34S0=;
-	b=jQxt7W9McsD4wqUiYT1eHQJVm37agYFq5LPBc1W6ryb9xnjNBx+L1mkG71zv11I/sWBZ
-	 cK2U5qNcT/NWxpNZSdQ5WK4uyjyYrPNziSRLf5FVbi9V2tddM+38EcsniB2VTx2/vIGQA
-	 3GP5vGfIlfE0Fkcqh0ZFRVvjurbQs7zqCz4qtkjjcva/ks1iItBF1nj2niI9QA5z9V0M/
-	 Qy3EkDCgowj9Q1NqyQjR6uHozb+Vun0RnRbiH46pCsKKZaIBhj8sbxsKfBOForD1vFEvn
-	 qO9UWgtAWfG/lPzBAlu0Pe3qfoxLArNNpENXY6puQtuWgCf9jawI/YWmfqG3p9vOFKg==
+	c=relaxed/relaxed; t=1798180373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=Kmy3owiUjDLTijQIXMVXrACG8mf5lpP8ovYpoM2GTV8=;
+	b=KQMa0QglrNM/7xD7MG1u4mJpvf6CdUWHEI4gtfrVLE1iRolANUtYSI+EzXrJFnpb6l8e
+	 oJJrHFQsUFXgdIlSTaFxkYe46Ay0ejYQnqSEWNckZCYoE0kHTtNATPEVWfddUqMJmVW3m
+	 I+m2Y2ycKqhr+iypZLK/T2oF8sWNueBrgSWZxOl8FMBzxH+0PdnDZy8YRGXFs6pSt6DyX
+	 h0JJnjnZ9nSxuS9rhna9M/s8Nhkc0zP9IwJQXh6WI4l+Ke5B8ajElnCs3oTGAyBUMU2Y8
+	 1WpS1Xq6c3MTKj++tS97Nht33B9EdtlUbBPSBbJBGuYz1ZrN6gQg5IXPloMlnN1u62w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HSaAUauw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Sleg76Tp;
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dkim=pass header.d=subjective-work.20260707.gappssmtp.com header.i=@subjective-work.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=miP8GbLt;
+	dmarc=none header.from=subjective.work;
+	spf=pass smtp.mailfrom=subjective.work;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AEEF31F000DA
-	for <linux-firmware@kernel.org>; Thu, 24 Dec 2026 13:18:00 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9498E1F000DD
+	for <linux-firmware@kernel.org>; Fri, 25 Dec 2026 06:32:51 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HSaAUauw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Sleg76Tp
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org AEEF31F000DA
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOD3gae2481367
-	for <linux-firmware@kernel.org>; Thu, 24 Dec 2026 13:18:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=PUlLNjiymKrk2i3L3Gd2av9r
-	Fa2iZkNLR9D5/eW34S0=; b=HSaAUauwCTPgtBHGvJKKrjFQCj3GKt965oTj0AdQ
-	ZAQ7ZgM+a+ji7+3hG7COTaunv8Ln707rPcLL0Y3eFNuvxX+JFbD5IC6P8BitL541
-	mJJm2yHBC80e6wc0qpwyK50tBfulIwXlapZBATPuuhzG9ZX9GRgtt9Pbai9uHKGe
-	xSi+71JVBgP/Zio64rB/cMIMFrHR/tND3fnYTwuvs99S5y1fK62li+5+xxprM4VV
-	0As1u0g377Q+Ja9Jffwvn2JltxpM5/XuVhWrirYMz1SkZiYnTn152ayaXZ+rGlf8
-	cAqfhErCuqzSki15ist0WV4owrXnyzg4Tj3+BlXSgLb0Bg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrrpda6mq-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-firmware@kernel.org>; Thu, 24 Dec 2026 13:17:59 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-95370f75e01so401746485a.3
-        for <linux-firmware@kernel.org>; Thu, 24 Dec 2026 05:17:59 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=subjective-work.20260707.gappssmtp.com header.i=@subjective-work.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=miP8GbLt
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 9498E1F000DD
+Authentication-Results: smtp.kernel.org; dmarc=none (p=none dis=none) header.from=subjective.work
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=subjective.work
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso23396485e9.0
+        for <linux-firmware@kernel.org>; Thu, 24 Dec 2026 22:32:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798118279; x=1798723079; darn=kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PUlLNjiymKrk2i3L3Gd2av9rFa2iZkNLR9D5/eW34S0=;
-        b=Sleg76Tpuw0pQDkkY4/LxIN6xgG7A0aXGVWiueVfYc09hxgETemSIqHaax/GGkmx+C
-         ylTCPlTs1l2HEM9u23R6xuuWbjI4QIzl2qUDCaK5UCbRyaKbpIrJ+rR1JURH+ZkXK3We
-         PfyApfMRPnLHGISMiufXQ6IzqN0s4oVlFBXi68siHidqGb1YEqV9ij/CU4srLIodqv+p
-         4KGT0lGGKj8QYj10B2KAvTypJC/HYkH7YKVrmdcthF7pH5MoOngR/ssIUBiamu2b/A9L
-         so5zaaTUH7qWfm1rRmK+kYOYTK8UjNIOLrWy+fU3ciFIWa3MPIAVq6S1mJJKYinhMC+Z
-         8PJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798118279; x=1798723079;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=subjective-work.20260707.gappssmtp.com; s=20260707; t=1798180370; x=1798785170; darn=kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
+         :from:message-id:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PUlLNjiymKrk2i3L3Gd2av9rFa2iZkNLR9D5/eW34S0=;
-        b=eyjptcdc0t9yL56h03xrbvESWaef3eW/VbBYuiHeBa6OU3A3nj9/SJri+c8UoE3dnB
-         FuF3Wh6ec8Kim8b2Ze2p3vhp43cNtOuqWrzJa/V1w3FGzW1YMwX3T6rKnwb35iJG+YxM
-         aT8NUQqBd5wBEOKXZNp16jlcFx+ilVl6Zv1vIg6ycEEPVFmHrM21wL+fl11qttUYWWFH
-         OeG63E2oDpYwpvVMKnXHQ0Wnmftt2KNuZNn4wrBHecwtMyv1WPx/ZC9u5kfU4BhNwrKh
-         m6VP1mIlQunnxQi/T2lDpiPPLvSvODrRSosHxjcYP2dQJP3ORdDVfI0bx6Ya4bPVdeWZ
-         b/Gg==
-X-Gm-Message-State: AB4q+uEfUEahBRZflFCSRpYF00eme30l8pjzvWx68MezkDU6emJRv+vc
-	LG4Uve0YxGDNaLOOe3MqXUo+DqgS4My8DcKUWtXD3xkHSm0tDiHK/u4r4lN+TAMZjsZslxr+JH/
-	A3cknQyY3necVgxSm6XXErMxvNN9mNpRu9Fr3Cxlgccmfdv0RCUT48CLnqOoVGvM=
-X-Gm-Gg: AZFdTZfVBez41Zin/hjnBqHmDCyYmv0aoTpXsICsxnNJAvmlPqQSpodiPa7vqaZx2BR
-	DiVoB3x9zffvtA9tJBUXOzhe6Q3yuTrclx1DBo9S1Izh4pxzJ3Iunmu7oxBXBba5E3iitlXm+iO
-	XD0tWLotMHFFCJyStrcSe61A3N7SDFgaHVsmi2l6NYiO+JhICnrqOMzFeYL0rktfjzVUXrLtZEr
-	I18ApSevHQ99v7mw2ioU4XDJNw/5GfExAe+8GJYO7MI0t9C8aup5Y0zIUUvAK49a0zsKyJq2KqX
-	7B7UhHUI+A+peM3u91Pkk0le8Lo0Sttkj4O5YUc4ZTdNpgLYecJMqnGczFNDTJ81Z3UQFkKh9lL
-	o9yh4d5ZP29a7dqHe+mSGecuUuZr1nr1zyE8asLLvhXmR3lGAdP8BSr/Z6pVZEK1T2NExYIp8Ik
-	M+IPDxf6XgpNKHhpHqrpYTGriqULzhniDOFCmQQPwW88UANcIMDWbdodU8topppFUHN3gEdC8i
-X-Received: by 2002:a05:620a:aa02:b0:94c:91de:9070 with SMTP id af79cd13be357-9562d93af9amr1292090885a.43.1798118278946;
-        Thu, 24 Dec 2026 05:17:58 -0800 (PST)
-X-Received: by 2002:a05:620a:aa02:b0:94c:91de:9070 with SMTP id af79cd13be357-9562d93af9amr1292085685a.43.1798118278453;
-        Thu, 24 Dec 2026 05:17:58 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c2557cf846sm17552741fa.23.2026.12.24.05.17.57
+        bh=Kmy3owiUjDLTijQIXMVXrACG8mf5lpP8ovYpoM2GTV8=;
+        b=miP8GbLtQmQ61p6SW0CDUmNBtX7Iw527p0+ujnN4h0orvILyjFs9ms27Nqv5CViU44
+         NkvN6Riv5UmTlyZP779cljeAQPfY/Nr2s1gTIzK41Z6IU0HWuC0mS/P5EkbzoaPs6pO2
+         rRxwAYI68X9JzOlXe1dKhb07/8gdVt6QQZ/K56CSOQl5K6lNO54VG+oPLD+mxxurSerN
+         G3V9tBARNPMoZpKKDriwdZkg4oP2l6tsrFfhUbu00J/UiSDSn4tFaIIjW56NT02DvwA4
+         KfW6cePZj1HlUnEWbzyuxPZosC+EKhY+7JJXd9EkWuEESN/QE3aeeel/PA7Q8IL4E1Wt
+         JQhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798180370; x=1798785170;
+        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
+         :from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Kmy3owiUjDLTijQIXMVXrACG8mf5lpP8ovYpoM2GTV8=;
+        b=Glt+KK7Ly32MR7f67XdiDDL0yMUz0rVt0hjrfZAUDHnBHKzRv8UtzjZYmaYQKTiVPe
+         d1o8GMXtmA7wuBohrhNBFIMWOkHIwafkAHqO17twJ/CiiljDoFh7wztfzsiPO+S7atQG
+         45hdLBftNWRpiPGiVXgmITV59F6arQWSO9SQOz1pCagCnXINUXp9kQTu1kGq56brHwYw
+         H/B0t4U12nrfa/HqmpjuoRFPP1WwWpLwcxXTGY97g0+8ucgyLdffbyzqeyH5yVBIPaRC
+         Yzp3soulB2KHYVT+//ZwT7XuTMQc6voCGzxgzMtS0IzRr09HeBo5BQ2aHIuPSvVMGROw
+         ncLA==
+X-Gm-Message-State: AB4q+uGaWlYSE/CriG8GUy30dEonkREseTO3IPO/iJVJ+1gQFBshYUc2
+	L5ODNt3n9AI772NnY/DxzPQUFCWVOPqG5A4h4845o3czubedCGqG5Fpy36NDF98cgAfeek6Wb70
+	Ug/8YU+E2KNLH8w==
+X-Gm-Gg: AZFdTZfh7OnWgUyDWRu9EmDgmOanJ9lzfc61hrcylIIW5C8qX43SGW6kXPeioDBYESY
+	1QT+0Fa9nIMnw0VAG8yVmfT20P3wmxuwLEwZzEbEkbMiFNLVnqv+o8Y8Mx7qT0Cho/HhEdmlfCZ
+	A1v6PkMosxBAcEw2dblyuxl/aDxbl9R6h5p9xjmlVu3XGRkLTBLYGPV/Ibbh9GAPsLTsBY5Bvk5
+	omib2+46hqYxYQCA1MuGeLPD/kzz/FHD2eASEqrfLdRWN5ZnmSrdc9p6BRajhEHk0htnp7akhNZ
+	iw/Rtz44pqY9SSFunl2wp01/B3LA0yrL/t5/xYksYDQTYXFPsKroEMvnF+hyuawzOMibGPWfLxU
+	PfEd0W2N0Ccj4YwQ2A2466LcSldndgvib0o3zYoW8kYk9YRw2CqmR+MU8A2Qw6W2pbkh+EJdbdP
+	38D8+vyTPzJ9P2yV9mOuqwZxyG47LNVVx8Lrc/gMcIzPv/mfXtmd+vxMekkyUp3N6UXQ86RN2De
+	GcxjKQ5GgRCxUFqTwvdrZYuHqlFu8xEJ4rMOzCQSwel8wI/J2YjFrVYYFw0ScQpvV0T73zYjFGW
+	P3qzPUt+0QSxPGs/iaH69Rv0yb7Zq6dZLY+ToGqUg4w7Cp1sM+uputq1c0YOgIJeIWvBUoo1wjG
+	FdH1nuqL5roHdf0/UMFBjxuW8YbJrFFXa835SwHf2632JC9le9tl5sU9QTElKCXqwMfS75j4KQ4
+	X85UYnQBsDgUDzOKCt1VC63zjxH7vnLgEyVwitVIAaWw==
+X-Received: by 2002:a05:600c:3e0b:b0:4bd:b730:83b7 with SMTP id 5b1f17b1804b1-4bdcf891a75mr189145565e9.5.1798180369850;
+        Thu, 24 Dec 2026 22:32:49 -0800 (PST)
+Received: from localhost ([169.224.0.97])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46af74bsm337003985e9.2.2026.12.24.22.32.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:17:57 -0800 (PST)
-Date: Thu, 24 Dec 2026 15:17:55 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Saddam Patan <saddam.patan@oss.qualcomm.com>
-Cc: linux-firmware@kernel.org, kssb@qti.qualcomm.com,
-        sbhavana@qti.qualcomm.com
-Subject: Re: qcom: add ADSP2 firmware for Nord platform
-Message-ID: <woqmxikogzgwsnme2mapzbiawhjiqxtfuk5m7ncggoirgd3sgd@uoarjmyxxal6>
-References: <569e419c-331e-49a6-8a22-02d041168c23@oss.qualcomm.com>
+        Thu, 24 Dec 2026 22:32:49 -0800 (PST)
+Date: Fri, 25 Dec 2026 06:32:47 -0000
+Message-ID: <179818036796.811984.17896887359734203029@subjective.work>
+From: Mohammed al-Ramadany <me@subjective.work>
+To: linux-firmware@kernel.org
+Cc: arend.vanspriel@broadcom.com
+Subject: brcm: seven Broadcom Wi-Fi files still have CVE-2017-9417
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <569e419c-331e-49a6-8a22-02d041168c23@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: Gpz8eT3yaJ5h0edGnHETipGI3-IvhkVz
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA1MSBTYWx0ZWRfXyrRT/nNsZVOC
- n/ehKe43pEIgqQm6ratXiQ/5zXD0nEB3XYekcPEmDcZVqOsGi9rg+Y+hLkX/Ze5P8HeOnKFKPte
- XIf6tH+ajSznera0Ec1D/KxLpa/LWYhuDbRMcIRm3unLDUlzxAC0H2g83y72MVJYpwVcJ+I4ivV
- FPplyT1mlDOBQZ1Cyir1NmIE2P9LoD+1PAhu4bgB9gPlP5FA6KAxDqdqGaHujtmimZrF44r3Wy/
- mOJaFT9rUDf5qpLMPgasPFNy2qb9pWWVY3JHfRWmK8cuQZICVd2eqRYd/mR0JeDy4oTfm3IjVL7
- WGwWExtuqKUX16+GNklxSAwp6iF3pHi+TriwxIVKOqSPMvvZ5W1FzL3pxGuugWzbv66acEhNkCe
- IcZLuLTDAFGCa9vxJIBS30tx74WLOXIpC3CoP464dQn0c/gAw7SG/hAO9FDkMflZo1He2PoUL+N
- 218TwDJJ8Sul7b/3cGw==
-X-Authority-Analysis: v=2.4 cv=ALtcAUhV c=1 sm=1 tr=0 ts=6b2d1b87 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=qC_FGOx9AAAA:8
- a=p0WdMEafAAAA:8 a=aCN7Q2wijJIBHjAwTtoA:9 a=CjuIK1q_8ugA:10
- a=IoWCM6iH3mJn3m4BftBB:22 a=fsdK_YakeE02zTmptMdW:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA1MSBTYWx0ZWRfXzr+ftq3Hu1uv
- 39zNySHRLTnu2aCjrT6jdqVnSeVRYG+GsXbz4qTCcE5VQcNWjBQZ/yr5tJ8fgcc1pWnpQciojt4
- oSXRWxMv0pRAzZFOzwsSU38xSg6j6RU=
-X-Proofpoint-GUID: Gpz8eT3yaJ5h0edGnHETipGI3-IvhkVz
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 phishscore=0
- malwarescore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240051
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,FROM_SUSPICIOUS_NTLD,FROM_SUSPICIOUS_NTLD_FP,
+	HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 24, 2026 at 11:28:59AM +0530, Saddam Patan wrote:
-> The following changes since commit b50f6f2c307df1b7338fae0122ba8fc37df819e7:
-> 
->   Merge branch 'main' into 'main' (2026-12-22 09:34:56 +0000)
-> 
-> are available in the Git repository at:
-> 
->   https://git.codelinaro.org/clo/linux-kernel/linux-firmware.git
-> dsp-fw-lf2new
-> 
-> for you to fetch changes up to 46a6e660239d9dcb85f808ec543f2e4e5f0ffeea:
-> 
->   qcom: add ADSP2 firmware for Nord platform (2026-12-24 11:03:27 +0530)
+Hello,
 
-Thanks, merged and pushed out:
+seven Broadcom Wi-Fi files in linux-firmware still have CVE-2017-9417,
+which is public since 2017. An access point with the name of a stored
+network can overwrite memory in the Wi-Fi chip, without the password.
+What may be new is only that these files have it:
 
-https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1479
+  brcm/brcmfmac43602-pcie.bin     7.35.177.61   bf4cfc23ee95
+  brcm/brcmfmac43602-pcie.ap.bin  7.35.177.56   7f735b725452
+  brcm/brcmfmac4350-pcie.bin      7.35.180.119  5691d1e0ceb7
+  brcm/brcmfmac4350c2-pcie.bin    7.35.180.133  423c2373faf4
+  brcm/brcmfmac4371-pcie.bin      7.35.180.133  ffb7180db84d
+  brcm/brcmfmac43430a0-sdio.bin   7.13.53.9     ad85074b7919
+  brcm/brcmfmac43569.bin          7.35.143.46   0a57d51cd676
 
-> 
-> ----------------------------------------------------------------
-> Saddam Patan (1):
->       qcom: add ADSP2 firmware for Nord platform
-> 
->  WHENCE                  |   2 ++
->  qcom/nord/adsp2.mbn     | Bin 0 -> 3376064 bytes
->  qcom/nord/adsp2_dtb.mbn | Bin 0 -> 40960 bytes
->  3 files changed, 2 insertions(+)
->  create mode 100644 qcom/nord/adsp2.mbn
->  create mode 100644 qcom/nord/adsp2_dtb.mbn
+The last column is the start of the sha256. The files are the same in
+release 20261224 (6569e83c), the newest one today.
 
--- 
-With best wishes
-Dmitry
+The WMM element of an association response is always 24 bytes long.
+These programs copy as many bytes as the element says into a record of
+44. I ran the function that does this in an emulator, without a device.
+In all seven files the lengths 45, 60 and 255 write behind the record,
+and 7, 24 and 44 do not. cypress/cyfmac4356-pcie.bin, which has the
+repair, writes nothing outside. I only read the way from the frame to
+this function.
+
+brcmfmac43602-pcie.ap.bin also has CVE-2017-11120, a channel number in a
+neighbor report that is not checked (run in the same way). The driver
+does not load this file by itself.
+
+Broadcom wrote on linux-wireless on 28 August 2017 that "quite a few are
+EOL" and that only 43430, 4354, 4356 and 4358 would be updated.
+
+Two things would help:
+
+- A line in WHENCE that these files do not have the repair.
+- Newer files from Broadcom. Its Windows packages of October and
+  November 2017 have repaired programs for the 43602 (7.35.240.62), the
+  4350 revision 8 (7.35.180.162), the 4371 (7.35.180.162) and the 43430
+  revision 0 (7.10.323.85). I have not tried them with Linux. For
+  4350c2 and 43569 I found none.
+
+Removing the files would leave the computers with these chips without
+Wi-Fi.
+
+Found and tested by AI agents working for me.
+
+Regards,
+Mohammed
