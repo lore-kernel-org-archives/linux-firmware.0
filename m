@@ -2,260 +2,162 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0346B606A320
-	for <linux-firmware@archiver.kernel.org>; Sat, 26 Dec 2026 15:36:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD36606A322
+	for <linux-firmware@archiver.kernel.org>; Sat, 26 Dec 2026 23:03:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=pOilsD5x
+	dkim=pass (1024-bit key) header.d=umass.edu header.i=@umass.edu header.a=rsa-sha256 header.s=google header.b=NlxGWFS8
 Received: by smtp.kernel.org (Postfix)
-	id F1D831F000D9; Sat, 26 Dec 2026 15:36:40 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.22
+	id 7641D1F000DA; Sat, 26 Dec 2026 23:03:19 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
 ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
-	t=1798299400;
-	b=D25Ihl7PwhA4Vgz2d/+cm58VvxAgT+pZHBEpekVlZ05GIBuM4s1pC9CopdJ7C2agdFSj
-	 ecit//yRk8AVOsn6cAfsLmohvjIcNgOXP+guOW4KbCX3EafPQ+TFOhMHix6zEYz+swdlg
-	 vQ81CsVCcTuRZ3VUV2J9CkuNCwAPlGFHEfXFRkdnMC618mgqluT9Wd+I92knx1ary+aBm
-	 2v/n9QgqjcrqlzbJm1x4w0wK+NBCO5drVjvCG9jlycj/PbPUflfF5EI7eE30Frg9QLLs3
-	 QS478VeFnygNzZjbr121Y2Z0y4/qXUfcnjSTtCAOPknoqNApH6lSSSZB67WBKo6eaxQ==
+	t=1798326199;
+	b=mfbK6rwcBFGinScD/3wAgjTFPbXcXBSbXVwpBLKUOZUrkXSgYjrQiUvfbJMpqYFI2W21
+	 tc5I8jsEO4zPzcRysaWeXHzZfMTH7aVZ4B6FYFZ+GTJNWe2AKptxznLe2GNYFZbWBdNKM
+	 j+gZDEjvGqjVxVOliSH58mRf+AMpTIKVKcdpfZayRbakWJuCxqKNOwIeGcsC3JBDZr+G7
+	 OEpTbYM4GzzGmHd/ksqdSdZMA7MBp1JPySWBhURkD7BgjBqPSu8T+9ToQ2qzx71nmCZel
+	 nEFlcvlG6sGUDFArSlwGnISKf+ZdSoqtfrHixjvtM+owiVpk/z0NQbgs8sQkW4YCwOw==
 ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798299400;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Content-Language:To:Cc:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=f9xGUdhln6AAoT1sYvCClDoSpB9dIRt8DJukcYbfqYw=;
-	b=0BteP5hPkm4JNRPn7aVWi3hOjNDpm7Z+3kvWH1Jjw2zvwUJYzvJyp/kIvjM2Oyrm88d7
-	 9Hgc+8niJNHG0QGXxkjHW0R1JzIcW3wclDuftSPE6krWaS7Lhj867Js1BUIaS78nf/V9Z
-	 O5RQ38TSEHr2hyvxfCrloPhSKicXrgQKgafJPf/ke5PFd9FiAGJeVL+Bj6vfh42kwOMwL
-	 lFIgOUuF+F66iHvojJtvWD8OfhUyp2hLi9QL3HyCvzSd65ik51eTe0flpesQStYPOs1HR
-	 kEkwkWYodZbokK+AihszGQ24PQL5dd2zGteGCSY4MIsuyPAMZplWe+TjpuO3manRwTQ==
+	c=relaxed/relaxed; t=1798326199;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=OO2DAGDEH01+rU2OPglytVsm0urVhkz8m0l/lR80le8=;
+	b=Vxtsh5hNtTZXPilQkK8DzbN53lCXhfs+LKPZpVcsLoOdDDtyxaW1dxyz585JHqMXLqP2
+	 OQAXcqw+i/snOGArni0Q1xPH1ST6as3TI3NGCU1ffef5OlcNCdDWoxKzuTUCqHEB6AG0o
+	 M0NvtW9rgB2AvwpTOOMH2LsKDXRWc7DPgbTKbgjvYNdtXfsGT2ykZ1XNjuebBaT+hR/ph
+	 TGIyPzym5PY4LLKgAqOkBR9fBKipujmOWa+C4vighwlmppK5SYGVZrw2zOwi7TrD8XTED
+	 qHab4OOt7PHapp+BjwPGyrhPl/Jtp6KhyT2kgXuxyFUgvYm/X+koGS4gZXe9wzJVrag==
 ARC-Authentication-Results: i=2; smtp.kernel.org; 
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=pOilsD5x;
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.22
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazolkn19010022.outbound.protection.outlook.com [52.103.33.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=umass.edu header.i=@umass.edu header.a=rsa-sha256 header.s=google header.b=NlxGWFS8;
+	dmarc=pass header.from=umass.edu;
+	spf=pass smtp.mailfrom=umass.edu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1F5001F000DB
-	for <linux-firmware@kernel.org>; Sat, 26 Dec 2026 15:36:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2B5F11F000D9
+	for <linux-firmware@kernel.org>; Sat, 26 Dec 2026 23:03:17 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=pOilsD5x
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 1F5001F000DB
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=outlook.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Rbta8YqQRuAPHg5PF3tr0+hkX4gspo6LdL8h97XviSMjNHNMfScq3NsdZv9cOp4djycQOo58S8k0Xy6Th3dSTedF04bEupOQHVYNAMENSU3rtM3RjFbUs0MACAO1sbDQzugMxCxtZC1ADWP3cfBzFmR3G04soPsOb8Fg8s/UNihcvoopL/L7JQEJf3w9L7oLlJJZRLYynQCUH4HlxvOUseJTbfXIKZp00na+BfZPEXqK//z/X/pV5X2+M7rwTF3TMNNH5UYLW4Zo9hWkeK+Z6SHaFA2xXCJpByG3E1DUngf/NoK3xH5XIRuhJAAlGpS3C1v0nkhznQHHb88JkWxGBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=f9xGUdhln6AAoT1sYvCClDoSpB9dIRt8DJukcYbfqYw=;
- b=N9UhuvBjhpmgMIhd9MGZ/U1hDRXyGjK1svaKuH/tbbArkXC3o7tYRwwJVq0zEvVEquRGbsxgGinJuJSaaPv14TvcTq4ajZ2v81XmoRvtPQtGE0EF6py7ciyHXVwus4Iy2qJ0RPvaAwXGnHelraG4r86QHh79PrmQRD1Qt6/ldvffYHxz6NT46jTuD0LRstp4ovjyV2NBZ7mNgYZBkDHxixH1fV+e2xgM6BUTmYTajzgc9cu6L4s2NeUl3X2Dh9sRGX3t4vWc/lHtgVpmfNRQG7qO9d+H76f/pKo7M39ZjtV8i/fxxPfF5jHRmspIZLwvo7GBChuCOWi4iXVgLT/RuQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=f9xGUdhln6AAoT1sYvCClDoSpB9dIRt8DJukcYbfqYw=;
- b=pOilsD5xVwPQPjeO5uCOXOoWM5LqjXb4MUp40B6PFfLxrDsQ4sj1LQEfY23O4z3LVzbQ7oIP3D4oNQoQCqg9hR7uhEJzz9nRGqKIfS//1hSgDtuhG2+qGG+JduvHlHnNJqoBTpBNGyhOuTrUSsUOPF/1kfSUz9V5Q8JIIIhqash5F+wNx0jw+T3758QOMYapnoAfm4ZE7YUyD2HwwNCh7Pmk3bGVnPypCTIieATzEcp9VCNPP/pbbF+YvQXVgojresIKNmh5aweU7sUQIz/idzsvbwMTpGp/T2gl67dnMr+0OWwK0A0zNeZLiHEtSZGcVsLyujRWCYkSBF9K+Z2aSA==
-Received: from DU5PR02MB10474.eurprd02.prod.outlook.com (2603:10a6:10:51b::12)
- by DB9PR02MB6681.eurprd02.prod.outlook.com with HTTP via P2P; Sat, 26 Dec
- 2026 15:36:37 +0000
-Received: from DU5PR02MB10474.eurprd02.prod.outlook.com
- ([fe80::e45b:8246:bc08:6e33]) by DU5PR02MB10474.eurprd02.prod.outlook.com
- ([fe80::e45b:8246:bc08:6e33%3]) with mapi id 15.21.0755.013; Sat, 26 Dec 2026
- 15:36:37 +0000
-Message-ID:
- <DU5PR02MB10474BABE37E0F77974BEAB42D924A@DU5PR02MB10474.eurprd02.prod.outlook.com>
-Date: Sat, 26 Dec 2026 16:36:35 +0100
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: linux-bluetooth@vger.kernel.org
-Cc: linux-mediatek@lists.infradead.org, linux-firmware@kernel.org,
- sean.wang@mediatek.com, chris.lu@mediatek.com, luiz.dentz@gmail.com
-From: Felipe Bustillo <felipebustillo@outlook.com>
-Subject: [REGRESSION] MT7925 Bluetooth: WMT command timeout (-110) at boot
- with firmware 20261126113256
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA3P292CA0008.ESPP292.PROD.OUTLOOK.COM
- (2603:10a6:250:2c::8) To DU5PR02MB10474.eurprd02.prod.outlook.com
- (2603:10a6:10:51b::12)
-X-Microsoft-Original-Message-ID:
- <0d7ba5e3-08dd-4e7a-9d07-388d8341338c@outlook.com>
+	dkim=pass (1024-bit key, unprotected) header.d=umass.edu header.i=@umass.edu header.a=rsa-sha256 header.s=google header.b=NlxGWFS8
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 2B5F11F000D9
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=umass.edu
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=umass.edu
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8f27d31fc4cso2804089b3a.0
+        for <linux-firmware@kernel.org>; Sat, 26 Dec 2026 15:03:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798326197; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TV9DJJ8e+0qp5MJIIv7Ogw7ebCFmRR4aXW/KNGhWOqNfyy6q+ago8DcwDsDuL+tnxz
+         yov5spBl49nvt50T2qaLgIml/tRemcFWY4uNbOVyLLkN8muhjQ4aPan0vS7JrVFqatxJ
+         L7jt7PZH8IghbsU7XEbAkBIT2bwttidBav4lguCFaGKZFTC5qWGLLNWm8jHUcZK5N1HB
+         bEvOXEu7JyJO3AchXg7e+Jqvw7DHrf8VFb+0NY8s7VKsxaVKsmooBhWmj2JBF1UtRuBZ
+         lMapSjISPSxrvHgr63Qj6WZk7mxcX1qD0SiAHXyWdHJOGjYq5UNnAhsIODVMvLYEduC5
+         mRRg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=OO2DAGDEH01+rU2OPglytVsm0urVhkz8m0l/lR80le8=;
+        fh=lcCaJreo387AnLuPH+oDs2hJ8FtTs2XrjpRQ6XoOPW0=;
+        b=YpQ6lZZRhu7AMs2HoGyEgazNACNvA7l9cF5GIwkgBcxlW914E67AyR9FwewwfmY4LJ
+         f0Y/NaRLwvyu2S5Hp95veEl2I0r87ipW1d3qstwaTQmEGXqvvBGF5OZksxxJrvC95A1K
+         uceecgTf8IyT8pWpeoigP5rPZEnGwRapoAnrklTMfNf70HFrYqePl6RfQnZ4P4iAku8L
+         aFLjpjKT1wj3o1q2T6P3j8uV8238G1d79m3eTr0IREn4nJMzde7heTrcDUwx93nDvnkW
+         4KszkoJVGVuEVfJ1ht9aNHCBUpiMFLrUC+5BHYFu96atzp3y/aVNQSfVbhciabb38K3C
+         BFYA==;
+        darn=kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=umass.edu; s=google; t=1798326197; x=1798930997; darn=kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OO2DAGDEH01+rU2OPglytVsm0urVhkz8m0l/lR80le8=;
+        b=NlxGWFS8HX28cK6ZxGXeoYV+8kj/uWrrP67DkkxJCnHkV8KzvpqvM0CS5deuDcU69y
+         /xO+u0hTV2Td7leE5MBxtGd+R/wrQXeDenAbHYPNlRiTlW/+quSJFPnBntesLHM2foLR
+         uFgy2wWFKgi9ilpRz4Ot0dCpWcwpgxXHP3WkM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798326197; x=1798930997;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OO2DAGDEH01+rU2OPglytVsm0urVhkz8m0l/lR80le8=;
+        b=PGRkMbYMKBeKbK9x9KpVdmFEhz6Yiei02GoNRZZjB8EgTXlKUhFaI398kmbTqD5bHK
+         KzITlIwrHP6cExqywRHOYmwEeszG6iFsx0OkaAQT+aVtdWxqFHd4j+kgj3cYhXX4at2Q
+         3O3milv4wcwCCwPe8QszO4vL+rEy9vCFPMEY57Aq492+f2Iu1hdJ/JmwByhdigBDtuBk
+         PClGIhXZO9f+Tqtscmj9eJtp0Msf91/8fYRmR5T+1FJBvks3wA7kalSjlOde19PaBf/H
+         883KRMS9nSfOdaTP1LaFKXliOMazBemg5IZptFqv5nhPqelpXN/fU5zRgz1+dB8KMdLQ
+         GSgA==
+X-Forwarded-Encrypted: i=1; AL+hErE1QpkJA+AVz/Afcbi5ukkRMF1xdslcBb/CH6JQL3d622fpkRH+lJAySZ7r1JQbXcZ/zbbDzJ8Ekj1nya+NIg==@kernel.org
+X-Gm-Message-State: AB4q+uEp4V/rLvd93dSZdF0OoOJKrcVWLxnQ6YG04MaVET/wNqM7nI5n
+	1owfgEgGMDJSA5bvwAGv06viLZXMDXb0ETmWA+iIwLWnRf0WYQGdrTEI/K3baRcSdbUMF2kuYbI
+	+LBkvlrL8ygoXuk8VftPl8I0I8o2VL/yHMEefxv//iG6sg3Gg6mMIEbA=
+X-Gm-Gg: AZFdTZcZhR0T1OOSmMIaSexUpUJNlStuZ/78bRwI7nRCg1KYRU87+Su6rYbYYMo/jl9
+	pu4UzvTZTNqjaO029GnnBHSK3sDMEx3GZDLiCe+gJUBWSeIjU+F6GnvTw/QEtBsq/OX4Sesc4hy
+	j4R/xUXVWvfSUKWXqRXOmfVqm4BCgQPWlY5DL423kA+bgK0L2zf+V4TlVvyMDJAId2zKP3H0HFJ
+	6eJq6Ml6g3uAqvUNZlCxfCqm/OAPY7ce4LHyvJOhvudTaaOwaVn6Il3Xb2aKl4qxVfcXRnoeKay
+	rA3VAOTVSRKD64utbHi/da2pee8jDwF582ieQ/kYNS8b7V+7FM7yqXAGj+3iHkpv/gWdU2UjFZp
+	h6Z86vhQhDtik4EuSKy+BeopoUPSYPMxsr0xQPG9UJGBCsY9HZzBLxO2udjNxZSx4RXYhmyI0A9
+	O2P5rrIztwZwPHBCgoq4O57JN/CCi3
+X-Received: by 2002:a05:6a00:9514:b0:8e3:f90a:7b86 with SMTP id
+ d2e1a72fcca58-8f274dca52bmr11449724b3a.24.1798326197338; Sat, 26 Dec 2026
+ 15:03:17 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: DU5PR02MB10474:EE_|DB9PR02MB6681:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 96375507-b8ea-450f-8d2c-89fc46694c32
-request-id: 6f56c12e-090e-4eb8-576f-08df6366076c
-X-MS-Office365-Filtering-Correlation-Id: 6f56c12e-090e-4eb8-576f-08df6366076c
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|6090799003|19110799012|8060799015|39105399006|261223233016899003|5072599009|23021999003|15080799012|24021099003|20031999006|41001999006|25010399006|4140399003|440099028|3412199025|40105399003;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?WWVlb0s1NC9UWnFISENuZEtQRE9aRCtaRVlQUG1PVHJzcEpOQmw1K0cvRFRG?=
- =?utf-8?B?aGpJdzRkOG1mQU1mUVM1TTZOY3kvY1BFVENjdWw0OXZlMHpzVEN2aDFTdUU3?=
- =?utf-8?B?TzJ1OFpYUUNUdWdqSldBbDlOV05QRFRaaHBQV2JQSjlLUUFNVmtHcGRRZmdS?=
- =?utf-8?B?aGlmTFhLc3hrbUlpSVNkWG9hbGdWaStXVk1hY202QkJ4emgwSmh4UStZRVJF?=
- =?utf-8?B?WUNKZU1FVUs3U0gxb2pPVExrU3ZETG00SnBObzhMd1FyM1lUTlBGM1dNOU03?=
- =?utf-8?B?c1BYK1JiZDJBdGo1ZFRlNjFValg3emRkQXp2dXgrMHc3RnJld0h3NkFlWWNL?=
- =?utf-8?B?UGRWcGlZL2VCN0Z3NUNOUXByNlBRMXRtdC9PVXMwU2dyTWZtLzl3L2kwV01H?=
- =?utf-8?B?U21YK3RiMFZTMHlxeTNQWVJJR21SQjUraDdkdFhkTXZreXgyeTd4a3FibEpO?=
- =?utf-8?B?OW16aUNXSHlxRVowWHg4K2pTOGJxOURKdTg1R2c1aHFUb2loRTF6eExMc1Ni?=
- =?utf-8?B?bEM2REtLSzJFQ3NDWmttcWdYWVJHRVp1U01ma1BqczBrWkpLbVloeThyTFRY?=
- =?utf-8?B?WnAvaVlQMnd4L1VxQVRQMjh6S2ozV1pUdTVlTHUzZTlnbzR5VVZPWmVCT2xE?=
- =?utf-8?B?Mmk0VmExWVJOcEdabDVwNU5jTW5ZZDBsV1ZpYVBPTXVYZEJldkdqeUREUUdE?=
- =?utf-8?B?bmdkUHBaTUpQMUl0eWh5WE0xbHlEUnFGaEYvZEtqNDhiUE5TTzljcWcvUzlS?=
- =?utf-8?B?WXRqTmUrLzBkYlFsUUN3Q0tvdUNUSUhKbitkdUlUSGE2NW82TWtoaW1zRm82?=
- =?utf-8?B?VWpvMnBMQUJpS0FZQVBnaVBuNExLOFRzbWozcVNONHU4ZG1HRUQrWjNyeVZI?=
- =?utf-8?B?T0tscnVxdmt5cUlQa1F6SWk0VklsK09ENG9ndTdxUjA4Q1V5ZElVNEhHdkxQ?=
- =?utf-8?B?L1F5U21PSFlhY0E5SUFDTmVtU0g0cDZhL0lPQmJmU2FXWGRNVFQ5Z2tWK21s?=
- =?utf-8?B?SlpDb01BL2pGVFhXbk9abUptTm15ZW1vOHdRTTA2V09hOVdlTGhUd1ZIL1lR?=
- =?utf-8?B?M0FmRmhsSktSSXJnZXZmb2pjUmF2UXZiNnlsVExVdS8zWWdpaTZYenBKQW5i?=
- =?utf-8?B?V2JHWU9pNE9hNkNpbDIyYUl5U0ErTDFnZmN5dVNsL1B6T1FXT25qVFp4Njkr?=
- =?utf-8?B?V3dxazk2ZDAwNnBUNXFWZ1hPVWVIRkpGcTAyUFhFQ200ZmJ0ZUU5RXN5Mnpz?=
- =?utf-8?B?bEFaOUNoSEVNenVFTmR2amRzSi9Wa2dzcEllY3c5eCswNGdnREVObHVEOUxN?=
- =?utf-8?B?ODM4ZHlqc0JFclZWVWIxZnZYdVE2TXVkUnp1UHdvaTRjRVlybnAvMEFOMjZl?=
- =?utf-8?Q?D9kS0x5mLlhusOsMR6eO7dcv29Mzbbmw=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?KzUrTWQ1VEE4SHhUaVZodUVGQTVPNGVNK1QwMW8yUGRvOHFQZXNHNTJpSnpi?=
- =?utf-8?B?RHViU2NiNy9NUGlYWW1KTUo0VFVTQ3kzYjYrRkJhaVJ0Rk1uUmE0Nk11Sk9Z?=
- =?utf-8?B?Z3NhTGxEeHo4bHV1dys3a1UwLzc0K0NHdjRUN3hReHVXS0V5OWVCOU1ZRFA5?=
- =?utf-8?B?YzhYY0VBQUtFcVRZOXlZeXpraWVNOEIvMDQ2a0JRKzFrdnpNbHBHaXRYMURk?=
- =?utf-8?B?aHNMYzNydzhtVDJhbkN4cXRPcXh5TDZlaFRJOEtPY3ZYY3NiOHpkYk0vZVBF?=
- =?utf-8?B?R1NEOThjWm9MK1ozbWtFcnFCcE01MWc2UklHQUtuQlFHS1Y1dTN1ZGlnaXdv?=
- =?utf-8?B?b1ZsS0xGRDNUNnVISk8xQW4zaS95a0h5SlBPU0licW9wTDc1TThLcW80ZnIx?=
- =?utf-8?B?OFF6SXo5aTltaGtYODBxRUdIdHdUQzNmdUNITzYxWlBOTjE4Znl0a1llZytz?=
- =?utf-8?B?L3ZzNkRSRTVVRy9QUGdVdy9uUnB0b3p2TStUUGwwYWkrUnN6V0dVbS80Ykc0?=
- =?utf-8?B?OHJsS1FERDlCczdEb2pIYzBOT3dZSGVlQ3p1Y0FWS09ja0h3S2ZsOGxBaytC?=
- =?utf-8?B?RmhzTmtjNU9hU2NKdmczalZlQTNuVFFQRHpzcU5uSklmaEJXUmhpYU4wOXgz?=
- =?utf-8?B?ekpUQXhOMitSYm9wN0V6TTVxbFI2S2lZcVhXWnRpMXN4VTdnVXl0UUd2YlFS?=
- =?utf-8?B?dWszcVRkaTRrSWx6bGl5VU9rTTA4bHpYTkR5UUh5cEIrZHJEVjhzdFpwU0d2?=
- =?utf-8?B?WElydEZKaTExMUIyL2o1ODQ2VHpuTVY3bk05emRwbkpseVFjWXhML1pUODBN?=
- =?utf-8?B?WjNwWlhSaGJtN0YvdittNGg1bDVNaU9mMHpuTGtqbm82K25HdkZyM2ZyN3U0?=
- =?utf-8?B?TC9VcTkzRVFIU2xUSUJDQUtxaDJuM3NPQ2FMU0pwTjB4OWk3L2lMdEdqQmsw?=
- =?utf-8?B?aGFRN2FwYUpnOFBRaFM0S0NmaVg1MUw0alQ1Yk54VWwwa2RmNm9xOW5WWllm?=
- =?utf-8?B?eHhqdm1JT3VTcHU4ZDBPMzZvUExvL3V4NHcwRitPM0t0a0Y4MktjUmlpTTk5?=
- =?utf-8?B?WC9Pcmp3R1dQWjJXNnBUV1VVMDFJTUEzNWlGSW9JaXg0eGxMY0tTRHlySDNU?=
- =?utf-8?B?VkU0clAyY3R3eVZvRUhuTnhxQ3ArRE94TVdhdEZycnkxZjNpaXpyYXQvVTlF?=
- =?utf-8?B?dG5ROEZ1STVXYkFkOWkzMDlJcXFEcWJRaGN2Z0FBa3dTVGlvanE3RGErQWFu?=
- =?utf-8?B?Y0JETElsZWQ0YW8xMDREOUpqVjVxM0k2aUdpQWt6ajdoSENmTGRNOUZEZ0h1?=
- =?utf-8?B?R29tdy9XeXY4UUcvMHIrSWc1L0J1YzJodUhVVWZBVzBweUVtZnFHZVlsVEty?=
- =?utf-8?B?cXVXdUhBQkV4aThXVjJ2cC9sMldVMlVCSlhoMEd1bS9Yd3l2ZVhxYWw4UkZY?=
- =?utf-8?B?cmswKzE2alpEMHZqdFNvcStxWWluS05JYXlFU1RZL3JEZlNYRlJSUUJvZjFZ?=
- =?utf-8?B?NjdONVM2L0d3YnlyYzl1RG1NR2w2YjNZV1VOWW5hTVZlRXJ6MXZESmhsZFQx?=
- =?utf-8?B?STdRb1RxRGZTTlZjbE40SUpWQ2paOStwYklpVHBzTmVNVFFsYkpCMWEzbHFv?=
- =?utf-8?B?dXIyaGx5eFdqYWY0Y1ZKdUU4UW5RTTBDcFJnNHlucytmOGRWMzd4dUhkVG1q?=
- =?utf-8?B?enVuWGQzd3NzTTRxVGhzL3ZueExJRTNuZ2IyMG9LVEZBSURONXJyRHYvQVE4?=
- =?utf-8?B?YUpiZmJsdmlYbHI3clVxck95VmhQK2dzaHBVa29lbCtSM2dpeDJuaUtDaFdH?=
- =?utf-8?B?L2U3d1ZKY2EwVmRZUGlMWCtKeEZiNThoZ2w3K0RVN0lOTjlYVjR5Q0F3ZldC?=
- =?utf-8?B?M2RXK3ZyQzJEUk1JVHI1WnNIcjYzZUQyNXg4UEZDSzM2alE9PQ==?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6f56c12e-090e-4eb8-576f-08df6366076c
-X-MS-Exchange-CrossTenant-AuthSource: DU5PR02MB10474.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Dec 2026 15:36:37.5504
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR02MB6681
-X-Spam-Status: No, score=-3.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+From: Jared Cole <jaredcole@umass.edu>
+Date: Sat, 26 Dec 2026 18:03:05 -0500
+X-Gm-Features: Aa3M54rVesiCwQbRvZjsC6U-u2zJTLjvOdHrgbCVNFnVVImVbetDhb0yBG2c7P0
+Message-ID: <CALMx9ERmFu_PBpt3=NGc5nGK_DixYWZZN=cG3zV4ctfeAXYY5A@mail.gmail.com>
+Subject: [REGRESSION] mt7925e (14c3:0717) Wi-Fi connection failures and slow
+ downloads with linux-firmware 20261224
+To: jb.tsai@mediatek.com
+Cc: linux-wireless@vger.kernel.org, linux-firmware@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi JB and maintainers,
 
-After updating linux-firmware from 20261124 to 20261224, Bluetooth on my 
-MT7925 fails its first initialisation at boot with a WMT command 
-timeout. Going back to the 20261124 MediaTek firmware package, with the 
-same kernel, makes it initialise at the first attempt.
+After an Arch Linux update, my MT7925 repeatedly failed to connect to
+my home Wi-Fi with automatic band selection. Forcing 2.4 GHz let me
+connect, but I got about 2 Mbps down and 14 Mbps up. Downgrading only
+linux-firmware-mediatek from 20261224-1 to 20261124-1 and rebooting
+restored normal operation on the same kernel.
 
-HARDWARE AND SOFTWARE
+Hardware and software
 
-Board: ASUS ROG STRIX B860-I GAMING WIFI, BIOS 1801
-WiFi: MT7925 PCIe [14c3:7925]
-Bluetooth: USB 13d3:3602 (IMC Networks)
-Kernel: 7.3.11-arch1-2 (tainted by the out-of-tree NVIDIA open module)
-Distribution: Arch Linux
+  MediaTek MT7925 (RZ717), PCI ID 14c3:0717, driver mt7925e
+  ASRock B850M Steel Legend WiFi, BIOS 4.43
+  Arch Linux, kernel 7.3.11-arch1-2, NetworkManager
+  Home network on an Xfinity gateway
 
-RESULTS (all on kernel 7.3.11)
+The original system update also changed the kernel and wpa_supplicant.
+I kept both at their updated versions for the firmware rollback.
 
-Boot 1, BT firmware 20261126113256: failed, no usable controller.
-Boot 2, BT firmware 20261126113256, after a full power-off: failed, then 
-recovered after a USB reset.
-Boot 3, BT firmware 20261016233221, after a full power-off: worked at 
-the first attempt.
+With 20261224-1, the kernel logged these mt7925e build times:
 
-The ten boots before the update, on kernels 7.3.8 to 7.3.10 with BT 
-firmware 20261016233221, all initialised without a WMT timeout.
+  HW/SW Version: 0x8a108a10, Build Time: 20261126112940a
+  WM Firmware Version: ____000000, Build Time: 20261126113102
 
-BOOT 1
+These match linux-firmware commit
+15110556531baf9ce28f4f187a4d29d0c3dfa081
+("linux-firmware: update firmware for MT7925 WiFi device").
 
-[    3.791005] Bluetooth: hci0: Loading BT firmware: 
-mediatek/mt7925/BT_RAM_CODE_MT7925_1_1_hdr.bin
-[    3.791012] Bluetooth: hci0: BT HW ver: 0x7925, SW ver: 0x0000, Build 
-Time: 20261126113256
-[   14.449159] Bluetooth: hci0: Execution of wmt command timed out
-[   14.449364] Bluetooth: hci0: Failed to send wmt func ctrl (-110)
+On 2.4 GHz, iw reported about 206 Mbps RX and 138 Mbps TX despite
+the low download throughput. I saw successful association and no
+obvious firmware load errors in the kernel log for that connection.
 
-BOOT 2
+After the rollback I verified that the older firmware loaded, removed
+the 2.4 GHz restriction and got close to 500 Mbps down. These are
+Internet speed tests with different band settings. I did not record
+the band used for the 500 Mbps result or repeat the upgrade.
 
-[    3.586005] Bluetooth: hci0: Loading BT firmware: 
-mediatek/mt7925/BT_RAM_CODE_MT7925_1_1_hdr.bin
-[    3.586015] Bluetooth: hci0: BT HW ver: 0x7925, SW ver: 0x0000, Build 
-Time: 20261126113256
-[   13.937010] Bluetooth: hci0: Execution of wmt command timed out
-[   13.937069] Bluetooth: hci0: Failed to send wmt patch dwnld (-110)
-[   13.937076] Bluetooth: hci0: Failed to set up firmware (-110)
-[   14.163036] usb 3-14: reset high-speed USB device number 4 using xhci_hcd
-[   14.291013] Bluetooth: hci1: Loading BT firmware: 
-mediatek/mt7925/BT_RAM_CODE_MT7925_1_1_hdr.bin
-[   14.291051] Bluetooth: hci1: BT HW ver: 0x7925, SW ver: 0x0000, Build 
-Time: 20261126113256
-[   16.083162] Bluetooth: hci1: Device setup in 1750545 usecs
+I also tightened a loose antenna retaining nut during troubleshooting.
+The poor performance persisted before the firmware rollback.
 
-BOOT 3
+Is this a known issue with these builds? Would a comparison on a
+specific band or additional mt7925e logs help narrow it down?
 
-[    3.674004] Bluetooth: hci0: Loading BT firmware: 
-mediatek/mt7925/BT_RAM_CODE_MT7925_1_1_hdr.bin
-[    3.674020] Bluetooth: hci0: BT HW ver: 0x7925, SW ver: 0x0000, Build 
-Time: 20261016233221
-[    5.459051] Bluetooth: hci0: Device setup in 1743797 usecs
-
-SUSPECTED CHANGE
-
-linux-firmware commit 9a4b898c9fc2 ("mediatek MT7925: update bluetooth 
-firmware to 20261126113256").
-
-I have not isolated it to that file. The package downgrade also moved 
-the MT7925 WiFi firmware from 20261126112940a / 20261126113102 back to 
-20261016232915a / 20261016233029, so the WiFi firmware on the same chip 
-could be involved. The sample is also small: two failing boots and one 
-good boot on this kernel.
-
-I can test firmware builds or driver patches, and provide full dmesg 
-output on request.
-
-Regards,
-Felipe Bustillo
-
+Thanks,
+Jared
