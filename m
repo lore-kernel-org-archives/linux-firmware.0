@@ -2,162 +2,203 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD36606A322
-	for <linux-firmware@archiver.kernel.org>; Sat, 26 Dec 2026 23:03:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D6E606A31A
+	for <linux-firmware@archiver.kernel.org>; Sun, 27 Dec 2026 09:52:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=umass.edu header.i=@umass.edu header.a=rsa-sha256 header.s=google header.b=NlxGWFS8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QI5whCHj
 Received: by smtp.kernel.org (Postfix)
-	id 7641D1F000DA; Sat, 26 Dec 2026 23:03:19 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
+	id 0D3231F000DB; Sun, 27 Dec 2026 09:52:34 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
 ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
-	t=1798326199;
-	b=mfbK6rwcBFGinScD/3wAgjTFPbXcXBSbXVwpBLKUOZUrkXSgYjrQiUvfbJMpqYFI2W21
-	 tc5I8jsEO4zPzcRysaWeXHzZfMTH7aVZ4B6FYFZ+GTJNWe2AKptxznLe2GNYFZbWBdNKM
-	 j+gZDEjvGqjVxVOliSH58mRf+AMpTIKVKcdpfZayRbakWJuCxqKNOwIeGcsC3JBDZr+G7
-	 OEpTbYM4GzzGmHd/ksqdSdZMA7MBp1JPySWBhURkD7BgjBqPSu8T+9ToQ2qzx71nmCZel
-	 nEFlcvlG6sGUDFArSlwGnISKf+ZdSoqtfrHixjvtM+owiVpk/z0NQbgs8sQkW4YCwOw==
+	t=1798365153;
+	b=h7x+BIbybizSLOU7ZbngbK1gKAiV6HIYJZmcdt+DzJEho+fv7zMv9GRWi5zUBYyx2sVA
+	 UyPhgj5y/Yl072dDBQjo9Vqbj17l7+P++yZpQCoQRgB4P+hdB6HSwhbAjNUc1YM1FujIi
+	 izvupldO8ec56gIdYsiW9c3d+e27MaXmhHdd1ytLg8wZ9T/41VykFgXwr5SSJt5vRZf7w
+	 lOUkBwpcODpTdg/VXC0/k7VPC525uXoVhelio+dlBYEj04v6qktZMMMjM7maMGFzCe/0b
+	 1q701sx6LkcN0JVb1FsIM8hBx+OnGV1VjrcAEo+2sN1CNAaZfEOYvOC/7Vvwjw+D3hw==
 ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798326199;
+	c=relaxed/relaxed; t=1798365153;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=OO2DAGDEH01+rU2OPglytVsm0urVhkz8m0l/lR80le8=;
-	b=Vxtsh5hNtTZXPilQkK8DzbN53lCXhfs+LKPZpVcsLoOdDDtyxaW1dxyz585JHqMXLqP2
-	 OQAXcqw+i/snOGArni0Q1xPH1ST6as3TI3NGCU1ffef5OlcNCdDWoxKzuTUCqHEB6AG0o
-	 M0NvtW9rgB2AvwpTOOMH2LsKDXRWc7DPgbTKbgjvYNdtXfsGT2ykZ1XNjuebBaT+hR/ph
-	 TGIyPzym5PY4LLKgAqOkBR9fBKipujmOWa+C4vighwlmppK5SYGVZrw2zOwi7TrD8XTED
-	 qHab4OOt7PHapp+BjwPGyrhPl/Jtp6KhyT2kgXuxyFUgvYm/X+koGS4gZXe9wzJVrag==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=/IFmYqIuwjDlO0Yb8khVv5ydNzbWuBlTz/s5SX0Aurc=;
+	b=THdRfIj+tnlxeLdWAYHiA1hjNnRJjhKQttGsgZXQxrkN/EPIjXV9tMgpFUffLB9L/MnL
+	 svCRyFHRRtLMgyIlydyo8SqeUe9dUz0eMg/4zu2D2uAuOwxF9swjeTDQQ4Zq9bJd4UWlX
+	 IErib15/Y/J9+VCTfjm4vGwAkutkqnVXaiH9mpJkSPS/2gcNXtTFkuaet+HY98KA1PLlB
+	 MN1omjCMJ1n5o4LyRbLiG5rjetxVkE4JklrbCoinB1LmGkOkfKXovW/HBMwecpldzO3lk
+	 hMvtuiG/TWVe8C4ny4SJZuSqUPtudJl+ZNJbypX5ibx6A/ruZWCcrThbm+RA0v71Ynw==
 ARC-Authentication-Results: i=2; smtp.kernel.org; 
-	dkim=pass header.d=umass.edu header.i=@umass.edu header.a=rsa-sha256 header.s=google header.b=NlxGWFS8;
-	dmarc=pass header.from=umass.edu;
-	spf=pass smtp.mailfrom=umass.edu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QI5whCHj;
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2B5F11F000D9
-	for <linux-firmware@kernel.org>; Sat, 26 Dec 2026 23:03:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6F0031F000D9
+	for <linux-firmware@kernel.org>; Sun, 27 Dec 2026 09:52:33 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=umass.edu header.i=@umass.edu header.a=rsa-sha256 header.s=google header.b=NlxGWFS8
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 2B5F11F000D9
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=umass.edu
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=umass.edu
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8f27d31fc4cso2804089b3a.0
-        for <linux-firmware@kernel.org>; Sat, 26 Dec 2026 15:03:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798326197; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QI5whCHj
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 6F0031F000D9
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b90d6e5074so39604547b3.3
+        for <linux-firmware@kernel.org>; Sun, 27 Dec 2026 01:52:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798365152; cv=none;
         d=google.com; s=arc-20260327;
-        b=TV9DJJ8e+0qp5MJIIv7Ogw7ebCFmRR4aXW/KNGhWOqNfyy6q+ago8DcwDsDuL+tnxz
-         yov5spBl49nvt50T2qaLgIml/tRemcFWY4uNbOVyLLkN8muhjQ4aPan0vS7JrVFqatxJ
-         L7jt7PZH8IghbsU7XEbAkBIT2bwttidBav4lguCFaGKZFTC5qWGLLNWm8jHUcZK5N1HB
-         bEvOXEu7JyJO3AchXg7e+Jqvw7DHrf8VFb+0NY8s7VKsxaVKsmooBhWmj2JBF1UtRuBZ
-         lMapSjISPSxrvHgr63Qj6WZk7mxcX1qD0SiAHXyWdHJOGjYq5UNnAhsIODVMvLYEduC5
-         mRRg==
+        b=ojQlfs0wj3BAnQSP7at7kX6byvOIopAal4J0X9ciVpUkh0Wzlf4jhfjRNHMFphC709
+         nY1ibl+xKqqYYPNhJ1JUYJN1Wf3YA9pXPbOADmk1BMZ2AU+XEHUUvrVENkFkJ4P0E8Rs
+         6ntC/kYlbAPN/XG6pDztItpXg8eFulXZCltbafKGKLVHW9g42kPE/UTmi/D0XSE4UTQa
+         90fkMcgiNooQ2/ZxzI2RVnBwW8WmAqJEVvBm+Ejlty2+/w6E0N0HsOqu/VjXlwtimQOP
+         ICabj2jENgZ0gcBqIIBvfi0Pud0HZqN/qpEM0gSjjogCnKHZYtQFWHwOpEwD8sNXFAZD
+         a81g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=OO2DAGDEH01+rU2OPglytVsm0urVhkz8m0l/lR80le8=;
-        fh=lcCaJreo387AnLuPH+oDs2hJ8FtTs2XrjpRQ6XoOPW0=;
-        b=YpQ6lZZRhu7AMs2HoGyEgazNACNvA7l9cF5GIwkgBcxlW914E67AyR9FwewwfmY4LJ
-         f0Y/NaRLwvyu2S5Hp95veEl2I0r87ipW1d3qstwaTQmEGXqvvBGF5OZksxxJrvC95A1K
-         uceecgTf8IyT8pWpeoigP5rPZEnGwRapoAnrklTMfNf70HFrYqePl6RfQnZ4P4iAku8L
-         aFLjpjKT1wj3o1q2T6P3j8uV8238G1d79m3eTr0IREn4nJMzde7heTrcDUwx93nDvnkW
-         4KszkoJVGVuEVfJ1ht9aNHCBUpiMFLrUC+5BHYFu96atzp3y/aVNQSfVbhciabb38K3C
-         BFYA==;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=/IFmYqIuwjDlO0Yb8khVv5ydNzbWuBlTz/s5SX0Aurc=;
+        fh=Fz+aoGhzZmtt13ekejLdxycelwpNNjaG34KRO/2xY9U=;
+        b=SsRynjCwP6nLjq1xnl+k2E2QeGW3IMHm9AGJzB8luM3Tv2NDIREB1H+iRX0lGsMVSK
+         10xb9zEHAInZfHxPM0STXe4Mdywng2MFyyZW6J9Dy0vkBSmR70apbdP1utFwJF6Ck5ck
+         mwRjjEmC64l9p3PgFK0Wm19k5/jnSHqKPkZ3V6Nm97nPFVu2zna1gMmq34lpqfKSXdqY
+         vQJkGF7BRL2Zb3Q+Mx4LoQR2YRDm0PsOCW3Dv5Nqm0PYgBZw+UNawHYzNyB2xE+I4Wzf
+         /qR2ntQ4Ev/EIoMmiz1Ac40T/3U10qUMmO8BU/Tjr7J7oYpzNJlhjnhfEB3qnYbLDwj1
+         apNQ==;
         darn=kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=umass.edu; s=google; t=1798326197; x=1798930997; darn=kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OO2DAGDEH01+rU2OPglytVsm0urVhkz8m0l/lR80le8=;
-        b=NlxGWFS8HX28cK6ZxGXeoYV+8kj/uWrrP67DkkxJCnHkV8KzvpqvM0CS5deuDcU69y
-         /xO+u0hTV2Td7leE5MBxtGd+R/wrQXeDenAbHYPNlRiTlW/+quSJFPnBntesLHM2foLR
-         uFgy2wWFKgi9ilpRz4Ot0dCpWcwpgxXHP3WkM=
+        d=gmail.com; s=20260707; t=1798365152; x=1798969952; darn=kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/IFmYqIuwjDlO0Yb8khVv5ydNzbWuBlTz/s5SX0Aurc=;
+        b=QI5whCHjMffmGVwReTeMaw4KxzHsw5BLA7kljMRLP2XJLMN4MXNP1e3XIEs5awhqds
+         WV0Mnz9of8d3JwQzl+z1h1gArnRxTtFTUIPk/JjPn/5OIfOWNEpQPReUXDzjD7c5INyb
+         /6uIRTxkIepCYNZedp4FxZyFWoGiAnKLWly76pFZKUkEG9z7RQHWOdvv2fn4NAxWf+mF
+         Wp1QTK3ZIIgJge5oiUD6pWWMX05zlgkIGBch0+rWB06oR2QMXrTAEyG4WlUFvaJ1Im4c
+         bKN4lkfRv0AIjceK5kzt3SsbMwk1wBgMWUe1dUNnQGehhjch1iovjnxszGWNysAn+5F/
+         RLeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798326197; x=1798930997;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OO2DAGDEH01+rU2OPglytVsm0urVhkz8m0l/lR80le8=;
-        b=PGRkMbYMKBeKbK9x9KpVdmFEhz6Yiei02GoNRZZjB8EgTXlKUhFaI398kmbTqD5bHK
-         KzITlIwrHP6cExqywRHOYmwEeszG6iFsx0OkaAQT+aVtdWxqFHd4j+kgj3cYhXX4at2Q
-         3O3milv4wcwCCwPe8QszO4vL+rEy9vCFPMEY57Aq492+f2Iu1hdJ/JmwByhdigBDtuBk
-         PClGIhXZO9f+Tqtscmj9eJtp0Msf91/8fYRmR5T+1FJBvks3wA7kalSjlOde19PaBf/H
-         883KRMS9nSfOdaTP1LaFKXliOMazBemg5IZptFqv5nhPqelpXN/fU5zRgz1+dB8KMdLQ
-         GSgA==
-X-Forwarded-Encrypted: i=1; AL+hErE1QpkJA+AVz/Afcbi5ukkRMF1xdslcBb/CH6JQL3d622fpkRH+lJAySZ7r1JQbXcZ/zbbDzJ8Ekj1nya+NIg==@kernel.org
-X-Gm-Message-State: AB4q+uEp4V/rLvd93dSZdF0OoOJKrcVWLxnQ6YG04MaVET/wNqM7nI5n
-	1owfgEgGMDJSA5bvwAGv06viLZXMDXb0ETmWA+iIwLWnRf0WYQGdrTEI/K3baRcSdbUMF2kuYbI
-	+LBkvlrL8ygoXuk8VftPl8I0I8o2VL/yHMEefxv//iG6sg3Gg6mMIEbA=
-X-Gm-Gg: AZFdTZcZhR0T1OOSmMIaSexUpUJNlStuZ/78bRwI7nRCg1KYRU87+Su6rYbYYMo/jl9
-	pu4UzvTZTNqjaO029GnnBHSK3sDMEx3GZDLiCe+gJUBWSeIjU+F6GnvTw/QEtBsq/OX4Sesc4hy
-	j4R/xUXVWvfSUKWXqRXOmfVqm4BCgQPWlY5DL423kA+bgK0L2zf+V4TlVvyMDJAId2zKP3H0HFJ
-	6eJq6Ml6g3uAqvUNZlCxfCqm/OAPY7ce4LHyvJOhvudTaaOwaVn6Il3Xb2aKl4qxVfcXRnoeKay
-	rA3VAOTVSRKD64utbHi/da2pee8jDwF582ieQ/kYNS8b7V+7FM7yqXAGj+3iHkpv/gWdU2UjFZp
-	h6Z86vhQhDtik4EuSKy+BeopoUPSYPMxsr0xQPG9UJGBCsY9HZzBLxO2udjNxZSx4RXYhmyI0A9
-	O2P5rrIztwZwPHBCgoq4O57JN/CCi3
-X-Received: by 2002:a05:6a00:9514:b0:8e3:f90a:7b86 with SMTP id
- d2e1a72fcca58-8f274dca52bmr11449724b3a.24.1798326197338; Sat, 26 Dec 2026
- 15:03:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798365152; x=1798969952;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/IFmYqIuwjDlO0Yb8khVv5ydNzbWuBlTz/s5SX0Aurc=;
+        b=pvUPGJ+T+DTg2KfILCQtWnmgQxiCYg+5yadxG6PsHqhR7GD5tuEfuItkIGFex5yHw6
+         axeAqJzPFHQb2SfGcNfP3HivZVTt/v8jYKGiDVQx0OpcLdA2eFVzFUNhKfbcRoT/74hU
+         Hs6LfjLbmMvIBLYtMhWmVnw3s+IdUdW9SaTM8vNpFFlxEUu06o/YNPsMj3n55lDw/neN
+         +LeHPh6Ep02f0pNw/BJnbConUjjFnDFJWL24bRkg+DVrX8sWqgb3sJmeKa3PPhctDMgX
+         a6d0rAifVWcLW0eJCKByM7ED3mLQOdJm6MKN6cAxZbQMD+vV+Mnok9wnuxlYEyGZWvnZ
+         S+Ug==
+X-Gm-Message-State: AB4q+uFbEUZ7ehMmot6JZyI/08RpsqxwcBEN96yLMAtC/CMen4kxW/8e
+	I578uJK9c+ocNZYVtpmMBgbSOugwvt+VNpLbS2MkPykDo4y5yhUvh3ksVqv8XKwXJfnF8nWFGt3
+	gA4LT/iEhuLLBxork/dU95mmbFXaraw5FW6Xb2L8zoA==
+X-Gm-Gg: AZFdTZcBh5nh70wNZlxHiv7xAQxHtAQo3p6fbU4MHWZJN8HJpONmqExYlKj/XKDFsWL
+	k42g4VDbESc8N2LolrDYy8e9oPxuZ25MPUoJvrSdDIwBglOz5JYT0/QChgDME6pwU1PFcVZHHan
+	ZyIAUSRZOarv4wUYQRBM/fQZ1+7A9GoO39Dq8N9qijzan1gE451WryDLQHzh1eswPpilQqx2K9J
+	0JtBMPh1tA3/TchIZV8Y3aZpg9T2JOjJkPI4spyODLpo+mmjKvmqgvJSPE4WA1mmztY7N97fPZp
+	mN7KluLrCXanxFI0OCUxI2JJhETfRRkgI6DWmpSzQPh1dwBKY2yW/cyBki51HJmCpDflasdyaze
+	Vrw21iuAjuQvwTFB8rme9OyI7lKJRxiAmhdbsbv0JKxupngw6s8eI+nFW0uQgqAnwnCr1xiJESE
+	5t1N2ltbAWKsh7A1CCWWDCmmPxL8Nmr268X2n39NQ=
+X-Received: by 2002:a05:690c:c61a:b0:8b9:2244:15cb with SMTP id
+ 00721157ae682-8b92244175fmr28445387b3.3.1798365152450; Sun, 27 Dec 2026
+ 01:52:32 -0800 (PST)
+Received: from 101988054943 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 27 Dec 2026 01:52:31 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Jared Cole <jaredcole@umass.edu>
-Date: Sat, 26 Dec 2026 18:03:05 -0500
-X-Gm-Features: Aa3M54rVesiCwQbRvZjsC6U-u2zJTLjvOdHrgbCVNFnVVImVbetDhb0yBG2c7P0
-Message-ID: <CALMx9ERmFu_PBpt3=NGc5nGK_DixYWZZN=cG3zV4ctfeAXYY5A@mail.gmail.com>
-Subject: [REGRESSION] mt7925e (14c3:0717) Wi-Fi connection failures and slow
- downloads with linux-firmware 20261224
-To: jb.tsai@mediatek.com
-Cc: linux-wireless@vger.kernel.org, linux-firmware@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+From: Gatien Leclercq <gatien.leclercq.20@gmail.com>
+Date: Sun, 27 Dec 2026 01:52:31 -0800
+X-Gm-Features: Aa3M54qTARMZn9Yfv21YaduPJGG3du8OGBIGtPrx8LxccaY4uWW_tk-3WloiecI
+Message-ID: <CAAiY08Z+vBpNBM88rJ4QMG1nFhZ795RLwSU6VYyco3pXARCLpg@mail.gmail.com>
+Subject: Request: modem DSP firmware for SC7180 Chromebooks (needed for Wi-Fi)
+To: linux-firmware@kernel.org, dmitry.baryshkov@oss.qualcomm.com, 
+	andersson@kernel.org, linux-arm-msm@vger.kernel.org, 
+	cros-qcom-dts-watchers@chromium.org
+Content-Type: multipart/alternative; boundary="000000000000169cdf06639a84df"
+X-Spam-Status: No, score=1.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,SPF_HELO_NONE,SPF_PASS
+	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Level: *
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi JB and maintainers,
+--000000000000169cdf06639a84df
+Content-Type: text/plain; charset="UTF-8"
 
-After an Arch Linux update, my MT7925 repeatedly failed to connect to
-my home Wi-Fi with automatic band selection. Forcing 2.4 GHz let me
-connect, but I got about 2 Mbps down and 14 Mbps up. Downgrading only
-linux-firmware-mediatek from 20261224-1 to 20261124-1 and rebooting
-restored normal operation on the same kernel.
+Hello,
 
-Hardware and software
+Could Qualcomm publish the modem DSP firmware of the SC7180 (Snapdragon 7c)
+Chromebooks in linux-firmware, under one of its existing licences there?
 
-  MediaTek MT7925 (RZ717), PCI ID 14c3:0717, driver mt7925e
-  ASRock B850M Steel Legend WiFi, BIOS 4.43
-  Arch Linux, kernel 7.3.11-arch1-2, NetworkManager
-  Home network on an Xfinity gateway
+sc7180-trogdor.dtsi asks for these two files:
 
-The original system update also changed the kernel and wpa_supplicant.
-I kept both at their updated versions for the firmware rollback.
+qcom/sc7180-trogdor/modem-nolte/mba.mbn
+qcom/sc7180-trogdor/modem-nolte/qdsp6sw.mbn
 
-With 20261224-1, the kernel logged these mt7925e build times:
+and sc7180-trogdor-lte-sku.dtsi for the LTE versions of the same two:
 
-  HW/SW Version: 0x8a108a10, Build Time: 20261126112940a
-  WM Firmware Version: ____000000, Build Time: 20261126113102
+qcom/sc7180-trogdor/modem/mba.mbn
+qcom/sc7180-trogdor/modem/qdsp6sw.mbn
 
-These match linux-firmware commit
-15110556531baf9ce28f4f187a4d29d0c3dfa081
-("linux-firmware: update firmware for MT7925 WiFi device").
+The modem DSP is what starts the WLAN firmware, so without these files
+Wi-Fi does not work, even on models that have no modem. The rest of what
+these machines need for graphics, video, Bluetooth and Wi-Fi is already in
+linux-firmware.
 
-On 2.4 GHz, iw reported about 206 Mbps RX and 138 Mbps TX despite
-the low download throughput. I saw successful association and no
-obvious firmware load errors in the kernel log for that connection.
+Today the files only come with ChromeOS. Its credits page lists the package
+(qc7180-modem-firmware) under the Google Terms of Service, so a Linux
+distribution has no licence to ship them. Users have to copy them from
+ChromeOS themselves, and can no longer do so once it has been erased.
 
-After the rollback I verified that the older firmware loaded, removed
-the 2.4 GHz restriction and got close to 500 Mbps down. These are
-Internet speed tests with different band settings. I did not record
-the band used for the 500 Mbps result or repeat the upgrade.
+There are precedents in linux-firmware:
 
-I also tightened a loose antenna retaining nut during troubleshooting.
-The poor performance persisted before the firmware rollback.
+- qcom/sdm845/mba.mbn and modem_nm.mbn, for the same driver
+(qcom_q6v5_mss), under LICENSE.qcom. modem_nm.mbn is also the version
+for devices without a modem.
+- qcom/shikra/cqs/qdsp6sw.mbn, added in June 2026, under LICENSE.qcom-3.
 
-Is this a known issue with these builds? Would a comparison on a
-specific band or additional mt7925e logs help narrow it down?
+The version in ChromeOS 16868.39.0 is
+MPSS.AT.4.4.c7-00332-RENNELL_GENLCNG_PACK-1. The modem-nolte files are about
+9 MB in total. If the LTE version is a problem, the modem-nolte files alone
+would already help.
 
-Thanks,
-Jared
+I work on an open source Linux system and cannot submit the files myself,
+since the submission has to come from Qualcomm or with its agreement. I have
+not attached them. If this is not the right place to ask, could you tell me
+who could decide?
+
+Thank you,
+Gatien
+
+--000000000000169cdf06639a84df
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><div dir=3D"auto">Hello,<br><br>Could Qualcomm publish the mode=
+m DSP firmware of the SC7180 (Snapdragon 7c)<br>Chromebooks in linux-firmwa=
+re, under one of its existing licences there?<br><br>sc7180-trogdor.dtsi as=
+ks for these two files:<br><br>  qcom/sc7180-trogdor/modem-nolte/mba.mbn<br=
+>  qcom/sc7180-trogdor/modem-nolte/qdsp6sw.mbn<br><br>and sc7180-trogdor-lt=
+e-sku.dtsi for the LTE versions of the same two:<br><br>  qcom/sc7180-trogd=
+or/modem/mba.mbn<br>  qcom/sc7180-trogdor/modem/qdsp6sw.mbn<br><br>The mode=
+m DSP is what starts the WLAN firmware, so without these files<br>Wi-Fi doe=
+s not work, even on models that have no modem. The rest of what<br>these ma=
+chines need for graphics, video, Bluetooth and Wi-Fi is already in<br>linux=
+-firmware.<br><br>Today the files only come with ChromeOS. Its credits page=
+ lists the package<br>(qc7180-modem-firmware) under the Google Terms of Ser=
+vice, so a Linux<br>distribution has no licence to ship them. Users have to=
+ copy them from<br>ChromeOS themselves, and can no longer do so once it has=
+ been erased.<br><br>There are precedents in linux-firmware:<br><br>  - qco=
+m/sdm845/mba.mbn and modem_nm.mbn, for the same driver<br>    (qcom_q6v5_ms=
+s), under LICENSE.qcom. modem_nm.mbn is also the version<br>    for devices=
+ without a modem.<br>  - qcom/shikra/cqs/qdsp6sw.mbn, added in June 2026, u=
+nder LICENSE.qcom-3.<br><br>The version in ChromeOS 16868.39.0 is<br>MPSS.A=
+T.4.4.c7-00332-RENNELL_GENLCNG_PACK-1. The modem-nolte files are about<br>9=
+ MB in total. If the LTE version is a problem, the modem-nolte files alone<=
+br>would already help.<br><br>I work on an open source Linux system and can=
+not submit the files myself,<br>since the submission has to come from Qualc=
+omm or with its agreement. I have<br>not attached them. If this is not the =
+right place to ask, could you tell me<br>who could decide?<br><br>Thank you=
+,<br>Gatien</div></body></html>
+
+--000000000000169cdf06639a84df--
