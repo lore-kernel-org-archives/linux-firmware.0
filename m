@@ -2,201 +2,156 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B880606A31A
-	for <linux-firmware@archiver.kernel.org>; Sun, 27 Dec 2026 10:37:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E64AD606A32C
+	for <linux-firmware@archiver.kernel.org>; Mon, 28 Dec 2026 01:36:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EkaVr69c
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wi0w8rZo
 Received: by smtp.kernel.org (Postfix)
-	id 02A4A1F000DA; Sun, 27 Dec 2026 10:37:39 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+	id E1AC91F000DA; Mon, 28 Dec 2026 01:36:51 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
 ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
-	t=1798367858;
-	b=yXdyMVg1SngLRaM1PYyc4Fhuj7hkqcY+n8Jiv1wam88gj+WCKhZgG3zYLzvANyaltGAe
-	 OqwJzdc6RryMtHhKgRd/nXTOFs25yyjaEMlqQEKa5JTo6ctU+oBeQS7KENbZBDb3DtB3J
-	 U78qZMLHvoY1FBIj+4ZkMlREExnuSSe9PXoQ+EYNx0Ptq10XkVTgWFPfYUpniXW8Sxql7
-	 6rM9B5qiao3hZDkaNTDP2I11CtxeJpnt5AuIBbz14Kt3BRw2I4iDRfRftiZiIMxRcz4zH
-	 reaV2hZtggH77czSQLZr4N3ggkVLPwKZ5mr3c3xVL0cnfOJxHKkr5K2wOMykiHuflSg==
+	t=1798421811;
+	b=blbHw0yrKNX0zZbFw8a67+PoyY4kufX/h3HrT60hxQ+yHRoAb7aTvQD3uvszGItLTUsw
+	 7YFqZNfToTiJArmQuUn9NrTVHWyjmBlBeRFu33XU2IMTft1Y1bSj+cwyXuIJ/KCO4m2Z3
+	 kd+yuBbpg4FP2kLpRZGHLq/pAymhyKBwxKeg1PPrXSakCXcstRz3YFUbeZ3ld88LYNlF7
+	 V5dzC9zh/yugg6NVrVhjppyW9kFeSUTd9hCWTVJyjKTQly3/zgRlmJJP2fvQRFXZzy9Hn
+	 pMH4HYY/rWCHqvVhtBxJ84fxrNttWfMPU3h/tHU1O1P1QW350fftQKG9NmtoNIYpmhw==
 ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798367858;
+	c=relaxed/relaxed; t=1798421811;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=u8+x5bEbg2ahalLV15JKMPOv8AhIzUHe0EzY5LSund4=;
-	b=Pw6cDGGLun6LEGgFkAdghIisLb/9AxUySsaPrZMNAOGqB1esbfAICv0I7L575xLLUUPK
-	 zP/jWJRLicEHcj0vup7SZKprQgDirfYzrxTPEtOIIDZsSrGSjGi1+mm7MS7jIBdBv3C+k
-	 EzvIV8nL/yno+A7wCRjkDAkSRmF0LhcFub7skW5gChsmyeiOccsIkVHnB8K7Fb2MTbyxK
-	 nNlMU+Zb+4d4ANwUHtiYyn5y3IUNn0BeyU7T2TNqhA9tk8DBJ/AgqJotp26ScpV+JUVy7
-	 Yiff3t2uGrqHAzV/6lTShzzENHLXlGt0cGNF9tjd6JvUkSR9ZDQ4q+a4pBrnpvn2Ukw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Nf/ZqwfjP5mld0zrNaIym3LRuWw4By9RxdZW64MIS2A=;
+	b=UdiFBc0FcoktCR/C63CWSGTFwCQ40i+eh1+4omAQx6EsrSAa9IcdzqD9QBnuSHXMoo+x
+	 fO74fCeQGvjPf2HOb15bHcY5ANsp3JlsvjNPM4E6haZrjgbG/l9Jwk1Vy1TyLxwmxfWDY
+	 uBBJ0ilCYMuOjeLQXNIf/4TEvXSeJUzIvJqFadkbrZh1612TgrufFXWYvO0f9IwqMsPc1
+	 veBpXq9ljJpak8ofXF/qvB9F4Ud0kD8oSXmRsCapP2YHF6P8VU6tS2GsixLalDzMnlFKi
+	 GYfl0l2JS5HPNrvedcJmMrDF2JXyO2A/fZKUE0hrAkTvp1zTFgz4aL3lkdZlSjUOgyw==
 ARC-Authentication-Results: i=2; smtp.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EkaVr69c;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wi0w8rZo;
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6F05E1F000D9
-	for <linux-firmware@kernel.org>; Sun, 27 Dec 2026 10:37:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6144C1F000D9
+	for <linux-firmware@kernel.org>; Mon, 28 Dec 2026 01:36:51 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EkaVr69c
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 6F05E1F000D9
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wi0w8rZo
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 6144C1F000D9
 Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-68254bbaa18so303333d50.1
-        for <linux-firmware@kernel.org>; Sun, 27 Dec 2026 02:37:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798367857; cv=none;
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-6821040f40bso3468675d50.3
+        for <linux-firmware@kernel.org>; Sun, 27 Dec 2026 17:36:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798421810; cv=none;
         d=google.com; s=arc-20260327;
-        b=AnBB4pLh/xzKaGWDq/3dPCxgELqJopEmJ1IViCBGbNB0hntAv6zLIWx/FABFAgl9Ic
-         WrPy8ShMBZUnTm7k9gvjPDtu8oO210rWWuWqWrUeJbVZeQqXoeE2dR7gwh92L8qSS5RF
-         CBgd2VWsg/Knro77MS/htrPj5x8M/Xlf3xqbk7bR9A0m3zNMMGxrNUNIaEr6KBRfDeXj
-         e9PxTBZk8OXeninrcrH04X7ebzdG2eHYVVvj2mNpCWq8BDzdbRGfUBr/dPhxADabqVw6
-         SjT8iBXtklsd8461xyBT5RMTDKm9yU4KgwGksR7P+O5brANm7dtl5UMBe+hlw9uvKIno
-         Sgew==
+        b=PjGsinPk0BgHbiGtZAFMRGY7w7tq8Xn+CV5x7NAgIbD0JqoktwihuRy/sqElu/mdco
+         c1cE7xSVX9vRvG/vWcUWuhOXk+ZT0oxTlZ3GT0iDKKu6f4d6MSduH+GtP/HiW1U4eB6L
+         U6L8hfsMXfSKm5YeAeWRL4t1I+nsxZYf/HpJsablca56I3hTir3TkHLKmsRGdgMuago4
+         85JbVbFZ1PNZ3eYQEcqbyT9T+HOHyiGowchY46mAQ/C3HBJjvqKfNg6pq+pv74hT8FzK
+         3r7LDQwlIXiBIZgaN9lNp6pmtjpR7JXuHvA1R6mGkZ3xVOltLydtZ/M3p1QZFmyxGqsz
+         8NSw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=u8+x5bEbg2ahalLV15JKMPOv8AhIzUHe0EzY5LSund4=;
-        fh=lIPNGc5msBVVt99AimXAMToUUitBB4GIRX9GVPjryjo=;
-        b=AJ6jY+cRrVydwUfPmI5v6gjxJzrrqoGr8Huxz1WElBxw36LyY2XrmiYzYE2Tf833QV
-         ZuO5Aj9ancNZkfuDtevtowJI9Vxkhhe+gXTiDkfHRbuy65o+UfcLF17e1joQ5lRmo7bC
-         8ZmlupdksUgKnlXKtoPCxwmGkhYYaGtKeQ8dSlncKekKkTCkTwYQ62SHmznZXCIQypSn
-         E/cuIOFOKy4gNnHYAzv3zKen3OCtIXTNfCiSzAWv76npzibvN9v0EloS+X6V/9gytrxe
-         +WCQ2uzgv1iKpjIUV0tTJIwcbXI9zLbsev1XNZy6BxKMhUj9ajzVa1rpANfNsBg/np74
-         vy/Q==;
+        bh=Nf/ZqwfjP5mld0zrNaIym3LRuWw4By9RxdZW64MIS2A=;
+        fh=gqSHW5+DAHYn+p5dAje5qaC88LxxAFQjbDam5+n3ads=;
+        b=nKsih0mxPX5ZJeiHriDVFMlkWmjB34JLs5ZkXBsutjVNQ6ddGwRMG2Kwo3FTKWhAVE
+         QcgP1IgGVsX4FoXjvWJnH1oQR0dQFnflg0YomBqjSdHcZPyDC+ebvyygx4eErmDA1Q8r
+         cBWekovDYGBsXQVGntOgzpY3MqDWlVetbvGekil8PDr8Z5QxYwjcZrVf2bZmVYPQ2HiY
+         W48YNMpu7MgkW6rp4fvEzKCVFjsj7i4hUs5P37gaxdxrU+c9+uzm5ODZPuRfHzjw90A+
+         yIdqc1ZqqWFKfLs4nslFJUOTOO1NJBzlzT7EnlDJsQUvdZH5f5aSxNZFNXvSmSbFLcvG
+         p+8g==;
         darn=kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798367857; x=1798972657; darn=kernel.org;
+        d=gmail.com; s=20260707; t=1798421810; x=1799026610; darn=kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u8+x5bEbg2ahalLV15JKMPOv8AhIzUHe0EzY5LSund4=;
-        b=EkaVr69ccFDOIopqfxRJP61lqT8w3Ph6ZS6OPu6uHJqYAoBIN3+Y1Dc4aZzrhO5req
-         sQFVgBE18XKZW42BRQf3cxIQjVUUpxLcfgcKAc84/9/Qk25tuFPD0a5KZL+e6NXnLj46
-         IjDVYRzJAJtcX0EXXO2pymiPReF2oYhfIDi8pmknXm/Bh/FURpoE0fPmX3AEcvNzZVRB
-         ZfDeMgJa6Z9irLwrYG1j3y1c+ya+rcUxREh4sd6LaNbbgBwKrZcyGXL2ko5qNPYaEEg3
-         /XJphPrnk0VqiJzXVz8I2SOimF+DJ/19I+SL7xVTxSLIyC0QHy5tisK2sWELnPfsQidr
-         tZgg==
+        bh=Nf/ZqwfjP5mld0zrNaIym3LRuWw4By9RxdZW64MIS2A=;
+        b=wi0w8rZoINyIFY7vNDMLHJEO5YpS2Dn8++FyhA54w4rD92mY26YfyPbSW3hImCgzw5
+         Lho74cSkawAHUxqxWmvbCbXKzWISTOfV10xHbE3dLVD/HA96j2EWeM8fxq2lNliW2CgY
+         G+0G7bwSwpwFfeXtlyU21HW+y99iwADkmy98wW5rBjDi/+/zmayGp1URmeKCRvFXxIy5
+         M2+N05qGdHW1pwGmU24tnMaBCc00knbq38EYihpJpXpDwGtlInkutVFdXd44Kr1TbAYJ
+         yJuJZlgkFCOAJhigAb7lEt4V/Vfa1WWVy9a+tGlJc7CMBqMWR2kJwZEiZqCAu3aImvJW
+         Cm6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798367857; x=1798972657;
+        d=1e100.net; s=20260707; t=1798421810; x=1799026610;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=u8+x5bEbg2ahalLV15JKMPOv8AhIzUHe0EzY5LSund4=;
-        b=Qd23SNkNzJC150ODPJLZnE63abCVjwzGr+KCUC9RT35ZLjIe0pakGK/zhjej/DhZgU
-         qvcZB4t5bIjeAzfgYgsdBXi0rC3Eac6nhi9/zLZAA8olAwHmRDRuVwZlHr2vyftndWCy
-         5XJ2ilHKzt/s3BkiY8yOasyMpe3q9Z06lP6m7LS17I62iwOwjmPKfOOQ3DA88TP+wmTM
-         bL6vCUQQ1ScVd4EW7RfEYaGwIPXOX1AjfMeI2WcQaagW4Rl58dnCb0zTHrZxn2tmxVFT
-         Z4MBQpGQ9t5DEx5zoQvVmONg9eYWf/Kxi91jwuYPokHUDFxVWl+3CwMJp1k1u1oTDUbd
-         nWVQ==
-X-Gm-Message-State: AB4q+uFvPd04UqEA9sqWRHTfnBQQlKzQ92kuy+HOL8KDLR2Dj2KtDHoS
-	8GLSQ/Xdu5chvaGzRkk8eCVHoNcaKBOTgqgr39C+DpQebjnkBqJDwKgwcEZsc5vSTRAqBrbFqxU
-	SENJ6XKhSVOXGnVrUz6JjKiDyHHWkStihwDF6OpY=
-X-Gm-Gg: AZFdTZeeYFIgDPSUaTI9eqPONHUiqM/rD0h2XOFqXHIuQ+B+0NsTxllrCczy8HbOznt
-	5HkCQYsmnzpkdDy6PVNX9R11XQSh2Gi6Hd2WNXV7vzUX37Rvpjp2kSpsqWBfLPzJVVHz+49+zH6
-	EEsjng1sFPiZES/shmp1cnhk1AOsYSpQju/izrA+y74nDUiHhJAUcVbXqzvcriqeUPy081i3gN8
-	8fTYkYmiv5GsA7ehCctELygqG/P09F1L7OcmbpMMhHnAj+LZlbmlektFnKOpxwfNUQyivyp5Rwk
-	qsBKxt9HVG9dz4Wyh5I/XsN3CFXL71sBfsO78NqP35rUmAdPgj+GT59SVtd6j1bGlKCIePkSUYP
-	qMG7uhEiY2IH/TPFfN3LtG80QkHGXtN/rLVFEERkxH1r511HbVA4rlWYv8THAJdwlaJmhXMhO9R
-	Xr6aSHIKb02bhJXMoi
-X-Received: by 2002:a05:690e:4084:b0:679:afc8:9d2a with SMTP id
- 956f58d0204a3-6820eb69f10mr5576917d50.54.1798367857141; Sun, 27 Dec 2026
- 02:37:37 -0800 (PST)
+        bh=Nf/ZqwfjP5mld0zrNaIym3LRuWw4By9RxdZW64MIS2A=;
+        b=2Zw2Bqp8JRhJC22sf+bxaUnJiqf3+AMY/hGJfkQT7Jn/oL8QBv/II3Pfu0e+WPXk7R
+         8oO6AKj2mXnOFiHuSJgzYa2KJNiq0VzxhgRAHHpT6pMRQr2EoNvnCD7uEDOvaxTyPBCr
+         FozDwJ/mBfbrUZN5U2gkAbms/+RdczuUUJQdM6H3Fdo1Zw3il7GFxEYEGuDh+tNuk6GH
+         Y1o0k5QYdpFub5PSDOm5iXBqHulNtzTo8cvQc+azvRhswEzs+9xKBS0aSCxnetGdcXYA
+         Hd2veA+jSdePE0fk5AAOGlsoq+TyG9CAGR1fFofvN08bAf6dgCU0uZ/ydL8HFPlfuu4w
+         XruA==
+X-Forwarded-Encrypted: i=1; AL+hErGzWYPaeEL2iGtkLTtNPq5bHV/A49bd54yTDpS9Mws7pe4WOd0S9I8lUnFECpccT6L5ZvrvPGw9pGaZB+fmVQ==@kernel.org
+X-Gm-Message-State: AB4q+uFjueft99mJtrdBwlOUrMnN6xC6rQP6GppxyPBnE+bm8SlvSp2Z
+	aUPAssniSROOoM77cOrbp2a9ZzthIANRkBfXQUgFK5a8+89bw2kUjzg4AmrYRPadLzoMee9nv8E
+	QWOfZkQpsi4WNy/R72wJuCg6IqYneHKg=
+X-Gm-Gg: AZFdTZeohPR51zsomj7am5Y7akAnS3JAYgOWO7fi7qWKluAmG8v2ioYDdkkTFjSbFaB
+	t26ZWqe+Ln3E74Tg5oMMVdJvKUkj/3euHCXQ91kEeznKlKzPPIrk1L0OXug1SpGvfKCCbJ3DgOJ
+	X6/cpJ6c4epbMGpDbJOzvLLfhh5BdYyzqJ81Xy06ln5vN+vtDlsObs6joULAbR6b8YzAjz8iFVW
+	jlDP3spd94xqNjmYEdovMvnHHbYXJS08ypua0BshyUOWqLslrj3PCu/oSlNZkW36sFHM9mRgOEq
+	IFHLALJaxCFeI5RN3aTH1d9qwtrBAUoCguewwlb5aNZ8JlROOwVNazJE+b6lrsdfPdliQB+bpaR
+	NSwFZDFJjtsApPFLHMgfL3785RIIqqNQuH7FcsMwLZWCzb1kkOPdYOwMq
+X-Received: by 2002:a05:690e:4084:b0:682:29ce:18c5 with SMTP id
+ 956f58d0204a3-68229ce27d9mr2639302d50.11.1798421810494; Sun, 27 Dec 2026
+ 17:36:50 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Sebby <santosjester738@gmail.com>
-Date: Sun, 27 Dec 2026 04:37:26 -0600
-X-Gm-Features: Aa3M54qjWoOr7RCAAL-0sUTBZ8nG8_GVz6JkiVj3hib468n-vTe_I-umikQPSOU
-Message-ID: <CALePzo4RWKfWZ7zJ9B8h8B6JbLEq5jNayq6A0ycx-cZ5m2vSwA@mail.gmail.com>
-Subject: [REGRESSION] MT7925: throughput capped at ~7-10 Mbps w/firmware
-To: linux-firmware@kernel.org
-Cc: "jb.tsai@mediatek.com" <jb.tsai@mediatek.com>
-Content-Type: multipart/alternative; boundary="0000000000004cecbc06639b2574"
-X-Spam-Status: No, score=1.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+From: Drew Noel <drewmnoel@gmail.com>
+Date: Sun, 27 Dec 2026 20:36:39 -0500
+X-Gm-Features: Aa3M54q4WpGZc0ShRF_BZfyB4PL9DXRnT18rX8OtHJDvmwaoGhqSS5hczsCS_Ms
+Message-ID: <CAF3yUvcA1-Tg7GLo1QMq_yAnh+XPu-w8K27P-AwdMi6ftoNNtw@mail.gmail.com>
+Subject: [REGRESSION] mt7925e: ~100ms latency stalls with firmware 20261126113102
+To: linux-mediatek@lists.infradead.org
+Cc: linux-wireless@vger.kernel.org, linux-firmware@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Spam-Status: No, score=-1.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,SPF_HELO_NONE,SPF_PASS
-	autolearn=no autolearn_force=no version=4.0.1
-X-Spam-Level: *
+	HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000004cecbc06639b2574
-Content-Type: text/plain; charset="UTF-8"
+Hi,
 
-DISCLOSURE: The regression discovery was made *with the assistance of AI*;
-however, this email was composed by human hands. So please DO read this
-with a grain of salt so as not to waste too much of your time.
+My mt7925 wifi on my Framework 16 got noticeably slower after updating
+linux-firmware from 20261124 to 20261224. About 25% of pings to my AP
+take 50ms+, some at 104ms or 1000ms+ (similarly-positioned devices
+average ~10ms). Almost no packet loss (about 0.1%), and nothing in
+dmesg looks like a relevant error from mt7925e.
 
-Hello, maintainers!
+I swapped back to the previous version of the mediatek firmware, same
+kernel (6.18.71-2-lts Arch + zfs), and the pings went back to about
+7ms.
 
-I am seeing a throughput regression with the MT7925 Wi-Fi firmware update
-commit 15110556531baf9ce28f4f187a4d29d0c3dfa081 ("linux-firmware: update
-firmware for MT7925 WiFi device", firmware versions 20261126112940a /
-20261126113102, shipped in linux-firmware 20261224).
+good: 20261016233029
+bad:  20261126113102
 
-From the previous firmware commit 5a3f625f2e9d9f70134af2340d82af3f19ae6891
-(versions 20261016232915a / 20261016233029, shipped in linux-firmware
-20261124), the same machine on the same kernel reaches 461-539 Mbps down /
-325-340 Mbps up on 5 GHz. With the new firmware shipped, throughput is
-'capped' roughly at 7-10 Mbps down, and 10.6 - 18.19 Mbps up.
+ping -i 0.2 to the AP, 5GHz ch 40:
 
-This 'cap' is consistent with different wifi networks (AsusSecondary,
-EeroMain) and my mobile hotspot.
+good:  00/225 over 50ms, avg 6ms, max 16ms
+bad:   34/125 over 50ms, avg 34ms, max 209ms
 
-Downgrading linux-firmware-mediatek to 20261124-1 fixes the issue for me.
+The first few runs on the bad one were worse, avg around 80ms and max
+over 1000ms.
 
-Software / Hardware:
-- Laptop: Framework Laptop 13 (AMD Ryzen AI 300 Series), BIOS 03.05
-- Wi-Fi: MEDIATEK Corp. MT7925 (RZ717) Wi-Fi 7 160MHz [14c3:0717] driver
-mt7925e (PCI 0000:c0:00.0)
-- Kernel: 7.3.11-arch1-2 (Arch Linux)
-- NetworkManager 1.58.1-3 , wpa_supplicant 2.12.2-1
-- AP: Asus (AsusSecondary), 5 GHz channel 48 (5240 MHz), 1170 Mbit/s link
-rate
+Example of one of the ping sequences (in ms):
 
-Please consider potentially investigating this. Thank you for your hard
-work as always, and happy New Year. :)
+3.7 104 104 104 1.93 1.8 2.3 1.99 2.54 104 104 4.82 104 3.15 2.57
 
--- 
-Best Regards,
+I figured it was power saving, but turning that off didn't help, and
+neither did setting runtime-pm and deep-sleep to 0 in debugfs. The
+downgrade did also rollback the Bluetooth 20261126113256 ->
+20261016233221, so I can't definitely rule that out, but nothing was
+connected to BT.
 
-Jester Sebastian G. Santos
-832-813-9295
-santosjester738@gmail.com
+Happy to test stuff out if that helps!
 
---0000000000004cecbc06639b2574
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div>DISCLOSURE: The regression discovery was made <b>with=
- the assistance of AI</b>; however, this email was composed by=C2=A0human h=
-ands. So please DO read this with a grain of salt so as not to waste too mu=
-ch of your time.</div><div><br></div><div>Hello, maintainers!</div><div><br=
-></div><div>I am seeing a throughput regression with the MT7925 Wi-Fi firmw=
-are update commit 15110556531baf9ce28f4f187a4d29d0c3dfa081 (&quot;linux-fir=
-mware: update firmware for MT7925 WiFi device&quot;, firmware versions 2026=
-1126112940a / 20261126113102, shipped in linux-firmware 20261224).</div><di=
-v><br></div><div>From the previous firmware commit=C2=A05a3f625f2e9d9f70134=
-af2340d82af3f19ae6891 (versions 20261016232915a / 20261016233029, shipped i=
-n linux-firmware 20261124), the same machine on the same kernel reaches 461=
--539 Mbps down / 325-340 Mbps up on 5 GHz. With the new firmware shipped, t=
-hroughput is &#39;capped&#39; roughly at 7-10 Mbps down, and 10.6 - 18.19 M=
-bps up.</div><div><br></div><div>This &#39;cap&#39; is consistent with diff=
-erent wifi networks (AsusSecondary, EeroMain) and my mobile hotspot.</div><=
-div><br></div><div>Downgrading linux-firmware-mediatek to 20261124-1 fixes =
-the issue for me.</div><div><br></div><div>Software / Hardware:</div><div>-=
- Laptop: Framework Laptop 13 (AMD Ryzen AI 300 Series), BIOS 03.05</div><di=
-v>- Wi-Fi: MEDIATEK Corp. MT7925 (RZ717) Wi-Fi 7 160MHz [14c3:0717] driver =
-mt7925e (PCI 0000:c0:00.0)</div><div>- Kernel: 7.3.11-arch1-2 (Arch Linux)<=
-/div><div>- NetworkManager 1.58.1-3 , wpa_supplicant 2.12.2-1</div><div>- A=
-P: Asus (AsusSecondary), 5 GHz channel 48 (5240 MHz), 1170 Mbit/s link rate=
-</div><div><br></div><div>Please consider potentially investigating this. T=
-hank you for your hard work as always, and happy New Year. :)</div><br><spa=
-n class=3D"gmail_signature_prefix">-- </span><br><div dir=3D"ltr" class=3D"=
-gmail_signature" data-smartmail=3D"gmail_signature"><div dir=3D"ltr">Best R=
-egards,<div><br></div><div><font size=3D"4" style=3D"background-color:rgb(2=
-55,255,255)" color=3D"#0000ff">Jester Sebastian G. Santos</font></div><div>=
-<font color=3D"#000000">832-813-9295</font></div><div><font color=3D"#00000=
-0"><a href=3D"mailto:santosjester738@gmail.com" target=3D"_blank">santosjes=
-ter738@gmail.com</a></font></div></div></div></div>
-
---0000000000004cecbc06639b2574--
+Drew Noel
