@@ -1,141 +1,171 @@
 Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.30.226.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FA8606A31F
-	for <linux-firmware@archiver.kernel.org>; Mon, 28 Dec 2026 15:56:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E71606A682
+	for <linux-firmware@archiver.kernel.org>; Mon, 28 Dec 2026 16:04:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bowers1.com header.i=@bowers1.com header.a=rsa-sha256 header.s=google header.b=iXdUYNQR
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CxW2Ur+E
 Received: by smtp.kernel.org (Postfix)
-	id EDCC91F000DC; Mon, 28 Dec 2026 15:56:19 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.50
+	id 5ACA01F000DA; Mon, 28 Dec 2026 16:04:10 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
 ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
-	t=1798473379;
-	b=ocwV2nmqNXXjdoV1eWdhNF5AYkDTORqnIbMQBUswe1LPhXpM8ngVe63OvrH9e3aJIyze
-	 oYF9S4iOx5RmzUjZILrx6P+L3yrwuE/wIEXNmUuYXmEugHntMe/5NGVaah5Se9B90pqrs
-	 FaAbk8MBHKmJDv5gb1DTk3rqXfYKUJiBI1zefOfStP6vslmlqyEuKfxenql6J/oMwFUQS
-	 kQwpdIfeEejgCRBS+drqOwDuFF2oLKDYsble/fOn0aTJnCBmVfSDCZxqVTgIIWdp+iqE8
-	 gg9Xy7jajQZEQI+lGu/TCwOzxsQgtJIpyuaCTdhkfe7N9TC67IOSB7+hrm1KKiyZvlA==
+	t=1798473850;
+	b=dANh6bvKTxMMFCUZi7J5lgRG9hQeQ1Z5FPv8CKbHOx6mDQEDknb/lI4kzKihCl81Uyoy
+	 UQox/gSMOY32F4C+vdXFVAT9XMkIPgN52QEHDTNuDxPAhM3RmhBJbgygx748n0xlitEfk
+	 aKdG/VOrT2mnAAE8FNHqKwPczzNrojuvhJz3eVFUnIsXBYI0zArhT8GL9huBxi8xpy64d
+	 MwRhiJumCLGl4Z/s89pM0TBwoeEweQRudaDe1USae8IoKIqn0z2svjm1yZ85cuxK+X12n
+	 dcMoQhxwB0vWpxwqO6KXOka+ez72HjX4i0zeuPdKQvMSu5c0IyvHDoP6dE4GyVyF0aQ==
 ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798473379;
+	c=relaxed/relaxed; t=1798473850;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=AuVH3tMP2w4ZsW6m51xw6TD3dBF9Cf7+TPFMMV/BsjY=;
-	b=KAj8BsnyUZyJEMkKeUQHWO+gyF5h1x0ufsG36EfundzOrBDibllOh0XrK749/iacGUSP
-	 6QgGStqR9BqqdLUgsGGtX/mhUUP57Osj/5RO/yIxr3/41lXWsraVdTzQ3RY1JUSI9AmUP
-	 mwG5lhYbceL2v23Bm3h9i/xScRqMG6R4gdwvAxEI69+6aDgrUeshBh/O/28VOMRhO6Lnr
-	 ACp23asCdGkvV/dTj5jU+1ytUYQDnfJJPBBq2Rq8DXoXMRW9ujAzcgvtf4F2kIFY08ZjV
-	 1UToqpPzZiQlvV9sZfiBQOdhKX6p65axye6dOXhLecfHdcuZS1Y6oYaH9yEybYqvSjA==
+	bh=lWHEyedcOXW+/CX8gha+ir4fiopBhTqZxT/B6fnbsFg=;
+	b=QvkQGCOgIbhJRwll8Pdtkg09dGGxsxA9HmYBYmigMyquoHMA+EJ7Yeu8PtKaFYkmY+/t
+	 UR7cloofuYQBmjjd1aAnIImd/OahfW6psQ8ndKySyte5FVXe1m3oiMz3Au2UkiQbnu3go
+	 9aFd27SZu9RirUdtes9EAXcIgqluMOHCNkZbu30YHVp5NDka9Sf+blNKrJnAywi0prsTz
+	 /ML/FpHTnK4XYrEKYPLdbAKqxuloSLYYxKA/QnZJXzt6vUkjtJS/cZcGWhvQgj2ELbKAK
+	 hnvdfC7yFcXGohFasm01ummkJ0P03wirAhxeI5LLa/LkpyP8iEoL1N+Hof0Q3bMT8rw==
 ARC-Authentication-Results: i=2; smtp.kernel.org; 
-	dkim=pass header.d=bowers1.com header.i=@bowers1.com header.a=rsa-sha256 header.s=google header.b=iXdUYNQR;
-	dmarc=pass header.from=bowers1.com;
-	spf=pass smtp.mailfrom=bowers1.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.50
-Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CxW2Ur+E;
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ED7961F000DA
-	for <linux-firmware@kernel.org>; Mon, 28 Dec 2026 15:56:18 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B20B81F000D9
+	for <linux-firmware@kernel.org>; Mon, 28 Dec 2026 16:04:09 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bowers1.com header.i=@bowers1.com header.a=rsa-sha256 header.s=google header.b=iXdUYNQR
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org ED7961F000DA
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bowers1.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=bowers1.com
-Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-9906870a9baso2576025241.0
-        for <linux-firmware@kernel.org>; Mon, 28 Dec 2026 07:56:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798473378; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CxW2Ur+E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org B20B81F000D9
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a2761c69fbso10643578c88.0
+        for <linux-firmware@kernel.org>; Mon, 28 Dec 2026 08:04:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798473849; cv=none;
         d=google.com; s=arc-20260327;
-        b=NhAPhYUTqXWppRg3vwsCCBjNnG/tb9kISygV7BkwYUZYyJ9GASjP5E4YYxbI/tomN+
-         U5cvth+YNLq1qW3v91vwtMA+Gn1xPzZfm27Qmw8yhsTvEruknKjDV3COayyFLOb4Q/an
-         vaVjoXpZkK3Mcha8/KI3OSsTEL1SqCd2CxSM1P5ANKpt+HGUckC9kr5ZxoBc7k4s4W7y
-         jrt6jH86Ur8iIfjUn4gZV1+f5gKAzgoaCw9fHjgH4GHbP6csXh1XokapFNrIDFVgvPT7
-         HUPMiP6NDC3fPYSZl9AtDcD8dcdhj+I23yxHVoY3cvl7tLVZOUrLctMF/MTZtNnGq1W4
-         racA==
+        b=ZS53tqiGKseKKQlUqVRuCy+NjsteMcnw58eL4pdRYL3XLD9jjkRB7s1cR2oSzBazhm
+         dvkLCQWVzpCSLk2bMy4r0dLV7g2TI4c78Rw+S2DY+edbNB3iQvzIbVZ/x+R2hxwVDmq3
+         R8lDunsAxFPOLWlQrUMMkS/Z64VeDIdHmApYPwDj/jY6dKWeklRRRfVTNsgthdTFM6KW
+         INWYu9ejNwiqg3+I/5stdjvxm8n0TZL7oSyfm8DH5Y0CrXOCv6BGEKA+Jb1GkS/29yOG
+         HDE+d1NUx+5IWbuIhPTCpEB0yjW4d1RaH+diPvlqv+dfpEad3I3IVXKZmsuwdNpc+Jcq
+         GsEQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=AuVH3tMP2w4ZsW6m51xw6TD3dBF9Cf7+TPFMMV/BsjY=;
-        fh=jGfD0BR6O5jJVRD3xFbqy/a1yULC2y1Vv7xU+E+W6uE=;
-        b=VPbVjkHwt6Go1nm5UkCy0Ws/KcVw4lCOJIBdg1wgmBGolJlS+dIFi5S5Pf6V9MfpG6
-         XhG46nfcXPYKzlTzMyEb0Vgh9VDteLE5mpNtzh/FZULy7eCXrriPJdhb5fBI9ladumhF
-         mQ4IPoSpJIHLTHWxM3/NfGEHx1/WGG19P/IJXMHm/Id0nCRpW4FidbW9ySo9q0/7brVU
-         UrOYX0XWKsFZ8b9+kgCcaXcUXalWUmOiqoplxtXiVSkP90mXT0765MFzwvmXlGl/XXMb
-         jQO5Cu6GyBHWyWsWjHo8KVfZ0/yG2Fw4cgCNJQ/tPeMoKkzzQehFVujQkgKfbnrjk6mS
-         fmWQ==;
+        bh=lWHEyedcOXW+/CX8gha+ir4fiopBhTqZxT/B6fnbsFg=;
+        fh=RZbPvKAsR6wmDUkOh+WGXuaW14SOI0Q5gCVUQmquvn0=;
+        b=VZZDDxkdUUkv2vOxovRoU++Xo6D2jilmVDS8vUxGB4QOIIwmAH+DF/lzArKYIF0tjy
+         EJ/HcBGFm8gNFtpFmg1g+hCGMT+sotI72a3QurOv1m647wIczckdKu03yE0S9lf0+4xJ
+         JZifTfGmKSXPRV8q62EmQQjEoVdPE9RXlWpHT6zAYu+X6mzgT6aqxZtRPZcYqUorqv9Y
+         qcBlMEn5rnwPIcFlHM7jPW6rfZgLCQgj1oHgk26489xwvpruju3T9Vcj0Sf0na35i8Z7
+         0O61f54Q6sFCl7cBP1ohW+LT5w4h4hwHJMjDtqDN0P/Bbud6dlQuwpIRNmp3XC8Gnqyx
+         2NfQ==;
         darn=kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bowers1.com; s=google; t=1798473378; x=1799078178; darn=kernel.org;
+        d=gmail.com; s=20260707; t=1798473849; x=1799078649; darn=kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AuVH3tMP2w4ZsW6m51xw6TD3dBF9Cf7+TPFMMV/BsjY=;
-        b=iXdUYNQRRd48J0nKDJTUWIoZ5EWA7kDSWDaeVly6vwv49kFPaK1c8PO0VXYcVFsd+k
-         Kr8g9gHt/tUUGjBSZUG2vmEIQ8dQ3w/bTdi0/xU4GP2thNGfvFsYciYMXkMwRV2XXVEw
-         EW6NalGVHprFkCZCKiJXiiDRaegd83+r4BSng=
+        bh=lWHEyedcOXW+/CX8gha+ir4fiopBhTqZxT/B6fnbsFg=;
+        b=CxW2Ur+EGWGa4Ra/F40eXkHSbjJ0ytLsrUY59oE4sem1+UMK10IadsXC9nQyW/oOId
+         FBAw94d34fiJ/xqk6yWee4qOurKN8JOzrMzxuLLW/lfHcbUyhejYMqhMfC/2fc3oDSQL
+         W8y9sY9L6Wh1ucmYPhqjKFEcovgfUu57N4qC5n+ZsGSrhHla+pDMFfWeX5wId+tCqK2j
+         mAjHaotuqD4hjNBA4noLRmsyN5UMDMmUFrxzknFog5OTng+SsVyBxCi9qSE+1Sg36moE
+         8RH0Wgb7OuomSs9nwrw+RPTdKx7JY3OFJNVO/Jw4rv5jHiGv0JeY87PryhIHh1eidNH/
+         U/nQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798473378; x=1799078178;
+        d=1e100.net; s=20260707; t=1798473849; x=1799078649;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=AuVH3tMP2w4ZsW6m51xw6TD3dBF9Cf7+TPFMMV/BsjY=;
-        b=ArIHWBJpW4lBfZxTsOpKk76I8NORVVv4kroKom/QeS9vQbFDwU1BcLiU4EbZj75ihQ
-         FVxGfzJfd5F1fjLKCwr8121nI/5HbzymLyGYGJDbLeOSz3FYdi+m43NIccmuIrHgOAfu
-         8+wzByOi3dWJsHuXte09lzirMgIYA7gx/d1N1CqNn/QACWlGttsfhisMgKq7AfsDLXX8
-         QzHetJ5yhiNEdbbP/wX3daUNodp21MDddCYofoRoK80GmpwORUyGQ/U5OCRPLvpwTGXv
-         2wSCL54N6Zx67E3KmwOxZOegvr4f87NnteMq6OsE4tfBJwzXZDOmpPB0gCKW3RQgECk3
-         Aagw==
-X-Forwarded-Encrypted: i=1; AL+hErGq1aJFxZFM77xFoSs/Xoe4bgVIXRVsEIpiUsGniDPjJ1Wt+Xx39vUVsgZrD2NCzc+kiqTiEH1iY93fGYUV6w==@kernel.org
-X-Gm-Message-State: AB4q+uGF3ySLOGq8eaBIXpBjRUSTKZP5SigHKJ90Rpdm4BIUFEYrIpdQ
-	uPOYcm2mSJ4qNXMC3Gi7jlcyxGjTLIXadluVUbp8ZMK+6Gph8xvM7IZtGk4gHgck9upW4vKuCUj
-	p0z191MgvlVfZvshXnTA7Dj7GOEZsbZENA+2/OXwOgw==
-X-Gm-Gg: AZFdTZcIbAcCtG/iCbTtJZ/w1gkcjw//J+hhsZPX7Hq+EsSbL0mcAmuTfuS8FpElG5a
-	rQ2DDr4W/kkCO5QSHNNErMIh3HZTu0IzJ1FY+2KvDq21PBbLwqmEQpyTb8cazNH745Am9MqyFaV
-	/yEtKMFKXc/N2UuuEL/FDuEw5vbGIhU4WGK5xTw0EP1UYZrWgF+UZR8irhcABNYnFtNvui0c4pw
-	iZ9dJwVoKjwsH8e1AE7TJn0MamW/luBmsHmUk0yXF7HrTYCDIOJsdFw7VU5i24OX5Kfj/75A8Iz
-	GNEnCRuFLTF3SS9RtA7l9UQMxku5O6S61BvkhQcw9gmgzVMGnKAiEcJAMshniWAvlw+oYVtMIc6
-	Yjc3dW7SdYgXoBtMG5Zwq/fJ7gKzNPHU7HXb0X5kVwF4LVsii0VjVJORSsgwEDzlhACqkccZMFu
-	doeKVJgffYDPNW36aF1tvNpo6yLoStk1/YTD5B6jSO+H0=
-X-Received: by 2002:a05:6122:4907:b0:5f1:d47f:4e3 with SMTP id
- 71dfb90a1353d-5f1f4bdee4fmr6796417e0c.11.1798473377750; Mon, 28 Dec 2026
- 07:56:17 -0800 (PST)
+        bh=lWHEyedcOXW+/CX8gha+ir4fiopBhTqZxT/B6fnbsFg=;
+        b=h/RrN0d5vX/HkpC/MZ91dHn6dNF8TZGhGs7yXG3QhZKu5zDXfY+wyMg1cTybWwTtJD
+         /yqXnqB0igrv8/NkaWmiBVYXFSsHpsBEuuXrdQrAjP38B/ucM6wbSZRj9nXz15IqawuV
+         OPuTD47u6cZrLgbzAhuFwne/6lqbDiesw0/Wf4LdPlxL5KwnkNLtz3NiBKZwdYo9kvOh
+         TkO6HIp6DGYw0uZMdgOk7B5FYKNAwfDYcUNg7oscZk/aA7govPpo79cTP0EMnvp1dlWE
+         ssMcAlZjmPslBPYnGh0b4ozKqynJ6Bau0EwydRotQolf7prwatsqRYdzmc48IHXqyL0h
+         XkRg==
+X-Forwarded-Encrypted: i=1; AL+hErHYaVc2snfgnKz387cLk676MnW3UIvvxNl1YVxf2FP0GmIiJJNpTLoRCHjlh/AUJ4UWWV9SFxem5oS0R1v40Q==@kernel.org
+X-Gm-Message-State: AB4q+uES5CEJDQ+zOK0iJ1YsvxUCQAAPT39SlRu1oz7+3rCqkGmwBfus
+	cXaYyaAKVr8oKZO39X2Qi0zv/v/SnCbljtLulZFDq1n7XpwhAzsLLLpkDBqgrKydGo/qE+PdH4F
+	IQgZnmITBJY+5MSLS8iNxJg8oB5qjR64=
+X-Gm-Gg: AZFdTZcZL2IgrGbn5WVwzUpqDSFCIcsGNnfpu/0UTszNjUr88eu1UPoWnJiCJ0cmRg4
+	hvO5YPonhmvCHLyf30vQsZQSNgZeLtYerEXjGG3U2iIS5uHGADXhiRFTyaGPoWlkxIdVIBph1t6
+	OLQNZiqD4YZQxVtL2y0bfpngiYHmpmQje/nIz/SOsI7WWlCgug4Wmora0+QSdw97AJjEWHgoZub
+	fnu32HCuQP9R4l9KdSTVBMu0p3oNYrBIL4h8pGn7SfpQT9u6vioGoIBpr7lEb7Qoe97yasPJlcc
+	EnZN6VnC59lMxPLs1XCWgZq9gG54gVBUOoYdG2p8Iab6CdHhsaONG3Dq49E9F7KM7dPRqOx8mXp
+	QXn+w0Nu7kKHfcPL3PqEXkBpH+jO8Lroc/lnzDezE2yWsqN+/3MrdVUz57xqxdVYqiRT0/XO5Ea
+	iCGEDY1CKODiRiGuprhVw4CL0PvJYubQLamQ==
+X-Received: by 2002:a05:701a:6952:20b0:196:e2d0:129 with SMTP id
+ a92af1059eb24-1c9b28bb8c2mr19055924c88.2.1798473848636; Mon, 28 Dec 2026
+ 08:04:08 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Gary Bowers <gary@bowers1.com>
-Date: Mon, 28 Dec 2026 15:56:04 +0000
-X-Gm-Features: Aa3M54oSwl6TSGBsI2ZyK_pT8tVQ5xji_m9l5ho6-1Z8ubgu9Uun0t-GFOHUYgc
-Message-ID: <CANx==Fxp5oY3BW6vZK7rNxeCh37OG2WKgHUof7kcO9YHA6=2tw@mail.gmail.com>
-Subject: Re: [REGRESSION] ath11k: WCN6855 hw2.1 fails to start (-110) with
- linux-firmware 20261224
-To: jjohnson@qti.qualcomm.com
-Cc: ath11k@lists.infradead.org, linux-firmware@kernel.org
+From: Dennis Soong <dso2ng@gmail.com>
+Date: Tue, 29 Dec 2026 00:03:56 +0800
+X-Gm-Features: Aa3M54qMoHyk-DhQNxj01B8KDDrkxftSHfzqHG13RyFiRFnssTFOjgc0C4lwWJs
+Message-ID: <CAEu19-TQCOLcb_=4WgADC3PGcUdg1G=KaS9LJxJb=z0_Ms7_xw@mail.gmail.com>
+Subject: [REGRESSION] MT7925 Bluetooth WMT timeout on Framework Laptop 13 Pro
+ with firmware 20261126113256
+To: felipebustillo@outlook.com
+Cc: linux-bluetooth@vger.kernel.org, linux-firmware@kernel.org, 
+	linux-mediatek@lists.infradead.org, chris.lu@mediatek.com, 
+	sean.wang@mediatek.com, Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-1.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jeff,
+Hi Felipe and all,
 
-I see the same failure on a ThinkPad T14s Gen 4 (AMD): QCNFA765,
-17cb:1103, subsystem 17aa:9309, wcn6855 hw2.1, Linux 6.18.71.
+I'm following up on this report:
+https://lore.kernel.org/r/DU5PR02MB10474BABE37E0F77974BEAB42D924A@DU5PR02MB10474.eurprd02.prod.outlook.com
 
-It fails with the 20261224 firmware (amss.bin 3.6510.45). Going back
-to 20261124 (3.6510.41) and powering off fully fixes it on the same
-kernel.
+I saw the same WMT timeout on a Framework Laptop 13 Pro with a different
+MT7925 USB ID. After two warm reboots the controller was still missing.
+It came back after I switched only the Bluetooth firmware to the older
+build and shut the laptop down fully before powering it on again.
 
-I've opened a merge request to revert d2f64daf until there is a fixed
-build: https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1485
+  Framework Laptop 13 Pro (AMD Ryzen AI 300), BIOS 04.02
+  MediaTek MT7925 (RZ717), USB 0e8d:0717, PCI 14c3:0717
+  CachyOS, 7.4.0-6-cachyos throughout, BlueZ 5.88-1.1
 
-3.6510.45 was meant to fix a firmware selection issue on the P14s Gen
-5, so the revert may bring that back.
-Could you ack the revert, or would you rather replace it with a fixed
-build? I'm happy to test one.
+The first failing boot showed:
 
-Other reports: https://bugzilla.kernel.org/show_bug.cgi?id=222492
+  Bluetooth: hci0: BT HW ver: 0x7925, SW ver: 0x0000, Build Time: 20261126113256
+  Bluetooth: hci0: Execution of wmt command timed out
+  Bluetooth: hci0: Failed to send wmt func ctrl (-110)
+  Bluetooth: hci0: Failed to read uhw reg(-110)
 
-Regards,
-Gary
+Cycling the USB port and unbinding/rebinding the xHCI controller did
+not recover the device. On subsequent warm boots, USB enumeration
+failed before btusb could load the firmware:
+
+  usb 3-5: device descriptor read/64, error -110
+  usb 3-5: device not accepting address 5, error -62
+  usb usb3-port5: unable to enumerate USB device
+
+I verified that the decompressed Bluetooth firmware is identical in
+linux-firmware-mediatek 1:20261224-2 and 1:20261224-3. I left -3
+installed and put only BT_RAM_CODE_MT7925_1_1_hdr.bin from
+1:20261124-1 under /lib/firmware/updates/7.4.0-6-cachyos/mediatek/mt7925/.
+The Wi-Fi firmware was unchanged for this test.
+
+After the full shutdown and power-on, the kernel reported:
+
+  Bluetooth: hci0: BT HW ver: 0x7925, SW ver: 0x0000, Build Time: 20261016233221
+  Bluetooth: hci0: Device setup in 1660005 usecs
+
+bluetoothctl showed Powered: yes. I haven't tested a full shutdown
+with the newer build still in place, so I can't separate the effect
+of the power cycle from that of the firmware change on this machine.
+
+Thanks!
+Dennis Soong
