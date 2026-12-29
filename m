@@ -2,191 +2,132 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8984606A31F
-	for <linux-firmware@archiver.kernel.org>; Tue, 29 Dec 2026 04:04:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 437E8606A335
+	for <linux-firmware@archiver.kernel.org>; Tue, 29 Dec 2026 12:03:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=heerink.com header.i=@heerink.com header.a=rsa-sha256 header.s=fm1 header.b=MW2FClD2;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K9W2SgbU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0dI0q40C
 Received: by smtp.kernel.org (Postfix)
-	id D252F1F000D9; Tue, 29 Dec 2026 04:04:45 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=202.12.124.154
+	id 3D5F21F000DA; Tue, 29 Dec 2026 12:03:16 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.208.171
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798517085;
-	b=U/G4vBWm3a5az4O+mhSPce3scaJzWk3OchOxFlqBf3xwi5lUYuMsxC6NyP+35fcQaQq4
-	 QZkDJ5flPIEfnPbJL1LaexrgG5g6PcxcrT3hvSBLeMtwUq8PTgqx0w8xGrYQ2xfFq3Aug
-	 Nw26ynyRXDItDmGKy82Wq697xwbJQZgj7hp+UKscgWr+XFitYxUOUzTaO03uex6L/y3xk
-	 GecVwMw8AiFFz4lXN/raMUZmp4wTBLK4YvNqzL9SBfDnvqpvRFUi7aX42DmiZqA9Ndvxy
-	 Xpdk6+DVTR50LawpZVJmnKOLynlj65icWufyc6YvueQ/qbyHFeIsaYb6NzSqN1uUgfg==
+	t=1798545796;
+	b=Z6hsIlq0wb00gGvAQDZk7qaiOl2CoPiBcuew9Z3k+6U6WhxJ6oq4M6MvXhyib1xr3mXC
+	 Q5cqoXHqiW4oOloW0LNyP17ZPVI8xmAcvP3swiIa6eVnLTTo/kZ3WBE+4rcpWH2HmfEzV
+	 Bw5VG2J6N2IEMbXKTba4aHLERWXzxGUTGVkTC7mOafx1M3HUX5sIH6pJi1np/UT0gsmZS
+	 dezMjmV0FRAotf11rRiAyAb+vD+aUx46Na9bEUXIAXPVkg1w/Z3UEXwuZV2+TpzBkYa4I
+	 hbdh32iS9fxtXryBUy8o9D/ECzBc7gY4183ctHTZKK+WpP+x0NpCXQyx+j5pHuStghw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798517085;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=KQObetxpL7m2ma5tGCIFbbqZCaln1z7zKcqbTYY4xYc=;
-	b=2tgJwhgv/DU/lYGCt4I9jktEYxyVHNbeKjD5Lh2hcAfb4KNpN0E71ZD1XT77JEb583LC
-	 1ATInRnw6V7xFzvGWH14h+sUWA/NnYe0jmJZsALolmJwFCvsRqgTA0bgTS1CU9S7wz+8u
-	 bBYkBP7ZQbHIymA5YHXuWQtL17OlCYBCIb+Ib7f8fZiapupK4e7XHhwEZxpxBNs9gjqWa
-	 cKyfUzB6jquPQR9lbMCSufDGMt9UTJQZPMHkOe4I1EQzvc9Ix02ot0qiGkgFmJQD8KLWU
-	 lbjAjeJDxqnZTw1IwgACIJ2WCJ7dSlHsuBN3GEr/cyt+sfbCZnEtpuuiZ48lOK4Salw==
+	c=relaxed/relaxed; t=1798545796;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=D7hRXCTjER/PgHz3+yJZCNV6YCptC7X4YYIel7lnNkk=;
+	b=cBjedAuGNnEoSRlpX5iEaqEvv3a4pUraLA9uc1B45gX/xt5Kx5Vg94relilZgw/NIvfX
+	 +G+ypjug4Ng3Rb2oC0ZV36NrmCQdy0+fFXhhj2k+9DVFFeURbSyM7bnAiSNS6NYPPz385
+	 5rpIY3zskAizNvDHAM9Guw6zp402w4vQgPwOF/Rnnv1IXvWFSrOJVGQ8cEjmw1zomnmea
+	 sO4BXjTuyjMKfl/VexwVhX2qX6bKv6lk+VNrPgPxjZkjQFeiSKAN5F5wx81omksqzhhZX
+	 s2YOpoI9X0UwXsaD6cngOeMR1oVVkbouhOcq6FYqdIALOQlpu4YtEYNEILIJwbDMTfA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=heerink.com header.i=@heerink.com header.a=rsa-sha256 header.s=fm1 header.b=MW2FClD2;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K9W2SgbU;
-	dmarc=pass header.from=heerink.com;
-	spf=pass smtp.mailfrom=heerink.com;
-	arc=none smtp.remote-ip=202.12.124.154
-Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0dI0q40C;
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EEBAB1F000DA
-	for <linux-firmware@kernel.org>; Tue, 29 Dec 2026 04:04:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A39B21F000D9
+	for <linux-firmware@kernel.org>; Tue, 29 Dec 2026 12:03:15 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=heerink.com header.i=@heerink.com header.a=rsa-sha256 header.s=fm1 header.b=MW2FClD2;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K9W2SgbU
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org EEBAB1F000DA
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=heerink.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=heerink.com
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id BBB517A013E
-	for <linux-firmware@kernel.org>; Mon, 28 Dec 2026 23:04:43 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-01.internal (MEProxy); Mon, 28 Dec 2026 23:04:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=heerink.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1798517082;
-	 x=1798603482; bh=KQObetxpL7m2ma5tGCIFbbqZCaln1z7zKcqbTYY4xYc=; b=
-	MW2FClD21gTVkE6RUE5XM84idz7+OaSxzOqSWJ3T6k3VGI/IfDPfBuuSM8F3lAKX
-	WSRpOB7yV5rfYoWwvhTErkqpH1GL/4KRwSIOoG5d4ErrsNcy11G935U4DHHgLG/3
-	3K46WhPZhfife/+m/PV+ZtfHFSa4SEvjqosAbBTzECRLD3DB3l5kO3AnRXN+29K5
-	kVySPPI6JTnk9wLHaXuAuUROQi/z/OXDhX2R7VaGpdFlp3TamlIGhTYTEvCuHHr3
-	wlCxty0DYKoaU7NsxKGURZq8OKHUxnKcJalnoUabQQSc5+OR7jSWnpNZaaUojuvJ
-	KiKuqpuNF13qT3PSUqWCqQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798517082; x=
-	1798603482; bh=KQObetxpL7m2ma5tGCIFbbqZCaln1z7zKcqbTYY4xYc=; b=K
-	9W2SgbUaDTeRNrGHS0IMY6HjVrsljXUfgqepx5proLwsHx61LY2McKOaYClK+wJa
-	WxWqXcmslxMTC7FpQPJlrl0kfPEs/aOZ9tz0cUYFDHGvREJj5bJ0qF1ZIACwSlng
-	CNUlKNIpGjIv/Poxst7pHkSR99SOfxa47znMNNMHBJ6BlIc1G88Jf98qvkFGWuA+
-	yxKAU+xqS6V8xek9bpQa1wwA8fRI8kZe9r6rnBmRt4J7sMSbWIJHl+xHYfeq3efc
-	3b+LWe2oWEgt6QYcv+J2IusjFUrsSNhEyBfq2HnLQScq9j8rrDpCpMJh6Hh1QuF8
-	p8zNK9Tiy3mNj7/8SeEIg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=heerink.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798517082; d=heerink.com;
-	mf=PGJyYW1AaGVlcmluay5jb20+;
-	rt=PGxpbnV4LWZpcm13YXJlQGtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:XYN9G5bNDABgQ6v6z1sxADaSSmDlW2vH6IcOycVYJ5A2v5m
-	KbdviJdqA/gagWFOwYHCKnagrH2mVqJGNmQLdVvrFlamkQLSYYtYphYz2AM6KqfY
-	9HLy6SZF1C45QBb1ocApOaq2md1Kt7KF08x/7Plpfg2TdsotS+R6LprEMJgJr+5/
-	Z1Vc8ydLx05nD0j8HXWsdvXfLD8IcXnPNKBa6m7Akl3SQ8tUzT8lGkkFLEswcYBi
-	t3qLWbuACZ5Qe/ZMZq4Upb0m0b3hQNq45+lwcyzjByKE761GvdGBkEJPxVBQUm2C
-	5nx2RocnhxSgLkQDip3AKluvGP1XtYTy2n3lKIg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:3B9JQfcr71UnH/3cjgJLPIDO8H+ROb3CDPzKeP0XOL8=:89dEVrEeDX2gMVuj6IsT6DaF2AsHeEhE0sKn8N/bDwU=;
-X-ME-Sender: <xms:VzEzawFwI5YGKhgeEemC60VBUz8zcFQOJSzqrtt1tWHx4oDJuq2w9Q>
-    <xme:VzEza0JqMr4cWOk_QE-D2C4VMzw9_BHzD9alWxX62jf3v1sQFLPOTy6bYwlHZacwY
-    isiq9BwtH8KbohHHYZp7LZHrJS9cVlM2XT3lSxB-GoBV3oNzyla>
-X-ME-Proxy-Cause: dmFkZTE1RXe/weyASSVJtKmi5009KwLeuxP6w+Ni6DFvSSkNc1Y0mxP1wA5hQaCEYZflu5
-    y7f3LOoOJrzRHUUHMMpxgsVOSI6almH1N0E/EBpivFrE7sL98YzWo6i6sarvMI1K7XvI0U
-    CnNPyg7VV87oFOqTh24DRhTL9VtT6L++hTlXkQJzZJSig23IK9JfFpDBFnrGiF1kBu68LC
-    GvVfSsXWi3vmTHoX06iI4UlN7ly6UH0RekNsKfFiRKhRz2IRvf0F2vV4xtNLaP6+hzNW0x
-    yCywPxAbBAjn+I89/jF9PArfELop1MMaEsi1UybWNP6gqb6BtvSijurUJ4tEFKMnbR0xh+
-    scTTl8yQJmA+Jj21ZjS5k39Wrc8pHe76r7UGz2QC4m+pDn6ynl2t5jFfrVk9dGVotvQ5O9
-    fmGSbHqtHOhs8OK4wXouKKre6VjfuEJG9ADLe55kmFlhhO3E9fSMEDbRxWVNTeaIWaTVR0
-    aVXkrtI/WrzzFJJb5h55terNvW8QpReCK8+0vH+UPk/302T+KYEewCmZnOqMfrUur49oHx
-    oO03a9uVo8MYnzn2CRrrPFVtkB6w1dbOV1+OdiGJddoJvf9c9sSLqh3lY+yLfooTDIfluI
-    DiWt/x0XK9BmWwcUOeOolQZAsABhvvKzJTQEhu37E5bgImcrR16Vnff+R7lA
-X-ME-Proxy: <xmx:WDEzaycZ2BguwtBsGgmLdT5E3n4uFH8pQftkNa4DRywdmI1292rfCQ>
-    <xmx:WDEza84tP0u5i9cSmhciaZj0u7myKwG8rjOYCRxi3k6TX5nXRONM4Q>
-    <xmx:WDEzaxtpqvJmxFeCGrF6LMmK1k5W-wlWIpPKbSWc08_ILo5W4-9inw>
-    <xmx:WDEza0hiLg6zF1lnSHYTlIbKky8QobeT6CcbQfnwNC_IAzES4LX8vA>
-    <xmx:WjEzazmBml2j8RSfOFTdKgI5UPrIohK0KvPaMFCGo3fDcDu40iE_MQpd>
-Feedback-ID: i498840e3:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 4611832A009C; Mon, 28 Dec 2026 23:04:39 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0dI0q40C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org A39B21F000D9
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3c344338b16so55381541fa.0
+        for <linux-firmware@kernel.org>; Tue, 29 Dec 2026 04:03:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798545794; x=1799150594; darn=kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D7hRXCTjER/PgHz3+yJZCNV6YCptC7X4YYIel7lnNkk=;
+        b=0dI0q40COr3kylGkHe2hpm7YrQnpKiQ2btcXntjgETbp6E4uKRwj0oSZvyzm7HzrvP
+         ig8QwuG2ufjL5/8Zs6123UhalMGmAiKFtDomtLp5218pF8Sym2VocM7WyFpeXdoWJqhC
+         aOo712k+QSrg6eyoUiFPpZSOS9gM20ZVnKfNBx6VOhW5DLWxMUqRzz8JUGhnRDRE3EWN
+         etenubEu1pO71eo2y1mR5qXC6rZOCsyE5rqCfHwVgZHy9lqaJ52FOFq2HkgIr4up08W4
+         UAaEExHR/D1Mm7LZ4V/F1FeDN5RdtJjbXcP4HM90wANJGX3aUIIcx8TMVBRuruRYHLyL
+         ceHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798545794; x=1799150594;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D7hRXCTjER/PgHz3+yJZCNV6YCptC7X4YYIel7lnNkk=;
+        b=jeWwC71OtdwdNDmT3TBj4cKZkUX4TRZGPXFl51QZYFfBdOehpwbHh9ZUYFSQtQh8kg
+         WF2b+4l2SrTW6DrrtkJZzImoAxR7/4P+CU5iGGdIg1azoSYdwTmAINLFX+V6IJRNaC06
+         AMiBoVuMTpF/DI+nKngLoHToIYC2uLuVcVFFqh+JY7tPE7YqfOJ++hCIXRvu1jc5dNVB
+         BkiQY9Spi8zu5ifvd7kORIZ6CPtRQW9Cmu14TrqmE6WC8sFueobosi939NgfHXiXq6og
+         Tp8h1XXX4jea3a+JKUcv1svQoFDuGbjcVnAiCZXES41D/CsecrogXcuzB5RSxQlvNeIf
+         t6SQ==
+X-Gm-Message-State: AB4q+uFrL2keMrDE+aFvUxV9CgSpi1Ei2Bh8wiYVFPwZiBKShW/xQNRF
+	JnCbrrR43V6mI8pJB631WgqPWXWcChGYMmLkaB0b5szlclFkEkB49Fi/
+X-Gm-Gg: AZFdTZdEKPqhieo070uWDzIaGNkYuxXU3r9faC/DGb32SJqisdJHKhal1i5eCsjksoT
+	Ddz+kDuYGJE/IscfbMgT3SBL1tk1tdLyHZq0qTB1Aw2TQxsJNdl/2eAwziEZyj8U8uuPTaqN7mj
+	X6Y8Kpz1UQnjMZlX5mis8WwjzfjaK9tAaqGQkXIH1SFSKydPZMHFO5wnIABmGCkYRgSxlnPH9ly
+	Egu9Zr4/6quGcLA67wGm5NUnaBLD0wz3mDrjNXaZdgDS5fRRctjNApJ8B6GFffmjZFP/fi4M5CT
+	RNE3FcIax+RZzNne2KS/4JZZEzG01AgK3fv5D6TtdLK3xbmbBOpqLimWkaJTqEnNmpLvIgTlQid
+	cbq2757xK4G6UlLNcU5QC0GuLygIFplg0t10i1MSN7d7YoteBT3DVC+zSTLhoKhBVEGUlWALx9d
+	Ll06eSg265lutzSoV37h8+9AmSpQj9K1Ex9yVWHgjjUO5YDb+n9wnxOTZReuwhoHt/6q9sgLgYB
+	IZxKwZ9+9Ao3gWsLTn/4FC56SCWwbD+Uzy2GJpl5HynLcnb4e7nmOL51ZW4aEls5ZTuCoEoC9wT
+	YcO7VIm/0zfcysGCpQXtX0aZDYZWaR68RsaQXtqVkX4mJjshvfjSOM2gQLWj8AwAItdrmr0Sc3s
+	ORwr/C3tTog==
+X-Received: by 2002:a2e:be09:0:b0:3b5:24b7:28ec with SMTP id 38308e7fff4ca-3c2519f4247mr42427981fa.1.1798545793534;
+        Tue, 29 Dec 2026 04:03:13 -0800 (PST)
+Received: from [192.168.1.68] (host-93-124-126-216.dsl.sura.ru. [93.124.126.216])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c6a0bf3e2csm33377141fa.29.2026.12.29.04.03.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 04:03:12 -0800 (PST)
+Message-ID: <03ce69c8-352e-4229-a91f-db11b8fab6dc@gmail.com>
+Date: Tue, 29 Dec 2026 15:03:11 +0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 23:03:35 -0500
-From: "Bram Heerink" <bram@heerink.com>
-To: pietro.terrizzi@suse.com, ath11k@lists.infradead.org
-Cc: linux-firmware@kernel.org, linux-wireless@vger.kernel.org,
- "Jeff Johnson" <jeff.johnson@oss.qualcomm.com>,
- "Baochen Qiang" <baochen.qiang@oss.qualcomm.com>
-Message-Id: <fc59a213-183e-4d21-8e46-a3a9eb7fe19b@slotai03m01>
-In-Reply-To: <c9da28c7-51b3-4ae8-94e6-4ca8aab41fdc@app.fastmail.com>
-References: 
- <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
- <c9da28c7-51b3-4ae8-94e6-4ca8aab41fdc@app.fastmail.com>
+User-Agent: Mozilla Thunderbird
 Subject: Re: [REGRESSION] ath11k: WCN6855 hw2.1 fails MHI power-up (-110) with
  linux-firmware 20261224 on ThinkPad P14s Gen 4
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+To: pietro.terrizzi@suse.com, ath11k@lists.infradead.org
+Cc: linux-firmware@kernel.org, linux-wireless@vger.kernel.org,
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+References: <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
+Content-Language: en-US
+From: =?UTF-8?B?0JzQsNC60YHQuNC8?= <detopuse@gmail.com>
+In-Reply-To: <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-2.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-One more data point that may help find the cause. I went through the
-history of ath11k/WCN6855/hw2.0/amss.bin in linux-firmware and read the
-IMAGE_VARIANT_STRING of every version:
+ >   ath11k_pci 0000:02:00.0: failed to power up mhi: -110
 
-  2022-03-07  36f2ea9f7931  3.6510      eval_v2_TOQ
-  2022-04-24  be63fc0c6ca9  3.6510.7    eval_v2_TOQ
-  2022-05-30  82b0ef7166e2  3.6510.9    eval_v2_TOQ
-  2023-02-15  c7a57ef688f7  3.6510.23   eval_v2_TOQ
-  2023-12-21  17509e53b97b  3.6510.36   eval_v2_TOQ
-  2024-01-30  5217b76bed90  3.6510.37   eval_v2_TOQ
-  2024-08-13  c362cc882ea7  3.6510.41   eval_v2_TOQ
-  2026-12-15  d2f64dafe28f  3.6510.45   eval_v1_TOQ
+I can confirm the same failure on an HONOR BMH-WDX9 running Arch Linux
+with a Qualcomm QCNFA765 (17cb:1103, subsystem 105b:e0cc), WCN6855 hw2.1.
 
-Every earlier version is a v2 build (HASTINGSPRIME_V2). 3.6510.45 is the
-first and only v1 build (HASTINGSPRIME), with an older QuRT kernel
-(03.01.27.06.00.00.03 vs .08) and a different segment layout (about 210 KB
-smaller). It looks as if the v1 variant was shipped in place of the v2 one.
+Wi-Fi kept working after upgrading linux-firmware-atheros from
+20261124-1 to 20261224-1. It first failed on resume from s2idle
+on 7.3.6-zen1-1-zen. The same MHI timeout then occurred at boot
+on both 7.3.11-zen1-2-zen and 6.18.71-2-lts.
 
-Bram
+Downgrading only linux-firmware-atheros to 20261124-1 and rebooting
+was not enough. After a full shutdown and power-on, Wi-Fi worked
+again on 7.3.11-zen1-2-zen. The kernel log confirms that firmware
+3.6510.41 loaded successfully.
 
-On 2026-12-29T09:58:06+07:00, Bram Heerink wrote:
-> On Mon, 28 Dec 2026, pietro.terrizzi@suse.com wrote:
->> Wi-Fi stopped working on my ThinkPad P14s Gen 4 after updating
->> linux-firmware-atheros from 20261124 to 20261224.
->
-> Same here on another model, with the same card:
->
->   Machine:   Lenovo ThinkPad T14 Gen 5 AMD (21MC003FTH)
->   BIOS:      R2LET43W (1.24 )
->   Wi-Fi:     QCNFA765 / WCN6855 hw2.1 [17cb:1103] (rev 01),
->              subsystem 17aa:9309, ath11k_pci
->   Distro:    NixOS 26.11 (linux-firmware 20261224)
->
-> Same MHI timeout after about 20 seconds, on every boot, also after a cold
-> boot. The amss.bin hashes match yours exactly (.45: 3557a7dd..., .41:
-> e12b23dd...).
->
-> Swapping only ath11k/WCN6855/hw2.0/amss.bin back to 3.6510.41, with the
-> rest of linux-firmware 20261224 and kernel 7.4.0 unchanged, restores
-> Wi-Fi:
->
->   fw_build_id WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.41
->
-> So on this machine too it is the firmware, not the kernel (7.3.7 and
-> 7.4.0 both work with .41).
->
-> Happy to test a candidate firmware as well.
->
-> Thanks,
-> Bram Heerink
+Thanks!
+
