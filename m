@@ -2,259 +2,218 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA23606A335
-	for <linux-firmware@archiver.kernel.org>; Tue, 29 Dec 2026 21:51:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AA2F606A682
+	for <linux-firmware@archiver.kernel.org>; Wed, 30 Dec 2026 06:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=P/Efepkj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WGlEidx+
 Received: by smtp.kernel.org (Postfix)
-	id 8531A1F000DC; Tue, 29 Dec 2026 21:51:48 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.13
-ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
-	t=1798581108;
-	b=LKo3AbDqPiHDtg0pBRlLBChWLqflyD8QwjhUF3zcaFK8Yh7F3/GX0o4Zo9cKVJkU1Ipr
-	 KcEpmg3KLGSuMqoFxWpp7+OVwdkwGCJwqDtxKEbTcUeA0dpn2Fx/6Rgs+H1i+8BWvXXc0
-	 XzSQHDlh5UcLYcbds6yyIyuyBJABLbTgeajTDCIV3R496t09mN8S5iADt9k8AfpOjTQzH
-	 X0JH/6LhtZd/xguId3/gqUTyHX6vSkFdSQgNvtu8wfp2kL1ApUA9Ff3SXga1/j1yRGcYn
-	 0s45uFGT1M+tg5t92zH9GBEwthW2J6QtsN37Ox6C1IZmmNOpy7mD7R7jOQNUPJSJ/mw==
-ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798581108;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fJf1huLgn52unhCzI+qz295TNHZhcqcBXZa+QQ4Sw/I=;
-	b=p4+joVp7JshY9MU5QD90Ou5uBfjpP37ErvcwkbKdF7H9XHI04k065uZDIqbiAb6b+B3t
-	 35rb0QtUIysImWliLBGZrPMV7kXDUvcF3LlcZ+M1lpTDwbmBGX0Kzml/4GXUiE7vzEGT0
-	 uc8a+FK2x5tHr9puoA39Cw29tANTfl7iRhhB0gxaiZklxsDB2/SR/4BhOajlEkUGuo/rb
-	 f8RyYkwr/7ORkUreg6e1nRFw8IYwpi45JB3dRO3u8gPGnMW3iJ4/j2Oos1Lyedku+LBD/
-	 LPUPAzbFgtlcMBTV5LGZ8GlvQL3t0BiGBL8zfqbkqTQlH7xbCNPbZyfQmaYY8nGjafw==
-ARC-Authentication-Results: i=2; smtp.kernel.org; 
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="P/Efepkj";
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.13
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazolkn19013013.outbound.protection.outlook.com [52.103.33.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	id 34E611F000DA; Wed, 30 Dec 2026 06:53:02 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798613582;
+	b=qbS3LXN8/FC9O/XeEUN6obkGFYOuAo3XE7ljY+m3kkJI88yeVXbfGaQuUyb6aQBNvxHS
+	 ptkWcQDdfsC72qtenFYQP9+rhpxV7yqXQFrfKjBXWCzTd1u8S70jk2muEfwwyLxB9xYij
+	 HSDvVsFyJvOnjfXTKdwtHMsGeMmgQSZbnzJ69gk80tpvaOIubDw0LDrmH2Dca5DtJlh7L
+	 DQwc4oWlUJKWpjU+KQHLSHcz9+K2FIO+JAwRek1b4uzbpA1C1E84q3Wkd3Bg4jMMl1dXM
+	 6cVG8ikcrxkFbvi29fW6rWXUvXwHPJ6AdueR9ZzN16p5kTc70FeoqctAPifn8dSNu7w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798613582;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:To:Cc:References:Content-Language:From:
+	 Autocrypt:Subject:In-Reply-To:Content-Type;
+	bh=gAqBPqbvF+FpLKl515bbCanWhvD/z4eNfk0NnMeYGC8=;
+	b=i7CyDLsw39c83mNGLf9tbM17IPVOYWUsOgP5RGEXuj/iGOvmr3yLlnpH2hcQpDaMXlo6
+	 KFIUGZZXNDFIBk2rh/gCHC4c/dxDRf2fmzzRkUoxRjoxvrR9zLXIddEwwTLYPBjCBKE91
+	 GEuoNaYvzBkV3lgWysyo7xUEGGYYZ9mlQqpdI6kQYxbPuUumMduQK+8d+e46pm+li4Crn
+	 PoLbQlwnbcGt158mUHjoJaBxLTjLu0dz4E8fH83U3Z7VVFnULn/NvqMk9gcQV8zVoSZnb
+	 ISyAaBIZfX036ZSUlvb0zef1uJB5IIs0eDYUOGjSPQihb0nlFnmAmYvC5ZJ8PP0EghA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WGlEidx+;
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B27A51F000D9
-	for <linux-firmware@kernel.org>; Tue, 29 Dec 2026 21:51:47 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9DFAE1F000D9
+	for <linux-firmware@kernel.org>; Wed, 30 Dec 2026 06:53:01 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=P/Efepkj
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org B27A51F000D9
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=outlook.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=c3Eibujx5yVqloHqOORoK8aDE2fsQZxnDo4ziDk1VT31zbC4wh2DsS0mMdNM8tbIsBMOYXa6V20dtgla4HxaDH9NfhG0PI+3qBOiEx/c/Moy3n4qbgI/TNr239KQ+Dxu/duLh42J4unLtRwupBc9u5rGVKQV4mSA4TKyROG38o4wMyCvGxZePj+aPyo08EgK6fgxyeB2lBSyfYxTAf71AFmtuQfeVqwHcbGuURBLSLCrTC69nNF0n6tErkA3IqRroZHB2II6GqFCYKYUWRm9V2jZKh/WL2VGeocK66XWWSScMJB9Pp7rNFwxJcQc2dZUV+uFnwNL0U7KxzhUEyo5WA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fJf1huLgn52unhCzI+qz295TNHZhcqcBXZa+QQ4Sw/I=;
- b=LudQi0Takg/sDxfV1tXx7tEu8OzKHLCFla9t36gzcLQju8p4ZnwKzTnTYoqZXDxeMrWm4Zg4iWNTe5EvyifLgQqKHBKYyKk3KH3ZUjocl17QzR6w5nklqAXJMi+u72UxwMXmu2kCsum1PGpR9n0uurGHNFkiCJZHCnC1A9/HAO/UpdHcNeQQzcnmN5E3IhmzOZ58zgsVGCkcrO5OFaYCAhvX9635KJLmkzDBuqLpNuN7b/HsO4STPPRq1HlKF0ypr6pWrQS06/lQJ6Q6q7kg0Oe7oxVveDtqRFwYBCS60yQVOBLvWmBPU2G5AtY3jG4dKcg5cyOBxy9/jnjmP0nVpg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fJf1huLgn52unhCzI+qz295TNHZhcqcBXZa+QQ4Sw/I=;
- b=P/EfepkjS6IggeD0PiwA7QnvPomhxgdz6i7sqnKFMU7tqgKRhb9QhvXc/kXfsyDz4/6aAm/ExbZx53yI3uL7wIPCfzlx9AJAFxdlfptBtnQF1deDmy3PGRrleha7AV8ykR72TYTQ0y236UXjMpfFtn1srda5u8+WrQbZYTsfqy+KDGV34hUbSMlJG9szTd2t/yaKvtzJxDLg3NsYSMlpeOm+6jXlUOD1A2MqGtOF3JcOin+ifCGxMNMI3ImaZQARKUMmTdSGG4CxGyjmA3Up6Dq7/OA8I7EokIzg26AlbJ57bFzGcv4FR0LvCO7Xd0VuLsNLtokaB2geF991BGlC6g==
-Received: from DU5PR02MB10474.eurprd02.prod.outlook.com (2603:10a6:10:51b::12)
- by AS8PR02MB9718.eurprd02.prod.outlook.com with HTTP via P2P; Tue, 29 Dec
- 2026 21:51:45 +0000
-Received: from DU5PR02MB10474.eurprd02.prod.outlook.com
- ([fe80::e45b:8246:bc08:6e33]) by DU5PR02MB10474.eurprd02.prod.outlook.com
- ([fe80::e45b:8246:bc08:6e33%3]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 21:51:45 +0000
-Message-ID:
- <DU5PR02MB10474DB7D9D029BDA3E00BBA4D921A@DU5PR02MB10474.eurprd02.prod.outlook.com>
-Date: Tue, 29 Dec 2026 22:51:43 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] MT7925 Bluetooth WMT timeout on Framework Laptop 13
- Pro with firmware 20261126113256
-To: Dennis Soong <dso2ng@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, linux-firmware@kernel.org,
- linux-mediatek@lists.infradead.org, chris.lu@mediatek.com,
- sean.wang@mediatek.com, Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-References: <CAEu19-TQCOLcb_=4WgADC3PGcUdg1G=KaS9LJxJb=z0_Ms7_xw@mail.gmail.com>
-Content-Language: en-US
-From: Felipe Bustillo <felipebustillo@outlook.com>
-In-Reply-To: <CAEu19-TQCOLcb_=4WgADC3PGcUdg1G=KaS9LJxJb=z0_Ms7_xw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA3P292CA0014.ESPP292.PROD.OUTLOOK.COM
- (2603:10a6:250:2c::15) To DU5PR02MB10474.eurprd02.prod.outlook.com
- (2603:10a6:10:51b::12)
-X-Microsoft-Original-Message-ID:
- <ab4e040f-ffaa-4571-98b8-8047e735919d@outlook.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WGlEidx+
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 9DFAE1F000D9
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so4575087b3a.0
+        for <linux-firmware@kernel.org>; Tue, 29 Dec 2026 22:53:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798613581; x=1799218381; darn=kernel.org;
+        h=content-type:in-reply-to:subject:autocrypt:from:content-language
+         :references:cc:to:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gAqBPqbvF+FpLKl515bbCanWhvD/z4eNfk0NnMeYGC8=;
+        b=WGlEidx+UXJJlrU5ORvjTZaVt99aocTWlwQV/QhPK6kBcvfnD7nyt7ib6ojr7W5LME
+         vi2bGbe1/eKjGHJUym+QlcXCCswubUUI+76Jbcwgn5gIH5AovaTDPMT013AORiZW2aN9
+         sN7F9SaWLiizkx9CVG4/0spFZgHbFeFGZJ2X/sizlCUC2xdf5QpmlTtx6ejvFEyI5qFW
+         f4wnDaBEn0EzcTxXAn59dVJwy2y1O79ZfOAVb6alh1EICaqHYzP4eCNwN7LzIqRBh+H+
+         II4dYECe6TSYLY03kNKirVd254xSS8FAlLCkGCFsaPLT82hQGIW8U5qgK3dzoSk3gJw7
+         1Y4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798613581; x=1799218381;
+        h=content-type:in-reply-to:subject:autocrypt:from:content-language
+         :references:cc:to:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gAqBPqbvF+FpLKl515bbCanWhvD/z4eNfk0NnMeYGC8=;
+        b=26Xatukrt1T9G49vluCevZxZynpgSSGP5QSgxfRFH3cY8ZIAPZYcpfFLCh4VJP17DJ
+         twfrZq1dk/URUl44eeyARiaCPYy+9UwgYsg7GPA1ERkQWuPP03hW+fnPZqdj+hrOvjUm
+         XxbauPUd9jE7ho6zpQibJCJtkyvwLwQUqfdMPPJkPfABo3KgQr+icOP5i/tF55+XFGy8
+         w6UotG3kw7YklEl8xVxcfxACPP3kIVsfZ0GlOzE7IyzB1PG3sh4TkYmF6ktM9hLGGmjm
+         a9lUxGyJykNHqbimW+V9dFZ5BFLnQkCkdWVUfWdy9uNJ6iI3Kdv7+rn5CcSXC8tY7tf+
+         dbDA==
+X-Gm-Message-State: AB4q+uE2YgJG89NQzFJK7t/xqpIOQWRg84myMWH6DGR2KAE6yM636EDD
+	yv3WQNrBbCkKF7OdHUDyXD4w3It3RYL16QspXHO/0vfIiLOhnxlI0ApV
+X-Gm-Gg: AZFdTZcOIfTrcbWDiqNC4drozxn2FY9OicupYIFL4fDpOKT4Syr5RB98MDaUglgc2IM
+	eYEaCqXKCYurkHex9prb/+LWsdrmfl+GKYI+XIdiiIRA3vxnTGZPg/abFgN9jAgB6qBEH5z9+zF
+	ZT9PDA6+RvPTgLpFVPZUHaWl+X5zA4rbdSvNujzZj+5lPmXnvCq5l214oIMyY3ktPKXdQaWKpt4
+	9g9j0OnolbCWjHcoNHwrGHgbrAT4y80nEPSlGZDC50+t73onamcb2SAkCX6BSFzTC6cJ568AtCB
+	Qj94ZTJCLHX93bbvAqzaecGGGX8GAK2/omLSiTsbEVdKliMcnAPmvDx2KobOd/1uqsjeySJBd4g
+	dwN+Oxek2r/2REnSQG/0Hc0+qVieH0wR577TUzcNMyXFJ1ELx77BtGwPjVkG1ua0c5TK7wvDkjA
+	oYS5FuVzVRuHEGIqSUhUrIMZKTHd3+IDGVhcDBc0hEEclfokon2kkFN3ngHXeDlZz83vSUv2loX
+	Koh8ovvUN0DP7kX0KAG03/AMSR1iNUjrp5DT0b0Zar4jOw8VJZMrVZs9g/izplJXYEmttvVNGEl
+	OjDGRaMa+Y8OKO3PK2d2AIsAW5fqftG8QHQmAWjOR533N3l64SNg1gTf4iMjvxWu5+ghuTCGoBJ
+	Kw6z4P4W80A3Q/DQe6CW1wt/Cr51Dmhjcsa1WLf0rbF6RQaQ=
+X-Received: by 2002:a17:90a:eb03:b0:3b3:cae0:2b6c with SMTP id 98e67ed59e1d1-3bbbb7c28ddmr14680149a91.34.1798613580720;
+        Tue, 29 Dec 2026 22:53:00 -0800 (PST)
+Received: from ?IPV6:2001:8003:3317:cd00:126f:d9ff:fe1b:e2ef? ([2001:8003:3317:cd00:126f:d9ff:fe1b:e2ef])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc95d30c93sm14493382a91.12.2026.12.29.22.52.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 22:53:00 -0800 (PST)
+Message-ID: <c3ef3d1e-6ee3-4045-85c2-dde210b39959@gmail.com>
+Date: Wed, 30 Dec 2026 17:52:54 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: DU5PR02MB10474:EE_|AS8PR02MB9718:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 4e26906e-4696-400a-b70b-5889604fa828
-request-id: 3acd4da6-3ec8-41f7-dd23-08df65f5ee58
-X-MS-Office365-Filtering-Correlation-Id: 3acd4da6-3ec8-41f7-dd23-08df65f5ee58
-X-MS-Exchange-SLBlob-MailProps:
-	vuaKsetfIZn9IFDOZRHBr3PkJ6iE+FIkSyy/WKMyyEy5YJsHLnNVoEg79jrOCK9MYYiak4+/3i2SPhniuanBevl1iKVXANGX10DTxLOlKYTrEdDGfaMFsg5eEXN9sN8mEBxeftVKRJtMjstP3mDAmq8AKmUJ7WSgHIFS4nG4aHGZ62LFkdSJ9Ua9rxI8y/YVycUavDobFWC39S7gRRsSdtMSDQ0zPKiamMWMJZgHl6FeBrNwrl/HptY2SZrFgPYm6K05ZvPegMKKOoKVoYdqmssm5K/yGahmXnMR8FQ4wNm5V2OPRUjmPQgPCUsAB+YJfPMVC8rAw8jAc8leLmM/2HLabzlAGJsWpqF13Vm0UJl3vpMFXr3KK1ilyZ002RazHTji7p4GU2QFXgrR7ojNQG9jZMovwLoxosfVwiy7PfcD1ns11inboC/+VE9ArqlHSniv/K/3VOuluk9pFiRfTqfbUG0N1sxphFqCvK1+xRoH2vNaXzRml/86gCS07/QgknOXgPuuo7TK2/bdv9WgyQcKSxb9ocxCcp7ElNMq2RaEbFzPmD7RRAqulESfeuCAMz7TMm+ZrC0Ee/FTcUM51+iVXYq78HIQeLS/lzm7p9XovFm6UjGnFy0q6V0TerW3wonkdJGudUtqFPgXk/QgHjxvyw4cEDTOcy6BXk9YuEztoFJcwL6rF5FTqeql6Is7H7rGD8xZDsfa9YsUqwgsI+jni41sR0/No7Rcrx0+W3eV3fCf7/LfYPWvhREAsgWWv4ztt37gtK7TVi6q+mZT73UTgR0x4Htud+yc+4UdtXuEkdTpuR/rSo+kpX63aRMd
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|23021999003|15080799012|24021099003|25010399006|41001999006|8060799015|19110799012|5072599009|6090799003|51005399006|261223233016899003|40105399003|1602099012|440099028|3412199025|10035399007|4302099013;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?Vkp2YlcyQW1INlZvNTlad2QvVDZ0Z0lTUXpqV3NySzcxRjBwUXdZdGZ2a0xi?=
- =?utf-8?B?T1ZhYW50OUZ6WnR1ZUVRNVZ5OVJtdm8wS3R4UzNGajJBd0QxdHlubmxyWFNZ?=
- =?utf-8?B?ZElyOVZkS21SVmIxN0lwVzdUR2xUZDBRMmErelpESjQxVDVQVDdOSG9nNVF5?=
- =?utf-8?B?aXB3d3dpaUZsajhlUE1CSS84b3JwcEdneDE4OU9wTGFaaGw2dXRBdnJrdVB3?=
- =?utf-8?B?cHN2MlUyK3pCWVNrK3VTWFFqSjY1WnNvWUpXMVlacVQrUWlHM2xnUEcwUVBJ?=
- =?utf-8?B?QjFhRXVqSkJZTi80MU43Wks5QWNvaWFYTGZzY1FmdGlMcXlpTXZKbFhkclZ1?=
- =?utf-8?B?WUZFR1I4b2xub3JoTFRYbjcvWXVhd2VOOHBuVVNDUGJLZHRRalFHQk45UVJp?=
- =?utf-8?B?TGtDcjhwWHIyVEgzZzRRZzNmTW9adFhpb1ZlUklFTkhwWnRQTUhiR2t1SUFP?=
- =?utf-8?B?bThHbzhQRTZsZVNrK3d3VnQ2ZE9HQVlpeVI4R2lESS9xSXZoOWpSL3E0TS9p?=
- =?utf-8?B?YllRZ2k5VjVjYmJtSVFOV091Y3p5ZUlVVFJleG1JbGNaMVBwZ1IwWmR3Q2hi?=
- =?utf-8?B?aWJpWndQSm15VmhocEo3enlxS05IV0Y2UHR3Qit4WTYrdmd1S3V5ZUJtY1Q0?=
- =?utf-8?B?d2NJUldqN3h6S2c4eFpCL3MreXlGdzZmSFMrbkhJa2tpVEJEL2pKUWZqNHpE?=
- =?utf-8?B?bURoN09uTTRUcTBMN1FHZEdpQTdXQVBWYTJNZnk2K0U2ek5BRmpUVEdjeWRa?=
- =?utf-8?B?aW43U1BGSUNIMDFQVHlkQjFKOGpyczhrdEJZNENGdERzSlVwWjVwQkRQTkIy?=
- =?utf-8?B?S1ltdmhyNlhLTHNnak13MlBjVWRVWHlBMlB5OGV6R0dlZGxlQ3FjNXdLZUtV?=
- =?utf-8?B?UVVNVmtBYnR2VmlVZkpzOXRZZ1ltdVIxOGVTTUF4Rkh6cFlmSW5CTmlRYTRp?=
- =?utf-8?B?QUQwRFJGNXZ2dmRjM3E3Ym4yVERzVzhPc1BWRmw5Wm1RRTZJU1l2a3NTQ0Mr?=
- =?utf-8?B?RjdOYjBZOGZGK2VpbEY4WVQzeEZ5T3poT1hjUk9aTXJ5SFJ2d3pZS29mWWov?=
- =?utf-8?B?UDZTWEtzSkNHakcwRkZPeWdWVzhpMUs5S1dYMGc3YnhXZXF4b2lPSzhUclZG?=
- =?utf-8?B?SkpGTDdNSjIyMCt6S0ZBOGJlQW5LK0RaaDErM0NrWGk2R1lVc3hyc2JhcEIz?=
- =?utf-8?B?aWhRMzJTWWg3WlBoM2JwdkwzNEJ1MlE4aFN4ZHlxNTVqeG9QUUw4ZjNOZTJa?=
- =?utf-8?B?bmR1Mmcxc0Q1QW5TZE81QVV3V2Uya2NpbndER1oyaEpvN1paRm03UnFaTXoy?=
- =?utf-8?B?WkszUjM3ZTN0WWthTXRGaDl0QTBKakt2Rm0rc2xFWUdRMS9sY0FoWGtJM002?=
- =?utf-8?Q?qHdSSphjuN19H9ZbRtDGuP87BJZqVmDI=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MWQ0RDhrekExWkYvMjBGcTQwa1FEdzNLL2ZHZENhcStCek1NazYvY2NCdENP?=
- =?utf-8?B?NGtnSTVCQ3lkNU1qbDE5VUNqSWlxZm5zUFg5Q2wxUmNKMlFJM2RZNDErZm5F?=
- =?utf-8?B?d2doalJGNFlwL1JyR2JKZy84Y2xDZGEzSU91ZTdwYlpDR1JINGpWeDdjdFdn?=
- =?utf-8?B?d0FvTzA4WllRb0JNQTVod0J0UVZBSXlpSW1vR1FlUjJiK3BHVFRucVlkdk1L?=
- =?utf-8?B?ZXpoZldyTlNWQXpsVURBV1hxTVVUUFFlS2I3cDhFazBjenA5TWlaN1VJOG02?=
- =?utf-8?B?My9kaWU3Sk9iRWVRQ0QyNHR2aERoU0NQZjBSY1crRFFkUEE4QXZkYVdndkNz?=
- =?utf-8?B?N1krOFFLc2lNQ2ZzRk8xYkVlalFsTzRuZnVCRVBXNzE5NElQOG1wTXRybVFs?=
- =?utf-8?B?QzBPODUySGJpZXU4K1RYNHAzbks5VnkwSExZa1duQ1ZtZFFKUngzUkdkQ2hp?=
- =?utf-8?B?QW92czlMMXdZVXJKeDl1L0pLZ091ekVWSnZpNzBRZEdncmkxS1oxSHBoREpv?=
- =?utf-8?B?UVVCaU93bEt2SlROcHoydm1MZXNGbVBoWTB0V0hraGVrMlhOci83U21TN3dt?=
- =?utf-8?B?WTZEVWRHNXNRVE55c0Rzb2laK2dBS1BKTDlxQzVrZFVBaG9sMXhBc1BMQUpm?=
- =?utf-8?B?TndJTldxTVo1c2RDM1pRdUh2cnplb1A5TUtrN3plOEE1Z1V6Tno0LzJxU054?=
- =?utf-8?B?VmV0bzFSMEx6ajZsamZVa2FrNzMvV2pyalhpYkN1L2VQd29pV1l1OVN6MUFP?=
- =?utf-8?B?SEdTSkpsSWdoSGdaaHdLR1YwTkhZNkRJMFNxQ2xUMVhLdGtuUUtFSjA5OVV6?=
- =?utf-8?B?Vk94V2syNTc4c2tNbHpOWlJMODI5bjNqVEl3cWNPSDZQVnlVOVNzZDIwa3gv?=
- =?utf-8?B?a2lBWGFKcy9LT3o4ZmRiWStlV1NDTTh4QW1HZWxVMG5JRjkzdSsrWmdESzV6?=
- =?utf-8?B?cFVxU2lpZWxBZ25Xc00yaGMvOFFhNHAwYXhpa2tFLzRjcklMN0lKZXp4ZG5o?=
- =?utf-8?B?ZlprQ1FIU0g5UllJVjZYMnZ4bldJRUMxOEZTSzRaZmFLTEZIYzM5MkNrcWRQ?=
- =?utf-8?B?cnVDd2V5ZzZNWWx2S3pOWis2YWR2OWt1R2lPcTAxS3FsdkpEaVhld1VRRTky?=
- =?utf-8?B?L3BTNTNhbHhod0lwZTdSY2VXbFovaEJCSUFaMnhYeVhOWFlKL3JlcEtIUVhR?=
- =?utf-8?B?Q1VCM2VpN2RyV2g4WStZVFZ5YUtFR2Y2ZjJ6NTBzQlo2TXVBR0wzdlIrOW4r?=
- =?utf-8?B?U01NZXZMNWJvVmEvRzdTcnFBZnJLM1lpcVlNUzdpODcvSSs1WTJPMmg3c09p?=
- =?utf-8?B?TDZmcm5QdUY3c0x6bm5neFQwdlp2UEIzNlo4OFdBOVZYaDd6K0dVK3pjUFZN?=
- =?utf-8?B?WlhxdjFQVWtBZ2tBeU96aGZ4K0haSGNvUDRKZmZ0SXV4MEJxTG1hajFLQWxS?=
- =?utf-8?B?NTNJRmhnY1RoRVpTUUVRUnMzem1pYXhzWDZaeU0zOWZ3cVNYKytVVTVrRFRt?=
- =?utf-8?B?Qno3L2o5R2JTU1lTMkJHR0lpVXcySElwQkdqVVp6N2QvNzMxT05zWDZzdkxv?=
- =?utf-8?B?V2F2MWdPbVNxUEtTMDVqS1lTNExwTjZxc1lpZXFJcG5ROSs0emhIY2pWN1U0?=
- =?utf-8?B?S3dDL2ttc0laZllPNWJURWhYeVFGQnUwRUM2ZUtvRDJtbGJkQllUMEVCNnQ2?=
- =?utf-8?B?dVBjaTVBNkRrSVB4NUZYWWptYmQxUDVMdUpObHV0aDU1Qlk5clpKdlBsaElq?=
- =?utf-8?B?dk1UK3Q4Y1N2dVdUS0NlVkdkS3VyT2pQVlhXRmk0eDAvTUw1MC9Sb3VSOVRR?=
- =?utf-8?B?UjJ2eFpCakZRL0lmV0VrMW0vSE0yWXE0M1BFYUdPMS9mSFNhdUhxQmRocVB5?=
- =?utf-8?B?bThaLzRTZ281TlFab2ZQa2pXK08rTVUvWTFVcXlTMUpqMUE9PQ==?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3acd4da6-3ec8-41f7-dd23-08df65f5ee58
-X-MS-Exchange-CrossTenant-AuthSource: DU5PR02MB10474.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 21:51:45.3079
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR02MB9718
-X-Spam-Status: No, score=-3.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+User-Agent: Mozilla Thunderbird
+To: pietro.terrizzi@suse.com, ath11k@lists.infradead.org
+Cc: linux-firmware@kernel.org, linux-wireless@vger.kernel.org,
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+References: <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
+Content-Language: en-US
+From: Ben van Leeuwen <thepenwing@gmail.com>
+Autocrypt: addr=thepenwing@gmail.com; keydata=
+ xjMEah/CEhYJKwYBBAHaRw8BAQdA31wZ9RGep/hLVRCtqWSSNj+7/28AAxQJV1Dp5qWiRcHN
+ NEJlbiB2YW4gTGVldXdlbiAodGhlLXBlbndpbmcpIDx0aGVwZW53aW5nQGdtYWlsLmNvbT7C
+ kAQTFgoAOBYhBDlJYSxLWKk/Pc10iKEUIGiReLkHBQJq4uZkAhsDBQsJCAcCBhUKCQgLAgQW
+ AgMBAh4BAheAAAoJEKEUIGiReLkHKkcBAL+6nE5OOUmOD8h/7zUx9X1DBQajB2KzoxCmYPOr
+ 2FY1AQDKnb39pHhwpHHxpxegdFxTklrs1/r6beM2rGG1LKzmD844BGofwhISCisGAQQBl1UB
+ BQEBB0DfSboch+/2+T5yAFQ+qy+MzijA8boguIusSenVZ0fXVAMBCAfCeAQYFgoAIBYhBDlJ
+ YSxLWKk/Pc10iKEUIGiReLkHBQJqH8ISAhsMAAoJEKEUIGiReLkH7n4BALWmGwDM6Xe/+oxr
+ kuADaEb8Vg1XOL1Ao/7u1MhLBW1sAQDApRJCoYxxfnSa1tR4VQlHvTOFaF2r9oMaXq28iHca DQ==
+Subject: Re: [REGRESSION] ath11k: WCN6855 hw2.1 fails MHI power-up (-110) with
+ linux-firmware 20261224 on ThinkPad P14s Gen 4
+In-Reply-To: <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------TA6Y7ET0dhRYixpMhTtXiVma"
+X-Spam-Status: No, score=-3.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dennis,
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------TA6Y7ET0dhRYixpMhTtXiVma
+Content-Type: multipart/mixed; boundary="------------YXa0kp0jpB0xtLvr6l0omhtW";
+ protected-headers="v1"; hp="clear"
+Message-ID: <c3ef3d1e-6ee3-4045-85c2-dde210b39959@gmail.com>
+Date: Wed, 30 Dec 2026 17:52:54 +1100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: pietro.terrizzi@suse.com, ath11k@lists.infradead.org
+Cc: linux-firmware@kernel.org, linux-wireless@vger.kernel.org,
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+References: <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
+Content-Language: en-US
+From: Ben van Leeuwen <thepenwing@gmail.com>
+Autocrypt: addr=thepenwing@gmail.com; keydata=
+ xjMEah/CEhYJKwYBBAHaRw8BAQdA31wZ9RGep/hLVRCtqWSSNj+7/28AAxQJV1Dp5qWiRcHN
+ NEJlbiB2YW4gTGVldXdlbiAodGhlLXBlbndpbmcpIDx0aGVwZW53aW5nQGdtYWlsLmNvbT7C
+ kAQTFgoAOBYhBDlJYSxLWKk/Pc10iKEUIGiReLkHBQJq4uZkAhsDBQsJCAcCBhUKCQgLAgQW
+ AgMBAh4BAheAAAoJEKEUIGiReLkHKkcBAL+6nE5OOUmOD8h/7zUx9X1DBQajB2KzoxCmYPOr
+ 2FY1AQDKnb39pHhwpHHxpxegdFxTklrs1/r6beM2rGG1LKzmD844BGofwhISCisGAQQBl1UB
+ BQEBB0DfSboch+/2+T5yAFQ+qy+MzijA8boguIusSenVZ0fXVAMBCAfCeAQYFgoAIBYhBDlJ
+ YSxLWKk/Pc10iKEUIGiReLkHBQJqH8ISAhsMAAoJEKEUIGiReLkH7n4BALWmGwDM6Xe/+oxr
+ kuADaEb8Vg1XOL1Ao/7u1MhLBW1sAQDApRJCoYxxfnSa1tR4VQlHvTOFaF2r9oMaXq28iHca DQ==
+Subject: Re: [REGRESSION] ath11k: WCN6855 hw2.1 fails MHI power-up (-110) with
+ linux-firmware 20261224 on ThinkPad P14s Gen 4
+In-Reply-To: <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
 
-Thanks for testing this. Keeping the WiFi firmware unchanged covers the 
-part I had not isolated in my report, where the package downgrade moved 
-both.
+--------------YXa0kp0jpB0xtLvr6l0omhtW
+Content-Type: multipart/mixed; boundary="------------LuhZNF7CLIreaeXXFN6h6jCn"
 
-On the power cycle: boot 2 in my report was a full power-off with BT 
-firmware 20261126113256 still installed. The first initialisation failed 
-there too (-110), and the controller only came up after a USB reset. So 
-on my board a power cycle alone did not avoid the timeout.
+--------------LuhZNF7CLIreaeXXFN6h6jCn
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-Since going back to the 20261124 MediaTek package I have had four boots 
-on the same kernel (7.3.11-arch1-2) with BT firmware 20261016233221. All 
-four initialised at the first attempt, with no WMT timeout.
+SGksDQoNCkknbSBzZWVpbmcgdGhlIHNhbWUgZmFpbHVyZSBvbiBhIFRoaW5rUGFkIFAxNHMg
+R2VuIDIgKDIxQTFTMEZRMDAsIEJJT1MgUjFNRVQ2MlcgMS4zMikuIE1pbmUgaXMgaHcyLjAs
+IG5vdCBodzIuMS4NCg0KV2ktRmkgaXMgYSBRQ05GQTc2NSBbMTdjYjoxMTAzXSwgc3Vic3lz
+dGVtIFsxN2FhOmUwYmVdLCB1c2luZyBhdGgxMWtfcGNpLiBLZXJuZWwgaXMgNy40LjAuDQoN
+CldpdGggbGludXgtZmlybXdhcmUgMjAyNjEyMjQgdGhlIHByb2JlIGZhaWxzIHdpdGggbWhp
+IC0xMTAgYWJvdXQgMjAgc2Vjb25kcyBhZnRlciBwb3dlci1vbiwgb24gZXZlcnkgY29sZCBi
+b290LiBUaGUgZGVjb21wcmVzc2VkIGF0aDExay9XQ042ODU1L2h3Mi4wL2Ftc3MuYmluIGlz
+Og0KMzU1N2E3ZGQ4YmM4MDBkZDg0NGYwNmQ3YjI0ZTMxYzA5MWQ5ZDdlYTBlM2JiOTYxNjFh
+ZGYwODYyYTc1NWRlMw0KDQpJIHJlcGxhY2VkIG9ubHkgdGhhdCBmaWxlIHdpdGggdGhlIDIw
+MjYxMTI0IG9uZSAoMy42NTEwLjQxLCBzaGEyNTYNCmUxMmIyM2RkYzRiOGQyZDJhMTBhNjUx
+YTVkNmZkY2QwMGY2MGZjYWU4ODRkMmNmNWRhZDE3NjI3MjExZmNkZmQpLiBFdmVyeXRoaW5n
+IGVsc2Ugc3RheWVkIG9uIDIwMjYxMjI0IGFuZCBrZXJuZWwgNy40LjAuIFdpLUZpIGNvbWVz
+IHVwIHdpdGggaXQuIFRoZSBsb2cgc2hvd3M6DQoNCiAgIHdjbjY4NTUgaHcyLjANCiAgIGNo
+aXBfaWQgMHgyIGNoaXBfZmFtaWx5IDB4YiBib2FyZF9pZCAweGZmIHNvY19pZCAweDQwMGMw
+MjAwDQogICBmd19idWlsZF9pZCBXTEFOLkhTUC4xLjEtMDMxMjUtUUNBSFNQU1dQTF9WMV9W
+Ml9TSUxJQ09OWl9MSVRFLTMuNjUxMC40MQ0KDQpUaGUgY2hpcF9pZCBhbmQgc29jX2lkIGRp
+ZmZlciBmcm9tIHRoZSAweDEyIC8gMHg0MDBjMTIxMSBpbiB0aGUgb3JpZ2luYWwgcmVwb3J0
+LCBzbyB0aGlzIG1heSBiZSBhIGRpZmZlcmVudCBjaGlwIHZhcmlhbnQgaGl0dGluZyB0aGUg
+c2FtZSBmaWxlLg0KDQpJIGNhbiB0ZXN0IGEgY2FuZGlkYXRlIGZpcm13YXJlIGlmIHRoYXQg
+aGVscHMuDQoNCkJlbg0KDQo=
+--------------LuhZNF7CLIreaeXXFN6h6jCn
+Content-Type: application/pgp-keys; name="OpenPGP_0xA11420689178B907.asc"
+Content-Disposition: attachment; filename="OpenPGP_0xA11420689178B907.asc"
+Content-Description: OpenPGP public key
+Content-Transfer-Encoding: quoted-printable
 
-Chris, Sean: is there any debug output or test build that would help you 
-here? I can test on this board.
+-----BEGIN PGP PUBLIC KEY BLOCK-----
 
-Regards,
-Felipe Bustillo
+xjMEah/CEhYJKwYBBAHaRw8BAQdA31wZ9RGep/hLVRCtqWSSNj+7/28AAxQJV1Dp
+5qWiRcHNNEJlbiB2YW4gTGVldXdlbiAodGhlLXBlbndpbmcpIDx0aGVwZW53aW5n
+QGdtYWlsLmNvbT7CkAQTFgoAOBYhBDlJYSxLWKk/Pc10iKEUIGiReLkHBQJq4uZk
+AhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEKEUIGiReLkHKkcBAL+6nE5O
+OUmOD8h/7zUx9X1DBQajB2KzoxCmYPOr2FY1AQDKnb39pHhwpHHxpxegdFxTklrs
+1/r6beM2rGG1LKzmD844BGofwhISCisGAQQBl1UBBQEBB0DfSboch+/2+T5yAFQ+
+qy+MzijA8boguIusSenVZ0fXVAMBCAfCeAQYFgoAIBYhBDlJYSxLWKk/Pc10iKEU
+IGiReLkHBQJqH8ISAhsMAAoJEKEUIGiReLkH7n4BALWmGwDM6Xe/+oxrkuADaEb8
+Vg1XOL1Ao/7u1MhLBW1sAQDApRJCoYxxfnSa1tR4VQlHvTOFaF2r9oMaXq28iHca
+DQ=3D=3D
+=3DjWga
+-----END PGP PUBLIC KEY BLOCK-----
 
+--------------LuhZNF7CLIreaeXXFN6h6jCn--
 
-On 12/28/26 5:03 PM, Dennis Soong wrote:
-> Hi Felipe and all,
->
-> I'm following up on this report:
-> https://lore.kernel.org/r/DU5PR02MB10474BABE37E0F77974BEAB42D924A@DU5PR02MB10474.eurprd02.prod.outlook.com
->
-> I saw the same WMT timeout on a Framework Laptop 13 Pro with a different
-> MT7925 USB ID. After two warm reboots the controller was still missing.
-> It came back after I switched only the Bluetooth firmware to the older
-> build and shut the laptop down fully before powering it on again.
->
->    Framework Laptop 13 Pro (AMD Ryzen AI 300), BIOS 04.02
->    MediaTek MT7925 (RZ717), USB 0e8d:0717, PCI 14c3:0717
->    CachyOS, 7.4.0-6-cachyos throughout, BlueZ 5.88-1.1
->
-> The first failing boot showed:
->
->    Bluetooth: hci0: BT HW ver: 0x7925, SW ver: 0x0000, Build Time: 20261126113256
->    Bluetooth: hci0: Execution of wmt command timed out
->    Bluetooth: hci0: Failed to send wmt func ctrl (-110)
->    Bluetooth: hci0: Failed to read uhw reg(-110)
->
-> Cycling the USB port and unbinding/rebinding the xHCI controller did
-> not recover the device. On subsequent warm boots, USB enumeration
-> failed before btusb could load the firmware:
->
->    usb 3-5: device descriptor read/64, error -110
->    usb 3-5: device not accepting address 5, error -62
->    usb usb3-port5: unable to enumerate USB device
->
-> I verified that the decompressed Bluetooth firmware is identical in
-> linux-firmware-mediatek 1:20261224-2 and 1:20261224-3. I left -3
-> installed and put only BT_RAM_CODE_MT7925_1_1_hdr.bin from
-> 1:20261124-1 under /lib/firmware/updates/7.4.0-6-cachyos/mediatek/mt7925/.
-> The Wi-Fi firmware was unchanged for this test.
->
-> After the full shutdown and power-on, the kernel reported:
->
->    Bluetooth: hci0: BT HW ver: 0x7925, SW ver: 0x0000, Build Time: 20261016233221
->    Bluetooth: hci0: Device setup in 1660005 usecs
->
-> bluetoothctl showed Powered: yes. I haven't tested a full shutdown
-> with the newer build still in place, so I can't separate the effect
-> of the power cycle from that of the firmware change on this machine.
->
-> Thanks!
-> Dennis Soong
+--------------YXa0kp0jpB0xtLvr6l0omhtW--
+
+--------------TA6Y7ET0dhRYixpMhTtXiVma
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wnsEABYIACMWIQQ5SWEsS1ipPz3NdIihFCBokXi5BwUCazSqRgUDAAAAAAAKCRChFCBokXi5B3/z
+AP9RKYZIRAa9CZC4fmDPD+tFZ4YiEMMCWxLRVaw4Ze7JJQEA8FaXHaFZirodJ10BTjiqh3ILV/27
+xidhWZgXZz4SbAw=
+=soZf
+-----END PGP SIGNATURE-----
+
+--------------TA6Y7ET0dhRYixpMhTtXiVma--
