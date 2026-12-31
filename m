@@ -2,116 +2,116 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24EE6606A31F
-	for <linux-firmware@archiver.kernel.org>; Thu, 31 Dec 2026 13:16:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6506606A31F
+	for <linux-firmware@archiver.kernel.org>; Thu, 31 Dec 2026 13:20:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aABnksa4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fxxrnhb+
 Received: by smtp.kernel.org (Postfix)
-	id 169DE1F000DB; Thu, 31 Dec 2026 13:16:59 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+	id 9806A1F000DC; Thu, 31 Dec 2026 13:20:36 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
 ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
-	t=1798723019;
-	b=tUr4CClDB8aEM/86vipC3h94MZz4bOgeKeG5DxG1KHlcu8UfiEDQI4eYw5SYtNtb6cqo
-	 kqM/o+7e5GoQ8g56VIwcskM29rOj2/TELLQR1Wo1UYI63KHY9HtrGU4Lp5QC4cKBEgq0J
-	 IrTKlbdXAHK7hSegZ73Ep+XqtaXjEjKq2XSX3Hdn6t4s2kh8bK6ncf6P4rRd2ptmGVLYm
-	 fBV8KsjlFTJcLSUzl/ha8i7/KndXEDlxUy9/cRXkDZOrDV4Mw+L+UzSAjAomctcNsTb4H
-	 I7hs8shm2a62nKUgHPvVnSocayi4KLGNeKpUneYBBSjyL9SbigM0VSLNN5G1aRXCQ1A==
+	t=1798723236;
+	b=k8Q4Rs95nMg3vFC9z116YCUU/V5rViEIhIThIEln5aZ5TCwj6OFrYeddOctS9BZlDOXq
+	 et+EpnggMQbannHWU50vRXUuqdcQ05Vrb2eusk/l5r2MvUyPbSl7ZiAdpRkaQsBSr0D6J
+	 z7Ryam1vJBLUqyBYnuU69ud+Y6407Fakrd7XpMgp1WKEMoOf+SSnG7r4D4Wc8zRP8JYz7
+	 LkeyD0sREt1G1Vv6VQ7kfyK9tAyrMbgjQzSHyuwaeCjo1bjF998KNwDMm/DiSkeGZecFo
+	 I1EViFQFhuYuf0d1azPCdzDiMHqDsnOKWNpX1REB/sYAGnmWILTqxBbXx3sxoyr38YA==
 ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798723019;
+	c=relaxed/relaxed; t=1798723236;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=nAxhu1QcDTqOKqGLil6D09DzQPC1/FhRYAcABeYTd8I=;
-	b=d/B4zdzVnn/ZSpWJqKoNTUqlHKWta8x6aihsyZ8AqLk+JFabffI4K2PXn0zNAmctcK1g
-	 vwT09C0dUxUvrNapbIEU/U0/cDyw+ENGzA1Mxyg+ymeNczbdQku50zlqdtM27906taG12
-	 kNff6WwfSqs8bpW7hpJBZFQQy/lfCllCSZN9c/sCce38aEu2z3UcJbFCmgn5nChXeBq0q
-	 peNQEhxlOyn4gemejEfO8kR8bdsFbVW9pvD7zDDESBE4M4fQgyHsqwuUNeTjOJ3Qr/Eh/
-	 RmcsNqFG9YWgfjyLm96MqH4ViaehrCA6VmnGjtaoaS5wVo4uD5Jkc8eHBYldvH9uZyw==
+	bh=YGRDcBVDj/IZ/WoIm2xcM3Jo4bmBOMld8pmhigTfvng=;
+	b=muZQyuax8QwD2n/Hwdp3FOIft1Wifj4a2XUdo6uyfPiwXlQO4MbMNDhJC0xTV6w3/JDK
+	 AV2/X/W8YjCqkt514RpTBr22qv5TQal3Ibk82BG7a1ghPgwCQoLdCAGfYl/3JvI10l26N
+	 MjRb4o4bOF5LPXgqHIfo9y5psmaj8lVBc2oyFFID6IU4FsD2RQwEQ7XdzX8WjffuiKS2q
+	 7azRlFieWChvnbtFMnapLGYUCvEnIjKtxcrzYMX94WPt3XBVp281qe4aqTN/q4sKNNTl3
+	 3t+dUso5QKj75ujsxV5MhHSVgD+ohTHG8NtX7k2K0r0bHw3o0qMYOvyrWXb0/J9yM/g==
 ARC-Authentication-Results: i=2; smtp.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aABnksa4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fxxrnhb+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 68FCD1F000DA
-	for <linux-firmware@kernel.org>; Thu, 31 Dec 2026 13:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 68FCD1F000DA
+	by smtp.kernel.org (Postfix) with ESMTPS id D73DC1F000DA
+	for <linux-firmware@kernel.org>; Thu, 31 Dec 2026 13:20:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org D73DC1F000DA
 Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aABnksa4
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c5c110dab9so7071328e87.0
-        for <linux-firmware@kernel.org>; Thu, 31 Dec 2026 05:16:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798723017; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fxxrnhb+
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c5d07c20a7so4719960e87.1
+        for <linux-firmware@kernel.org>; Thu, 31 Dec 2026 05:20:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798723234; cv=none;
         d=google.com; s=arc-20260327;
-        b=avXIJvpx61erpDOnhu9Ra7iGN1zdsukF5pTZwJVvukbO/LKmAh4LooiwPwlzT0cpDU
-         pXDq6aGi9oVSR/W4Tzoe8H2VALJCGPjLgsThyv6xLB9EkYq7rxM0hang6AJXTcVZi45n
-         nqFZIwXjcxjZWOkZGj6xaA3kM162JIoXQSHICU7X6NmqTcznEBGbxcYDdl4HZPfT8FPg
-         xwegWi84/DN07SVOal6RjBjaRX3H58vNEPzJUb5DbSiawXPPmx+Z3aXWWNRLlKr810th
-         BlkeHfcjhZZ7XyOqBJp3TKICo7Rl21t45fVCAv8Qu/yjLc0TvWNB8So74rvqtqjEZe2w
-         JxdA==
+        b=Jya1IGny2Kf+OqrIzuU2FMtPUKJDqJ3aYTO3zVfFi1IxSf7P2jguTp1G33bFOanFTh
+         WIt0I+ED6PFH98imTVBLeaQRfgYEM534SvQ8Y5De+I7RJURH0HPo9gy6ruKn9yBznvhY
+         85AUMjA1L70USNBxudPC8Vy0Dt4NaS8cguVxuU+hzFz1JRL/4EwkDzjYyUHDwgCuJO7V
+         oyWvOnhw24XkBRSXxDT/sBGzdOTObQh5GA4WBeYyvsuCcN1f6f2n2w4uzDvw09wWUiMA
+         mU8swfYK07jgSWmHJ+TyeuAa60hHDt2bqe2KPHiSZTbT32JLvZd3vupQmn0kNfkgD9kB
+         P7kQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=nAxhu1QcDTqOKqGLil6D09DzQPC1/FhRYAcABeYTd8I=;
+        bh=YGRDcBVDj/IZ/WoIm2xcM3Jo4bmBOMld8pmhigTfvng=;
         fh=24trhHvk9lbq+uGF4jN5LKHZqCRR86nVTCqSEBEwNV8=;
-        b=UUtYTPNtL47naV7tXNUJfXptbNooORv74RiKqvmWuLwtwA1LZkVMphZryYFX4yuyT9
-         Q7I0S/wJfkN3cdpTNzHBK6Su1MxT7ys0oDy9URKAp/Q6yrTIgcjYQU/i9q80nWsZssuN
-         sFEQOxrGF+Rnt5W0pJENfIWAikA4GJveI64GJKfz0pliXiCwDCfWELCP+oMyClyV5pYu
-         3zL9E7uJS3bGNegKtsdLuMZsc5Wxx0TM4y1EQQAcqzEu5zOOHiZNScxT/nubdHk9O1cG
-         i9tORA6/aZ52AIyDiLrBWKj+DmhH9C5ln4kvq1Lcvxo+Ek5dKF5esLEjW/agEkg365n0
-         ntIw==;
+        b=qQ36PXudGKBQ89W28c02wOnxyLfcZSOMQMrtsfgq+WPCbho9idG7o9u2OwOEYlC0Wi
+         lkhg1laKVvIwZk6pl57bGkttTCjJd0PrynBqtpvAoU6hxJzbz+m4HciqfTmveNgUuTHi
+         Zv4f/LTJBOdbQmN2p7HMuFs44BDzYN/P+H1B2NHQo0GrwUAXPqmmBtRfnB6E5WOIGLww
+         lrkt6MERRC9QARvhwKm1RZFaQsk1RZr8O433JWjodJNnISBCjkdbGjKwt9j8kVrOKybu
+         g1eC5jkP8O1QLK79AzMT6ZRCEZ5NGgCTBoGYK10pKlgGtOTtDwzDDlDCQTkdoNMCaxWp
+         FXiw==;
         darn=kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798723017; x=1799327817; darn=kernel.org;
+        d=gmail.com; s=20260707; t=1798723234; x=1799328034; darn=kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nAxhu1QcDTqOKqGLil6D09DzQPC1/FhRYAcABeYTd8I=;
-        b=aABnksa413sh48C5WapRX9AWaiBAE2YBJ308sOBcgHKdNOWEomODn74eSOeL48hhhv
-         mnLTUT0m5YdY0IPXDfVvGEffw1wmTg+hZqUQN77ml5uiCo6muam5gxSxj2PbiFwhnUs9
-         gsDh5WG+Io0DGwwRCFZ8FO4i/7dOMrqXBFKmztiKLNLwjcoC3U8rkkR1uIPmjLVf8/mq
-         iq6XooaSmFUWSvWU9Dd9p5LwcI7Li8WmtMEfJjbDGrNtsZC/Uilg/ZFjzWZvBA3G6GUh
-         JlGLBPRbyxtccr30GrlwBpQa68PdVVx+/B+WHQ2AU5SuKZLoFMWp2vsNNksoY8kfMXLu
-         Soxw==
+        bh=YGRDcBVDj/IZ/WoIm2xcM3Jo4bmBOMld8pmhigTfvng=;
+        b=Fxxrnhb+3yjB0oBhgci459MWc3q5TjMVeRgPmny2psLjvhUjyMtf5CnkZEy96ymTTV
+         qaRCj8+oZgP2VWEM0Bani+um6WsWzETWbH58sxoXXVEsQ9VabvMqwKKVEC9zzIoBGbgM
+         j7WPVIvd0SJxnFHOck4yp7ta+A4/9ClnEbsEI7059Hxr0UgzkDIltfY257FJkXgZSKWx
+         h9M0fKP1Cl/O1DsbDwEnYED+TQ2cHs3MxAgCrzkC5Wn1LHSJ8+rnHbZQU2IWnlKNOLVM
+         cKCRoFy8ofjSnlpN1P6FstB0tmSrzk6kqUkHnkZVvqtpuDx6XE7r05gcg6A+1APtyehs
+         EHxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798723017; x=1799327817;
+        d=1e100.net; s=20260707; t=1798723234; x=1799328034;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=nAxhu1QcDTqOKqGLil6D09DzQPC1/FhRYAcABeYTd8I=;
-        b=ved0o5lzXlCy0hjnZapn9UC3Z3MKlm70n4IJAAQYCoKI4yFUJYjMh44YzT4oHAZ6at
-         CZtlr9QaU2GCihDcWI0lKG/EOTp3ZWzEW+4mXJAvz8PJmZp37j1gviLtPuB2MItX/yQH
-         XIrYgaaub5YtFZ1AfBcBUUl4RYUqFE/nPZtOXmoJA0VGvW5dpltSZCoZhEHWzLz9ykc+
-         g/PCcuZX9kuU/4f4vxOwGvtuu4r2RyobL/0kx5FsT1pqM23xKvQdkk/JeCVHPDrH/2bT
-         yYPE/dIBw/E70BAsjeLezJJoyNMRFaHzYkb6Exoyk6p+nWGxZAH0loDhaIrNByYkDQGT
-         dvZw==
-X-Gm-Message-State: AB4q+uEzSDwqCo2GsdJXJnV983RsGI2uGApWHJC0FyBghCjT3xAS6x5U
-	97Cw9Xthg4Eg3+OoDeQ1Q6ZznG7bRPQxXQdWqRKHTm4W1mDtSq5glDRAJBWytklH6y24v8OzY2U
-	5awHRff5EXhsatqi3sqFWhk0ehFzWJ2h4ORN0
-X-Gm-Gg: AZFdTZeS6Iov0DQBx2reIjXFODX7Jcp1/T2keAxLM/tEJZ8aaMe+TVHkaBjgHwTMDtw
-	Na2iGPdgIK5EYvZi2I2PcF0bnBsVxVfzbmvshBBnpJF5rIGJlkLI/839Rg4xXCYjPjMoTg6bLpV
-	Hl09SirB2Y2610cOi0jnx7rnJVK4yktDDC/0nFMTfSsEvxF0ocxx+o2z+MbuhZWutlUSQkQF6yx
-	TfuV7JMWCBdZB/+JQ+waSpUwhgZRDO+c4Oyj/qPdxCSE5uCbcGHPpaYZo+8xQnlF+eUVVY76hhi
-	M1ravCI+hfevF3HneHnUKuss+xBWsnv8oXdzIJJDY4+17+K2v1XqnkwE9d+pC7mjQX2y2LDnwwo
-	ZTuvd7pGLGfyeHqXAIVeAY4BMn3AWnqD2rm1+0BjtYh4rZx6FsBdvxQg9/EYvaJAJmoVAdeCIkw
-	hFdgYdWqn2KtggILvnApQtEcEnu1bei3iI/mA8T8678eRrM5Az+/NWdyzaDkTf4T1VoHmE1g==
-X-Received: by 2002:a05:6512:1292:b0:5c5:8110:fd07 with SMTP id
- 2adb3069b0e04-5c5a3f1b277mr6255915e87.67.1798723016304; Thu, 31 Dec 2026
- 05:16:56 -0800 (PST)
+        bh=YGRDcBVDj/IZ/WoIm2xcM3Jo4bmBOMld8pmhigTfvng=;
+        b=NZjnVvOybvozRRU62NvP3bCHJZsJ55OnJdft3S46gfNr92b1sGoz1e3p/MTzqjp+x1
+         anJE158g6KSGWvIAqzIBN11f8ykAflS4kw12okTS7HNHoAFKNyy4nORZ3khZ6guW2O/U
+         fSZjVVjTynDIZKtfEyq47lZJocufpkq27mZ43iGnTFJ+M+SDet/jN65g5SPbcFvE7tzS
+         Zg182GlF5KeGhRj2kcewxunH7IUeaRGLFjARyVCNsSU+7PNUnvbcGVvASOT8+j019x6O
+         niZafl1q//EUVm9xCIXht8+Lsugt/FT0TXQjvG0q8ykI5w4KOInj7aaPACk1sjInCcWU
+         C9AA==
+X-Gm-Message-State: AB4q+uHu5YPQ/Kt8TGDEUHqV2rCgLMy3EaIkvjdoFy6FLFYS91nAVBtZ
+	XJwaltvNKBFY8f5cADDdQkR1o7PTOO/LT9s984DoJUFDMYQwOVsJe8Ydh5OcHoOS/NCTLGiR3XM
+	wy0IcbaMxYOWjwHaJdOl5pmGSm8zLhEwz2xS/Imc=
+X-Gm-Gg: AZFdTZeJAxx/VtcXcJmxiDWRxslrR60MOi1+eMaKPrK9W4GmWgschHeKkyiI7J/wftG
+	rfSFwz/FfJB/yfVd1IHBwfqqx+6l4S11huiqjay8V2gJZofKzJMJaSQReMPm4oa/P1ruzxDDOhL
+	+aTaDEZObvMHj0lC/LkGsexiGrSMZGaJ88t8IUrxUYz1/r/C9EFLydOgJueH/OK615NWLytKfAF
+	0nw+pqtTaWMPlIUii17vF0CIbBZ3QRYdxIhnzxkG8Uyvcoy1EVJIVagkhjGBh5eqsXZVDV47M4G
+	pHTkVuZzQ9tM1ZgUCmg8TWAL/fWOxZ28HcdQqqauZrEpQrYzx5J/iJD1e1TLjKaAKUTas7Onu8x
+	45ykoJ/f/J72IsXI5+MDb6nHtNVJ8At+VrvKKji0PBRaZmmQYCQtlrBGZpX8bycxLDht7jni/me
+	bJOR8EQt2ggIbL9E8gJCdzI9IZ4hXPJ/ih+dJWA2bSL97qEMbS
+X-Received: by 2002:a05:6512:1192:b0:5c5:8b09:7db2 with SMTP id
+ 2adb3069b0e04-5c5a3d02025mr6209228e87.11.1798723233705; Thu, 31 Dec 2026
+ 05:20:33 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: =?UTF-8?B?UGF0cmlrIEhyxb5pxI0=?= <patrik.hrzic.sk@gmail.com>
-Date: Thu, 31 Dec 2026 14:16:45 +0100
-X-Gm-Features: Aa3M54qXsHKBZalm_wpi22UDFzCUSlRkmHJkU4vy-4qfZOyPEXvd873iDBtsSP0
-Message-ID: <CAGJg5Vd-5gaij5v+H5TpXmRg3YxB35LLCPnxyT6=AJfdi0cYvw@mail.gmail.com>
+Date: Thu, 31 Dec 2026 14:20:21 +0100
+X-Gm-Features: Aa3M54pWh4lpl4Y6ZAHm79uSRUuMHq2rmN36Utd8waktTgUVczWt_SLECSOumA4
+Message-ID: <CAGJg5VdEgOC2CuUiBQzYvnV-daUggv7m-QfVLxFR32TFoRWQrg@mail.gmail.com>
 Subject: [REGRESSION] mt7925e: Wi-Fi throughput collapses to ~20 Mbps with
  linux-firmware 20261224 (MT7925 build 20261126113102), fine with 20261124
 To: linux-wireless@vger.kernel.org
 Cc: linux-firmware@kernel.org
-Content-Type: multipart/alternative; boundary="0000000000006fac800663edd645"
+Content-Type: multipart/alternative; boundary="00000000000064f5a60663ede379"
 X-Spam-Status: No, score=1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,SPF_HELO_NONE,SPF_PASS
@@ -120,7 +120,7 @@ X-Spam-Level: *
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000006fac800663edd645
+--00000000000064f5a60663ede379
 Content-Type: text/plain; charset="UTF-8"
 
 Hi,
@@ -169,8 +169,8 @@ Measured (same LAN test both times: 20 MB over SSH from a wired host):
   kernel       firmware      LAN down        LAN up     internet up
   7.4.0-6      20261224     23.0 / 22.9 M   50 M       ~41 M
   6.18.69-lts  20261224     11.1 / 10.3 M   38 M       -
-  6.18.69-lts  20261124    189 / 335 M      284 M      108 M
-  7.4.0-6      20261124    265.8 / 349.3 M  324 M      115 M
+  6.18.69-lts  20261124    189 / 335 M      284 M     108 M
+  7.4.0-6      20261124    265.8 / 349.3 M  324 M     115 M
 
 i.e. firmware is the variable; kernel is not (fast on both kernels
 with the old firmware, slow on both with the new one).  Throughput
@@ -202,7 +202,7 @@ sniffer captures, specific firmware builds) if useful.
 Thanks,
 Patrik
 
---0000000000006fac800663edd645
+--00000000000064f5a60663ede379
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -244,16 +244,16 @@ ed host):<br>=C2=A0 kernel =C2=A0 =C2=A0 =C2=A0 firmware =C2=A0 =C2=A0 =C2=
 =A0 50 M =C2=A0 =C2=A0 =C2=A0 ~41 M<br>=C2=A0 6.18.69-lts =C2=A020261224 =
 =C2=A0 =C2=A0 11.1 / 10.3 M =C2=A0 38 M =C2=A0 =C2=A0 =C2=A0 -<br>=C2=A0 6.=
 18.69-lts =C2=A020261124 =C2=A0 =C2=A0189 / 335 M =C2=A0 =C2=A0 =C2=A0284 M=
- =C2=A0 =C2=A0 =C2=A0108 M<br>=C2=A0 7.4.0-6 =C2=A0 =C2=A0 =C2=A020261124 =
-=C2=A0 =C2=A0265.8 / 349.3 M =C2=A0324 M =C2=A0 =C2=A0 =C2=A0115 M<br><br>i=
-.e. firmware is the variable; kernel is not (fast on both kernels<br>with t=
-he old firmware, slow on both with the new one).=C2=A0 Throughput<br>drops =
-by an order of magnitude, with no error counters, and in the<br>&quot;bad&q=
-uot; case upload is ~2x download (asymmetric), which hints at the<br>firmwa=
-re&#39;s TX aggregation/BA/block-ack handling or rate control.<br><br>Ruled=
- out:<br>=C2=A0 - WAN/ONT/ISP: LAN-only transfer (no uplink) equally slow<b=
-r>=C2=A0 - kernel: see matrix above (7.4.0-6 and 6.18.69 behave the same)<b=
-r>=C2=A0 - signal/PHY: link rate is 80 MHz HE-MCS 10/11 even when slow;<br>=
+=C2=A0 =C2=A0 =C2=A0108 M<br>=C2=A0 7.4.0-6 =C2=A0 =C2=A0 =C2=A020261124 =
+=C2=A0 =C2=A0265.8 / 349.3 M =C2=A0324 M=C2=A0 =C2=A0 =C2=A0115 M<br><br>i.=
+e. firmware is the variable; kernel is not (fast on both kernels<br>with th=
+e old firmware, slow on both with the new one).=C2=A0 Throughput<br>drops b=
+y an order of magnitude, with no error counters, and in the<br>&quot;bad&qu=
+ot; case upload is ~2x download (asymmetric), which hints at the<br>firmwar=
+e&#39;s TX aggregation/BA/block-ack handling or rate control.<br><br>Ruled =
+out:<br>=C2=A0 - WAN/ONT/ISP: LAN-only transfer (no uplink) equally slow<br=
+>=C2=A0 - kernel: see matrix above (7.4.0-6 and 6.18.69 behave the same)<br=
+>=C2=A0 - signal/PHY: link rate is 80 MHz HE-MCS 10/11 even when slow;<br>=
 =C2=A0 =C2=A0 rx rate got even better (-40 dBm, 1080 Mbps) on the LTS kerne=
 l<br>=C2=A0 =C2=A0 while throughput stayed ~10 Mbps<br>=C2=A0 - CPU/softirq=
 : max 6% on busiest core during transfer<br>=C2=A0 - AP config: bridge mode=
@@ -269,4 +269,4 @@ uld be appreciated.<br>Happy to run more tests (different AP, 160 MHz, 2.4 =
 GHz, hostapd,<br>sniffer captures, specific firmware builds) if useful.<br>=
 <br>Thanks,<br>Patrik</div>
 
---0000000000006fac800663edd645--
+--00000000000064f5a60663ede379--
