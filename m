@@ -2,281 +2,271 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18745606A31F
-	for <linux-firmware@archiver.kernel.org>; Thu, 31 Dec 2026 05:16:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B11606A31F
+	for <linux-firmware@archiver.kernel.org>; Thu, 31 Dec 2026 13:13:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JNumwtjo
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8jDBB4x
 Received: by smtp.kernel.org (Postfix)
-	id 131D31F000DB; Thu, 31 Dec 2026 05:16:32 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798694192;
-	b=xK6mPkLnMi3Z6XaSA2BzGPftrylF3nlO0L7NZFVMWOD18QxOTP5WC71tskVdT5O2DsPL
-	 rLGjUP51CVNtOynVMmBCXYM6TjH/2do99KmOqNSux2Tt3SSdkna8ZxxLs1PDXFuhtw31C
-	 5/L+L7Iq+WVrCrMkGnSofbHU2fV04lS1RTCpqqJjuGsI8SIwWDy0AolpYt9DGlRD3TrF7
-	 xy9GeaDnKohXdHxKaewkrCRVgGu+eX23wNvOMh2dt8eZqoi9g/5czp4WQhdKmrQpCDaoD
-	 WhEGCqVWLMt0TePvvqtJrgU0cJ5VSL1cQNtTXAzIjopGAm4dUxBkbHUktrbZOb0O/LQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798694192;
+	id AE68D1F000DC; Thu, 31 Dec 2026 13:13:01 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
+	t=1798722781;
+	b=sSSVubx5/LeLSf/4E8O5Nv1jWfMEjSS+5gKQCISiFQPtRCgoxnZVB4ld/8YF5Ud5LdWm
+	 WKCIQy8R6/Him3rWsydZnK1b52qcO5hNi6WMDE1o0/NekIaQJGkx4L4Hi4RkAiUtj5WrL
+	 3j378yULm3KHb9FzBkc9rVU0FQJIsFigyFj1y9vTpgk/VCiRkKmaQzYLNlr4bokx4WgKl
+	 ZDMo7li7/j5mLLsJvHelbTPNxoD99nhStYpdOPJ36bIJSLEaYvCuwC1z/Oy4wbY08WSMf
+	 G7wmI9ROD8Tln4223Yls0EdFSDiXFV0J//LrUZh6GGI1AnJ8+hAKNy8ZBlQq/LYkQjQ==
+ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798722781;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Eb8IzHcZEVTvyUni1uU26wtSF+6kuF6VQnpQc5mTC/E=;
-	b=pyD9YcVJiEAsW5sztl4KTwkcHdyF6GuG+Ur1lYC80F0qB4cl6ryNSVBvLPo13/vFVhGI
-	 PrSLg6IzIWwzPLTyONchroiXWlZd1MwNRQWgMONGDkBi22AVGkwM7oLqKXmD1eb1eK/lH
-	 zRZ42i9z4B9ETswVEDuauR4H1MN5jfcH8/Og/jL4/EutGAYoePR+fKM8mKJvoPNbvMB/r
-	 bZJuwslbEfD95nWv80nIuieFPJfWiwEolPzAJtzw9LDTHCYg32F3rRkCXXAnzXNV1MZhF
-	 4lSaoxofpliw2al92z6BsQCpw28EMRSoW/aEjjapge6PxXCmeI/vRr9pBC2peci4IeA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=e1E96e9mrXJO9H01GF5YD6SfrriI/ujRIo/wjQr0sVw=;
+	b=BGdlUGFZdYUJvLKBNBAXrATFe0snBp1GtR5NMZ0+RwMuyVW5JTt6ChGRGVXigUKH1v/h
+	 hqHt0rbS2bhAsI7Mmj7LQc6IqWL6mg3t1/IBi6D/HMker9Q3PYID9+Duk0Zwc8YvGJORu
+	 IIDFy7uLdhoRZQzKNOWho9dEOXPiPrlIg7HuoiBI33Kx3/pXHAcikq21v9+ZFZtH4S87/
+	 Vu2KSDjKa0M8TivdvOeYSXrheslxt6T2HeibdaroIUny3T4+V/IsTE60wxcEpr8b9FPEN
+	 UTAgM/KUpiqaAIdsTEDR/9nF/0sWfrufJP+Z/iuTV4+sfyqm+Mfu07lK9Xp6VfVGsjQ==
+ARC-Authentication-Results: i=2; smtp.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JNumwtjo;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8jDBB4x;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7608F1F000DA
-	for <linux-firmware@kernel.org>; Thu, 31 Dec 2026 05:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 7608F1F000DA
+	by smtp.kernel.org (Postfix) with ESMTPS id 0FB5B1F000DA
+	for <linux-firmware@kernel.org>; Thu, 31 Dec 2026 13:13:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 0FB5B1F000DA
 Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JNumwtjo
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38aa699ce1cso13234161eec.1
-        for <linux-firmware@kernel.org>; Wed, 30 Dec 2026 21:16:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8jDBB4x
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c568ad69ddso5956105e87.3
+        for <linux-firmware@kernel.org>; Thu, 31 Dec 2026 05:13:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798722779; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MZTTFo7QJpvbanC06iH5ZAIJJec5r9Vz8hc8MZ1qykYQDtAZcM9nimmO9cN/YWVxgm
+         bG7Lr348m5Rs321HvOWrreJavw2SK9lhcyZMA8HlxwWS9m0KnU3mxdFJlf9izhD9Lb2R
+         ueB5lPXQsByMIW+h+JyczIBRZxLZyI3IS9u+Ul3AW4Z2WoIqAJT1/BNH0dqHXMBuGDzP
+         rrUXKNKcp92tRvYmoXnOp8JmfFqybu4614AWhNso+6XJslDo/nWf8KrTOApZM1bOmkRc
+         EdY5hPW90WpQtiZog2FmyCpaDHnpfiyxT31iQ3HQbm9yap6FnBBMxl5yQRlebzmqk8/1
+         BZQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=e1E96e9mrXJO9H01GF5YD6SfrriI/ujRIo/wjQr0sVw=;
+        fh=24trhHvk9lbq+uGF4jN5LKHZqCRR86nVTCqSEBEwNV8=;
+        b=ewhFccuh20p5BQ/oHa6wDN+acT1grOKaedSEU2CVGBR+AlTLEzZQQUbuN07s+qqGxb
+         /iic5ZMz1E+EiY7R1qj+cF0jdDuW2NXYPB2dnXmEk/nynpS38uWGNpB8FUOSmf1J1Pqo
+         fFNtKuIgEMxc19zqWw4UkXtoWt3XkzQ16l0pVi2K/m2mmE6/XpO6my6mr/46JBFFC9Pu
+         wgfnNgpptG4IVfYTCIwj0+FvcuRK4Dqvc4To/aZGGeq3CYg1ie4bvOxtl5c57Buq1bM0
+         rByh/XQbusAOxKY6ztqal2TbD1JBQaLXVl1jwM38kiSMqY2UeRabpPbqOkJBlJ1sWJR1
+         IXDA==;
+        darn=kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798694190; x=1799298990; darn=kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Eb8IzHcZEVTvyUni1uU26wtSF+6kuF6VQnpQc5mTC/E=;
-        b=JNumwtjoeabQoTKvN+IQnv4v7eb2f43t6R5qp8MrP5tYvafhevrWmSMJbfH52ljjv6
-         tBO7BomndBHXUJKrsKPYPJLJIFwr9GnRMhfrxsFtXVqfeOjRM8CFnhVoIqSF2LfnTB5x
-         VS9AjVzTT9jEgdqfRg60dKbKBrpDnFz/GwjvcBwJaPyviNWnn+FcTfOZ6DTsMWLEMCQZ
-         a48Y/e8LTeS1hcuZblTQMK7hme937O56zBbKQhehFIu777ZsHPx4x7uSqCUSEgQ/fyEF
-         rAldsIxhZsHOPA6jbkG6nBY8Xgg1uYlozFLrpBi3gaB3Ktf62Mhmak11hW43UKGEn0cO
-         hSbg==
+        d=gmail.com; s=20260707; t=1798722779; x=1799327579; darn=kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e1E96e9mrXJO9H01GF5YD6SfrriI/ujRIo/wjQr0sVw=;
+        b=S8jDBB4xvqzaU3ncSEQnhRfebNJDQ5iuOIin4uChHVktKnSiIGL5fIdhUT/te83fRR
+         DtT3n3CMRjEdqBU9m7EmnuWtu/Ze0Bow3HV6si9QH4GPHWcaFxZli4QMEKhicNldfyEZ
+         BjyrNPNm2C7R0KIEjMV+bw6fPkEWc/dveefVzbtZub0C1r/9PgaYurNRI5VBA9/KgkG7
+         9LnCI2w8E/ED/CNAaH1fDk5WLVhUO7Tx6GJnxdPsQ9m51KK4F4b7UiY6xGKzmnR0ZM30
+         ZSxSBGO0JTsVGfp3wEnJC/TZJvDN+J1a45cC8H4AUfTmFNPpDfmx7DJ2fnIRenpkyPvZ
+         UCxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798694190; x=1799298990;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Eb8IzHcZEVTvyUni1uU26wtSF+6kuF6VQnpQc5mTC/E=;
-        b=ekoyv6UA0HhomiiJpnBBZXJzjC62kZaau9/XMUDeZrsN4QX8iCvxbX4feoe/5SzAxK
-         jYSGpyrK13M5mr21oSSlAV3AqB5iOOLrYv0Z5M2Tt4gEYr46mLapT7CK+UnATveKyqoc
-         SwavmZ1AGVFJzS8X7Jj5R4k1rtFEKP5J7tiRTME983AXloaM52t/6HEVyi50zGC5aIRW
-         S1WrPHcMGej89VztlZIZwSK95NeE5FPrIr5kBAwI2qimulEXlIWcGVuW04kZfjOsNhtG
-         VgDjihlrGrxIACO0j+yHQoM+bnUtcBe3Ofo5JJUYtyagCp/6H4h3lOlyMRDxN+EHX5Rx
-         QMEA==
-X-Forwarded-Encrypted: i=1; AL+hErHQVUTVOIG1lDctD66il0D8q+J7Ds8exJia5l+nTOr+8C62thZg2sxnHgBiyFBsjlFVEW9Fqu21pw1+wjD6bQ==@kernel.org
-X-Gm-Message-State: AB4q+uECfWgw9KafOT5HQhfVzP+sJescEVuvqa6mPSUaBEwzl6t+RSEl
-	/FyQjreKq9VuUxWBSvtgHmYXqNkMi/1JaO04IhqQSFeL+J1XlJAAuHrZGaT10TzE
-X-Gm-Gg: AZFdTZeYQJaO5ikct3Nyp20WmUFUcLDq+JAl5OVyHJL2g3WgUj+rbJdIIwmnZFaB6o2
-	+9zf6y2M7Chx3iMUtrnBNiH4GrWIFmnuHsAll0PZj1ZOOXu96nbapsc57FWchH6ofCqEKyPXiFj
-	VZnlBM6IJHaU2t+VBkKLZqAVbw7NQSuyrfGcj4AlfQZPkhECviDDE4gvkcPjmIg5RbT/vo4l1XD
-	/R51I7nwrkD5VYEWiMsz/oFg/yYfGEIemWUh7NsQTywjSwJFLD3Zre/BtW+QVPZtjAbULxNBCrL
-	4YzC0DWBmEtcii4lMqq3H8wZ9kJn9Jb+7xDlIsAI39CIvj8eLwm8CVHZBhKBSXCfxd9w+VK1kms
-	GZYFdwp5gkpQ1BxAMc/bGCn54VpKzweEQN7Txhkj9ire+jJhu0QQN3um3EesJSEe60pxad5NC96
-	9T/X0OjUqvwISqgNrITBYxuf7tmObf/mj4+0Af3xjiQIUeOtGgJs91ZLwk1Bhl+gipFp51wkG9Z
-	Rg3AG58BzU1MxzUopX/fLkkzS/UcJ+71Tm1oPDaKBXDH4Tt4O3tuVbY6F2lCkasCSgZODKZllvz
-	LmWSJtZSfGoleVIum0GE/hOoY59oLsui7YXiOyN7QIUdHlBhTJ9JJxJnVdE=
-X-Received: by 2002:a05:7300:f692:b0:38a:cc6b:bbbe with SMTP id 5a478bee46e88-38b2788a73emr42267162eec.18.1798694190238;
-        Wed, 30 Dec 2026 21:16:30 -0800 (PST)
-Received: from ?IPv6:2601:204:cd80:e00::2994? ([2601:204:cd80:e00::2994])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm104277723c88.1.2026.12.30.21.16.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:16:29 -0800 (PST)
-Message-ID: <84f818178ac38a744dae8fe7a7e48798fb8a939a.camel@gmail.com>
-Subject: Re: [Firmware request] ASUS Zenbook S14 UX5406AA: missing OEM
- Panther Lake ISH firmware
-From: Craig Chessher <cymirk874@gmail.com>
-To: Sergey Kostrukov <sergey@kostrukov.com>, lxldev.contact@gmail.com, 
-	linux-firmware@kernel.org
-Cc: srinivas.pandruvada@linux.intel.com
-Date: Wed, 30 Dec 2026 21:16:28 -0800
-In-Reply-To: <2ea54ab4-8cdd-4cca-9f52-11601be52075@slotpi16m08>
-References: 
-	<CAN0v7AqCZQYZB=oz8kZiAtEeEynBXRQydwi4gb3jVQ9pGp1HGA@mail.gmail.com>
-	 <2ea54ab4-8cdd-4cca-9f52-11601be52075@slotpi16m08>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+        d=1e100.net; s=20260707; t=1798722779; x=1799327579;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=e1E96e9mrXJO9H01GF5YD6SfrriI/ujRIo/wjQr0sVw=;
+        b=hKDBz3EhnpA9uPv9ODkz/1vfxbUPS/8FPUOX2HYBcZ4lsNoLU3ZwxGswax4ye5DD+C
+         ftnUYALJq8f2/wEQbchCY3x3P0dfiXrtGramvFZi3Zwg+HgSXCITET7sxdR5m5Rfj97c
+         9U40bTG/1QC1gnZN9F0hT4diLVN7KhowBV9CDIWPjBA7gX49KUV2csychCo5dww960Ji
+         N1uL2SDg+X83PQxnlYqMMXrytNU5eC51XpxhbfNVO5kAutZn6Knb6GLMhl2AMfBkJk4+
+         LSU3LNDBe6gdkFdp5bQwrNy92pTbN06KNVBULw0Zw1kenhQsVoWEXfNSjV0YndvDMdW3
+         jV9A==
+X-Gm-Message-State: AB4q+uGaDURPGNsHDxsV6bOJt/AV1R7U+x8/iBHYOOQl6bSEz96O0aib
+	18yFF9n+/xN1ENkMN8O1+60kz8+CrPOIfbZ8JLVqVVTxUHhUd9+zEvwZkBjltRtO2bLpHKw0lGS
+	pMDI7SBju6xfuupDJG4VcfQsJII3CwiobRy4W
+X-Gm-Gg: AZFdTZd93h8YFKz7YPLFEEdMF9H3v25XKsCDkWMxSKfu2sGEqb8CJ9/BDkhw1WCYoeF
+	NKHh3KIOsY3POBIPG4O1r8EDTocGjpsJXsRvZOV0zUGcxVGmxcCNte7WWb6AnneATpvEhKki/5y
+	lKToine6d1QZbYaDCaUwn91ATy+Gr/RR05RW9fnQhI6F0VL0lkks7ofHgz7tcPw6HmF7wOjz7wX
+	rM8DMEoNn5Ti3pyjfqBOhUmlUmwfxQhuR1GUz29Bv9K5JkD/KChVAlAAHByB7UjwAvFlVYHwFTM
+	g1Lzj4V9RTcoikZYZcR7ltFRBGk+YmlXN77RbDCgFSDnYy+hZ4odjsUw3mmts3otLa4/YsK3E2j
+	Hbd3gB6McoWc3pNvXpfVbVtSgGnDyd81S6U7Rdxj6rJFXSSBz1dZswOfXsDf1qjrhBCsYHCpq+h
+	IX8x4gwYRZLSUf7GgxZP/PQnrfREVHsBYCPsvye+lPrqfIapJf
+X-Received: by 2002:a05:6512:1310:b0:5c7:51d3:8664 with SMTP id
+ 2adb3069b0e04-5c751d386d8mr2307168e87.10.1798722778759; Thu, 31 Dec 2026
+ 05:12:58 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Status: No, score=-1.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+From: =?UTF-8?B?UGF0cmlrIEhyxb5pxI0=?= <patrik.hrzic.sk@gmail.com>
+Date: Thu, 31 Dec 2026 14:12:47 +0100
+X-Gm-Features: Aa3M54pkAr4l4qCTxML2Ae-YQfjnjkXKulDvDrVRCQsxdqsQGDcC5HkPTZ158vQ
+Message-ID: <CAGJg5VckVQLYL36770Vf1ZT_NnP_pJ2Hy6c0UEfGAvgYaG3r7Q@mail.gmail.com>
+Subject: [REGRESSION] mt7925e: Wi-Fi throughput collapses to ~20 Mbps with
+ linux-firmware 20261224 (MT7925 build 20261126113102), fine with 20261124
+To: linux-wireless@vger.kernel.org
+Cc: linux-firmware@kernel.org
+Content-Type: multipart/alternative; boundary="0000000000004708810663edc89b"
+X-Spam-Status: No, score=1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,SPF_HELO_NONE,SPF_PASS
+	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Level: *
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I can provide additional validation of this ASUS Panther Lake ISH
-firmware on another ASUS product: the ROG Zephyrus Duo GX651AR.
+--0000000000004708810663edc89b
+Content-Type: text/plain; charset="UTF-8"
 
-System information:
-- Manufacturer: ASUS
-- Product: ROG Zephyrus Duo GX651AR
-- Board: GX651AR
-- BIOS: GX651AR.310
-- Intel ISH PCI ID: 8086:e345
-- Fedora 45, kernel 7.3.10-300.fc45.x86_64
+Hi,
 
-Firmware validation:
+I bisected a severe Wi-Fi throughput regression on a MediaTek MT7925
+(MT7925E PCIe, 802.11be 2x2, "Filogic 360", PCI 63:00.0) down to the
+MT7925 firmware blobs shipped in linux-firmware 20261224 (the
+"linux-firmware: update firmware for MT7925 WiFi device" commit of
+2026-12-01 by JB Tsai, plus the BT blob from 2026-12-01).
 
-My system successfully loads the ASUS ISH firmware image discussed in
-this thread.
+Firmware build times (from mt7925e probe, kernel log):
+  BAD : HW/SW Version 0x8a108a10, Build Time 20261126112940a
+        WM Firmware Version: ____000000, Build Time 20261126113102
+  GOOD: HW/SW Version 0x8a108a10, Build Time 20261016232915a
+        WM Firmware Version: ____000000, Build Time 20261016233029
 
-Kernel log:
-```
-ISH loader: load firmware: intel/ish/ish_ptl.bin
-ISH loader: firmware loaded. size:477696
-ISH loader: FW base version: 5.8.1.7779
-ISH loader: FW project version: 52.7779.18.13177
-```
+Files replaced in linux-firmware-mediatek 1:20261224-3 (all three changed):
+  mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin
+    20261124: sha256 67ff85f1a39d1a10...  ->  20261224: c880a125a2928087...
+  mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
+    20261124: 329c0e27f7805507... (1390712 B) -> 968a760775503fdc...
+(1391224 B)
+  mediatek/mt7925/BT_RAM_CODE_MT7925_1_1_hdr.bin
+    20261124: 39cab322443450a0... (448367 B) -> 0216cdfa5661c354... (448559
+B)
+(full hashes available on request)
 
-SHA256:
-```
-e031f54f5a4fbdc51dc9beb3937f52fdc5d2ba00f005313cf73a8cfe0f9b2060
-```
+Environment:
+  - Laptop ASUS ROG (AMD Strix Halo), MEDIATEK MT7925, mt7925e
+  - kernels tested: 7.4.0-6-cachyos (7.4.0-6), 6.18.69-1-cachyos-lts
+  - AP: TP-Link Archer AX20 in Access Point mode (L2 bridge, no QoS),
+    SSID Wifi25-5G, 5 GHz ch36, 80 MHz, HE, WPA2-PSK/AES
+  - upstream: Huawei HG8145X6 ONT, Orange SK (DS-Lite), wired LAN
+  - signal -45..-51 dBm, link stays at rx 960-1200 MBit/s HE-MCS 9-11,
+    80 MHz, NSS 2; txpower 22 dBm; powersave off
+  - no errors logged: tx_failed 0, rx_dropped 0, rx_dup 0, beacon loss 0;
+    tx retries normal (~2-8%)
 
-I also verified that the firmware embedded in my initramfs has the same
-SHA256.
+Symptom with 20261224 firmware:
+  Link negotiates at full rate (HE-MCS 9-11, 80 MHz, 2 streams) and
+  iw reports expected throughput ~600-980 Mbps, but actual TCP
+  throughput is ~20 Mbps down / ~40 Mbps up.  A phone on the same AP
+  gets 600+ Mbps (so the AP/ISP side is fine).
 
-The local firmware file is not owned by a Fedora RPM. I have not
-independently established its original installation provenance, but its
-contents match the ASUS image identified in this discussion.
+Measured (same LAN test both times: 20 MB over SSH from a wired host):
+  kernel       firmware      LAN down        LAN up     internet up
+  7.4.0-6      20261224     23.0 / 22.9 M   50 M       ~41 M
+  6.18.69-lts  20261224     11.1 / 10.3 M   38 M       -
+  6.18.69-lts  20261124    189 / 335 M      284 M      108 M
+  7.4.0-6      20261124    265.8 / 349.3 M  324 M      115 M
 
-Sensor validation:
+i.e. firmware is the variable; kernel is not (fast on both kernels
+with the old firmware, slow on both with the new one).  Throughput
+drops by an order of magnitude, with no error counters, and in the
+"bad" case upload is ~2x download (asymmetric), which hints at the
+firmware's TX aggregation/BA/block-ack handling or rate control.
 
-With this firmware loaded, my GX651AR exposes the following IIO
-devices:
-- accel_3d
-- als
-- hinge
+Ruled out:
+  - WAN/ONT/ISP: LAN-only transfer (no uplink) equally slow
+  - kernel: see matrix above (7.4.0-6 and 6.18.69 behave the same)
+  - signal/PHY: link rate is 80 MHz HE-MCS 10/11 even when slow;
+    rx rate got even better (-40 dBm, 1080 Mbps) on the LTS kernel
+    while throughput stayed ~10 Mbps
+  - CPU/softirq: max 6% on busiest core during transfer
+  - AP config: bridge mode, WMM on, airtime fairness on, high power,
+    auto 80 MHz, ch36; neighbor 5 GHz APs on ch40/60/64/100 only
+  - powersave: off; no shaper (tc qdisc noqueue); no proxy/WARP tunnel
 
-The hinge device exposes three labeled channels:
-- hinge
-- screen
-- keyboard
+Current workaround (Arch/CachyOS):
+  downgrade linux-firmware* to 1:20261124-1 (packages still in caches)
+  and hold with "IgnorePkg = linux-firmware linux-firmware-*".
 
-The hinge support uses the hid_sensor_custom and
-hid_sensor_custom_intel_hinge kernel modules.
+Could the firmware team (JB Tsai / MediaTek) please look at the
+2026-12-01 MT7925 WiFi blob update?  If the regression is confirmed,
+a revert of that commit (or a fixed build) would be appreciated.
+Happy to run more tests (different AP, 160 MHz, 2.4 GHz, hostapd,
+sniffer captures, specific firmware builds) if useful.
 
-DMI information:
-```
-sys_vendor: ASUS
-product_family: ROG Zephyrus Duo
-product_name: ROG Zephyrus Duo GX651AR
-product_sku: (empty)
-```
+Thanks,
+Patrik
 
-This provides additional validation of the ASUS ISH firmware on a
-different Panther Lake product family.
+--0000000000004708810663edc89b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Would ASUS and/or Intel be able to arrange an authorized upstream
-submission of this firmware and confirm support for the GX651AR?
+<div dir=3D"ltr">Hi,<br><br>I bisected a severe Wi-Fi throughput regression=
+ on a MediaTek MT7925<br>(MT7925E PCIe, 802.11be 2x2, &quot;Filogic 360&quo=
+t;, PCI 63:00.0) down to the<br>MT7925 firmware blobs shipped in linux-firm=
+ware 20261224 (the<br>&quot;linux-firmware: update firmware for MT7925 WiFi=
+ device&quot; commit of<br>2026-12-01 by JB Tsai, plus the BT blob from 202=
+6-12-01).<br><br>Firmware build times (from mt7925e probe, kernel log):<br>=
+=C2=A0 BAD : HW/SW Version 0x8a108a10, Build Time 20261126112940a<br>=C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 WM Firmware Version: ____000000, Build Time 202611261=
+13102<br>=C2=A0 GOOD: HW/SW Version 0x8a108a10, Build Time 20261016232915a<=
+br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 WM Firmware Version: ____000000, Build Time =
+20261016233029<br><br>Files replaced in linux-firmware-mediatek 1:20261224-=
+3 (all three changed):<br>=C2=A0 mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_=
+hdr.bin<br>=C2=A0 =C2=A0 20261124: sha256 67ff85f1a39d1a10... =C2=A0-&gt; =
+=C2=A020261224: c880a125a2928087...<br>=C2=A0 mediatek/mt7925/WIFI_RAM_CODE=
+_MT7925_1_1.bin<br>=C2=A0 =C2=A0 20261124: 329c0e27f7805507... (1390712 B) =
+-&gt; 968a760775503fdc... (1391224 B)<br>=C2=A0 mediatek/mt7925/BT_RAM_CODE=
+_MT7925_1_1_hdr.bin<br>=C2=A0 =C2=A0 20261124: 39cab322443450a0... (448367 =
+B) -&gt; 0216cdfa5661c354... (448559 B)<br>(full hashes available on reques=
+t)<br><br>Environment:<br>=C2=A0 - Laptop ASUS ROG (AMD Strix Halo), MEDIAT=
+EK MT7925, mt7925e<br>=C2=A0 - kernels tested: 7.4.0-6-cachyos (7.4.0-6), 6=
+.18.69-1-cachyos-lts<br>=C2=A0 - AP: TP-Link Archer AX20 in Access Point mo=
+de (L2 bridge, no QoS),<br>=C2=A0 =C2=A0 SSID Wifi25-5G, 5 GHz ch36, 80 MHz=
+, HE, WPA2-PSK/AES<br>=C2=A0 - upstream: Huawei HG8145X6 ONT, Orange SK (DS=
+-Lite), wired LAN<br>=C2=A0 - signal -45..-51 dBm, link stays at rx 960-120=
+0 MBit/s HE-MCS 9-11,<br>=C2=A0 =C2=A0 80 MHz, NSS 2; txpower 22 dBm; power=
+save off<br>=C2=A0 - no errors logged: tx_failed 0, rx_dropped 0, rx_dup 0,=
+ beacon loss 0;<br>=C2=A0 =C2=A0 tx retries normal (~2-8%)<br><br>Symptom w=
+ith 20261224 firmware:<br>=C2=A0 Link negotiates at full rate (HE-MCS 9-11,=
+ 80 MHz, 2 streams) and<br>=C2=A0 iw reports expected throughput ~600-980 M=
+bps, but actual TCP<br>=C2=A0 throughput is ~20 Mbps down / ~40 Mbps up.=C2=
+=A0 A phone on the same AP<br>=C2=A0 gets 600+ Mbps (so the AP/ISP side is =
+fine).<br><br>Measured (same LAN test both times: 20 MB over SSH from a wir=
+ed host):<br>=C2=A0 kernel =C2=A0 =C2=A0 =C2=A0 firmware =C2=A0 =C2=A0 =C2=
+=A0LAN down =C2=A0 =C2=A0 =C2=A0 =C2=A0LAN up =C2=A0 =C2=A0 internet up<br>=
+=C2=A0 7.4.0-6 =C2=A0 =C2=A0 =C2=A020261224 =C2=A0 =C2=A0 23.0 / 22.9 M =C2=
+=A0 50 M =C2=A0 =C2=A0 =C2=A0 ~41 M<br>=C2=A0 6.18.69-lts =C2=A020261224 =
+=C2=A0 =C2=A0 11.1 / 10.3 M =C2=A0 38 M =C2=A0 =C2=A0 =C2=A0 -<br>=C2=A0 6.=
+18.69-lts =C2=A020261124 =C2=A0 =C2=A0189 / 335 M =C2=A0 =C2=A0 =C2=A0284 M=
+ =C2=A0 =C2=A0 =C2=A0108 M<br>=C2=A0 7.4.0-6 =C2=A0 =C2=A0 =C2=A020261124 =
+=C2=A0 =C2=A0265.8 / 349.3 M =C2=A0324 M =C2=A0 =C2=A0 =C2=A0115 M<br><br>i=
+.e. firmware is the variable; kernel is not (fast on both kernels<br>with t=
+he old firmware, slow on both with the new one).=C2=A0 Throughput<br>drops =
+by an order of magnitude, with no error counters, and in the<br>&quot;bad&q=
+uot; case upload is ~2x download (asymmetric), which hints at the<br>firmwa=
+re&#39;s TX aggregation/BA/block-ack handling or rate control.<br><br>Ruled=
+ out:<br>=C2=A0 - WAN/ONT/ISP: LAN-only transfer (no uplink) equally slow<b=
+r>=C2=A0 - kernel: see matrix above (7.4.0-6 and 6.18.69 behave the same)<b=
+r>=C2=A0 - signal/PHY: link rate is 80 MHz HE-MCS 10/11 even when slow;<br>=
+=C2=A0 =C2=A0 rx rate got even better (-40 dBm, 1080 Mbps) on the LTS kerne=
+l<br>=C2=A0 =C2=A0 while throughput stayed ~10 Mbps<br>=C2=A0 - CPU/softirq=
+: max 6% on busiest core during transfer<br>=C2=A0 - AP config: bridge mode=
+, WMM on, airtime fairness on, high power,<br>=C2=A0 =C2=A0 auto 80 MHz, ch=
+36; neighbor 5 GHz APs on ch40/60/64/100 only<br>=C2=A0 - powersave: off; n=
+o shaper (tc qdisc noqueue); no proxy/WARP tunnel<br><br>Current workaround=
+ (Arch/CachyOS):<br>=C2=A0 downgrade linux-firmware* to 1:20261124-1 (packa=
+ges still in caches)<br>=C2=A0 and hold with &quot;IgnorePkg =3D linux-firm=
+ware linux-firmware-*&quot;.<br><br>Could the firmware team (JB Tsai / Medi=
+aTek) please look at the<br>2026-12-01 MT7925 WiFi blob update?=C2=A0 If th=
+e regression is confirmed,<br>a revert of that commit (or a fixed build) wo=
+uld be appreciated.<br>Happy to run more tests (different AP, 160 MHz, 2.4 =
+GHz, hostapd,<br>sniffer captures, specific firmware builds) if useful.<br>=
+<br>Thanks,<br>Patrik<br></div>
 
-I am not attaching or redistributing the firmware binary because I have
-not verified redistribution authorization.
-
-
-On Thu, 2026-12-24 at 12:24 +0700, Sergey Kostrukov wrote:
-> Confirmed on another ASUS Zenbook S14 UX5406AA (Core Ultra 9 386H,
-> BIOS 309, Arch Linux 7.3.9-arch1-1).
->=20
-> With the same ASUS firmware image, the IIO als device appears and
-> iio-sensor-proxy reports changing lux readings.
->=20
-> Thanks,
-> Sergey
->=20
-> ----- Original message -----
-> From: lxldev.contact@gmail.com
-> To: linux-firmware@kernel.org
-> Cc: srinivas.pandruvada@linux.intel.com
-> Subject: [Firmware request] ASUS Zenbook S14 UX5406AA: missing OEM
-> Panther Lake ISH firmware
-> Date: 2026-12-13T07:19:38-08:00
->=20
-> Hello,
->=20
-> I would like to report a missing OEM-specific Intel ISH firmware
-> image
-> for the ASUS Zenbook S14 UX5406AA and request an authorized upstream
-> submission.
->=20
-> System:
-> =C2=A0 ASUS Zenbook S14 UX5406AA, Intel Core Ultra 9 386H (Panther Lake)
-> =C2=A0 BIOS UX5406AA.310
-> =C2=A0 Arch Linux, kernel 7.3.8-arch1-1
-> =C2=A0 linux-firmware-intel 20261124-1
-> =C2=A0 Intel ISH PCI ID 8086:e345, address 0000:00:12.0
-> =C2=A0 DMI sys_vendor: ASUS
-> =C2=A0 DMI product_name: Zenbook S14 UX5406AA
-> =C2=A0 DMI board_name: UX5406AA
->=20
-> Before:
-> =C2=A0 intel_ish_ipc 0000:00:12.0: ISH loader: load firmware:
-> intel/ish/ish_ptl.bin
-> =C2=A0 intel_ish_ipc 0000:00:12.0: ISH loader: cmd 2 failed 10
->=20
-> The error repeats three times.
->=20
-> I downloaded ASUS's Intel Integrated Sensor Solution Driver 5.8.62.0
-> from the official model-specific support page:
-> https://www.asus.com/us/laptops/for-home/zenbook/asus-zenbook-s-14-ux5406=
-/helpdesk_download?model2Name=3DUX5406AA
->=20
-> Package: SensorHub_DCH_Intel_Z_V5.8.62.0_48536.exe
-> I verified its SHA256 against ASUS's published value, extracted the
-> PE
-> resource .rsrc/ZIP/103 using 7-Zip, and extracted the embedded
-> archive
-> without executing the Windows installer.
->=20
-> The extension INF selects the following PTL image:
-> IshHeciExtensionTemplate/x64/FWImage/0004/AsusSign_ishS_SI_CommonPTL_
-> 5.8.1.7779_V0018.bin
->=20
-> Image SHA256:
-> e031f54f5a4fbdc51dc9beb3937f52fdc5d2ba00f005313cf73a8cfe0f9b2060
->=20
-> I installed this image locally as:
-> /usr/lib/firmware/updates/intel/ish/ish_ptl_59b8d9f2_2437a9ce.bin
->=20
-> After reboot:
-> =C2=A0 intel_ish_ipc 0000:00:12.0: ISH loader: load firmware:
-> intel/ish/ish_ptl_59b8d9f2_2437a9ce.bin
-> =C2=A0 intel_ish_ipc 0000:00:12.0: ISH loader: firmware loaded.
-> size:477696
-> =C2=A0 intel_ish_ipc 0000:00:12.0: ISH loader: FW base version: 5.8.1.777=
-9
-> =C2=A0 intel_ish_ipc 0000:00:12.0: ISH loader: FW project version:
-> 52.7779.18.13177
->=20
-> The ISH HID sensor hub enumerated and its ambient light sensor (als)
-> appeared under /sys/bus/iio/devices. iio-sensor-proxy 3.9
-> successfully
-> reported changing light readings (approximately 12.6=E2=80=9314.1 lux).
->=20
-> Would Intel and/or ASUS be able to arrange an authorized submission
-> of
-> this image with the appropriate redistribution license and
-> model-specific firmware name?
->=20
-> I am not attaching or redistributing the firmware binary, since I
-> have
-> not verified redistribution authorization. This is a request/report,
-> not a firmware patch. I have not tested other models or an unmodified
-> upstream mainline kernel.
->=20
-> This report was prepared with AI assistance; the device logs and
-> local
-> test results are from my actual hardware.
->=20
-> Best regards,
-> Eser Kubali
->=20
+--0000000000004708810663edc89b--
