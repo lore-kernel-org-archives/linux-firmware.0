@@ -2,216 +2,281 @@ Received: from smtp.kernel.org (ip-10-30-226-227.us-west-2.compute.internal [10.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBA8606A684
-	for <linux-firmware@archiver.kernel.org>; Wed, 30 Dec 2026 21:25:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18745606A31F
+	for <linux-firmware@archiver.kernel.org>; Thu, 31 Dec 2026 05:16:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=R/+D5YJw
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JNumwtjo
 Received: by smtp.kernel.org (Postfix)
-	id 4AC981F000DD; Wed, 30 Dec 2026 21:25:17 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+	id 131D31F000DB; Thu, 31 Dec 2026 05:16:32 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798665917;
-	b=PlkenQTwCZgAMNX3V2KeBbXgyr9bTF72/HFsfDF8UCct5IcYtDRx4XYgC3XQqsGLV4Wm
-	 R5NMWymTlmop/+i70i9oAcJAZFTtQB3Ia3D+HlCUjrCvbQ0krdwVYALTSP+UnEllmPDZO
-	 tDkquj9/9FFGfYjFLZhCu/a33bKo0MGj1k9ja6jrzNxJmx0/eCF+BFjJ95NN01oA9gof6
-	 KFMh/5zn95hAXZCIvuQ98M09sPO8S+iHPirWzd/9vq6rvuJNJlLIhJPzAQKSMVK3W2P2g
-	 Lui6OZQqV7qE2f/hvsm+gvhi7B2Jd6/oZ8ZOwnxFUiIoFzhbnSjt8fp6Gm/dMRmINWg==
+	t=1798694192;
+	b=xK6mPkLnMi3Z6XaSA2BzGPftrylF3nlO0L7NZFVMWOD18QxOTP5WC71tskVdT5O2DsPL
+	 rLGjUP51CVNtOynVMmBCXYM6TjH/2do99KmOqNSux2Tt3SSdkna8ZxxLs1PDXFuhtw31C
+	 5/L+L7Iq+WVrCrMkGnSofbHU2fV04lS1RTCpqqJjuGsI8SIwWDy0AolpYt9DGlRD3TrF7
+	 xy9GeaDnKohXdHxKaewkrCRVgGu+eX23wNvOMh2dt8eZqoi9g/5czp4WQhdKmrQpCDaoD
+	 WhEGCqVWLMt0TePvvqtJrgU0cJ5VSL1cQNtTXAzIjopGAm4dUxBkbHUktrbZOb0O/LQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798665917;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DU+S6Uc9KCf54NOOFGwB/eS7JdjO2a4pDXyBtkSQKuM=;
-	b=l0Id/ytb+f+ifFHfBZVBAFo/ZybkXc/lPFowaCnYfOzTxTdO/ue8JPmnFsONdLOv5zKv
-	 2V0FXlyZ6awN1sCvOxiQg2Lr/o4Y1TV/qSEgS6eT+fbjmnFnG+6Km/RX2kOq/RXdrXP0E
-	 6iLaCEgGaYq7WA5SXgqpJuVDkvNbfO1I7T0H6wObIRLKzpTvcfWB0Tt5GDigIY37A4u6Y
-	 7EQhEZeH2k/MTNK/1YfhQeXQ4hGXWRkg0LgloMx4zZnBfjgCOdtjngQfx0bewcfULMSOL
-	 cWE/Wv95Qc9ewrL/X9Vbc9L7NvH3tyxc4S2RdthFSLH9W+KLCP2h2bFD9z6A3Di5FNw==
+	c=relaxed/relaxed; t=1798694192;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=Eb8IzHcZEVTvyUni1uU26wtSF+6kuF6VQnpQc5mTC/E=;
+	b=pyD9YcVJiEAsW5sztl4KTwkcHdyF6GuG+Ur1lYC80F0qB4cl6ryNSVBvLPo13/vFVhGI
+	 PrSLg6IzIWwzPLTyONchroiXWlZd1MwNRQWgMONGDkBi22AVGkwM7oLqKXmD1eb1eK/lH
+	 zRZ42i9z4B9ETswVEDuauR4H1MN5jfcH8/Og/jL4/EutGAYoePR+fKM8mKJvoPNbvMB/r
+	 bZJuwslbEfD95nWv80nIuieFPJfWiwEolPzAJtzw9LDTHCYg32F3rRkCXXAnzXNV1MZhF
+	 4lSaoxofpliw2al92z6BsQCpw28EMRSoW/aEjjapge6PxXCmeI/vRr9pBC2peci4IeA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="R/+D5YJw";
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JNumwtjo;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2B2BD1F000DB
-	for <linux-firmware@kernel.org>; Wed, 30 Dec 2026 21:25:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 2B2BD1F000DB
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.kernel.org (Postfix) with ESMTPS id 7608F1F000DA
+	for <linux-firmware@kernel.org>; Thu, 31 Dec 2026 05:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 7608F1F000DA
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=R/+D5YJw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798665913; x=1798925113;
-	bh=DU+S6Uc9KCf54NOOFGwB/eS7JdjO2a4pDXyBtkSQKuM=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=R/+D5YJw3C9Ye3vzXDcDdfxmgAu/L4F5Cbnm9ffQAXOPDhUB0gryNkJ7rmgiF650G
-	 tARvUNXoSu1ra49EGPWMtFMo/pg548PFcM5/jhMuqkyVe39giCdUdOHzsTV3qawzjZ
-	 Eq3+cDhQmaWoWC4ljB/jqxFddyOeSIe2MyYrJCLdqdMcS5J4d/uWHCs4JUZTF6QIIf
-	 5ltMXTEn+m3RTIb2NZFWHA5XFAm8Am7jiy8q86iBFIRBb7aKyar68FCOKaqQspQE6h
-	 eOY73GSlTWL5QDTJ07/gN9DlOoz5U9EjK/hMxTx01VLqNTj+eh5E6VU93PO3/257wH
-	 t7rtdTc5BXaqA==
-Date: Wed, 30 Dec 2026 21:25:07 +0000
-To: Mario Limonciello <mario.limonciello@amd.com>
-From: Cristian <cristianpacheco@protonmail.com>
-Cc: Thorsten Leemhuis <regressions@leemhuis.info>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, "linux-firmware@kernel.org" <linux-firmware@kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "nbd@nbd.name" <nbd@nbd.name>, "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "lorenzo@kernel.org" <lorenzo@kernel.org>, "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>, "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>, "sean.wang@mediatek.com" <sean.wang@mediatek.com>
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-Message-ID: <N_0hrMMjBGu3Gk0HYOF0eRYV6Zdk7k5__m1gdsBLwSMKKFi1OcjelnVYUwomWJlZiGAgwGdrqT5OsqUqKURtit5Wh45aIxsPNdcFlPM9h-0=@protonmail.com>
-In-Reply-To: <42f626de-7ac0-4fa8-bd93-0ac1c9181e15@amd.com>
-References: <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com> <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info> <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com> <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info> <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com> <3a2bf455-835d-4537-9c4c-85b628a27c6d@leemhuis.info> <09dcd97c-cce2-4dc9-a176-098bfebbb48a@amd.com> <78d5290b-531c-4267-aa45-61590c8b3d9b@leemhuis.info> <42f626de-7ac0-4fa8-bd93-0ac1c9181e15@amd.com>
-Feedback-ID: 5024784:user:proton
-X-Pm-Message-ID: ffeb0b6150f576dc68379e0ce741d499353c0ae3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JNumwtjo
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38aa699ce1cso13234161eec.1
+        for <linux-firmware@kernel.org>; Wed, 30 Dec 2026 21:16:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798694190; x=1799298990; darn=kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Eb8IzHcZEVTvyUni1uU26wtSF+6kuF6VQnpQc5mTC/E=;
+        b=JNumwtjoeabQoTKvN+IQnv4v7eb2f43t6R5qp8MrP5tYvafhevrWmSMJbfH52ljjv6
+         tBO7BomndBHXUJKrsKPYPJLJIFwr9GnRMhfrxsFtXVqfeOjRM8CFnhVoIqSF2LfnTB5x
+         VS9AjVzTT9jEgdqfRg60dKbKBrpDnFz/GwjvcBwJaPyviNWnn+FcTfOZ6DTsMWLEMCQZ
+         a48Y/e8LTeS1hcuZblTQMK7hme937O56zBbKQhehFIu777ZsHPx4x7uSqCUSEgQ/fyEF
+         rAldsIxhZsHOPA6jbkG6nBY8Xgg1uYlozFLrpBi3gaB3Ktf62Mhmak11hW43UKGEn0cO
+         hSbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798694190; x=1799298990;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Eb8IzHcZEVTvyUni1uU26wtSF+6kuF6VQnpQc5mTC/E=;
+        b=ekoyv6UA0HhomiiJpnBBZXJzjC62kZaau9/XMUDeZrsN4QX8iCvxbX4feoe/5SzAxK
+         jYSGpyrK13M5mr21oSSlAV3AqB5iOOLrYv0Z5M2Tt4gEYr46mLapT7CK+UnATveKyqoc
+         SwavmZ1AGVFJzS8X7Jj5R4k1rtFEKP5J7tiRTME983AXloaM52t/6HEVyi50zGC5aIRW
+         S1WrPHcMGej89VztlZIZwSK95NeE5FPrIr5kBAwI2qimulEXlIWcGVuW04kZfjOsNhtG
+         VgDjihlrGrxIACO0j+yHQoM+bnUtcBe3Ofo5JJUYtyagCp/6H4h3lOlyMRDxN+EHX5Rx
+         QMEA==
+X-Forwarded-Encrypted: i=1; AL+hErHQVUTVOIG1lDctD66il0D8q+J7Ds8exJia5l+nTOr+8C62thZg2sxnHgBiyFBsjlFVEW9Fqu21pw1+wjD6bQ==@kernel.org
+X-Gm-Message-State: AB4q+uECfWgw9KafOT5HQhfVzP+sJescEVuvqa6mPSUaBEwzl6t+RSEl
+	/FyQjreKq9VuUxWBSvtgHmYXqNkMi/1JaO04IhqQSFeL+J1XlJAAuHrZGaT10TzE
+X-Gm-Gg: AZFdTZeYQJaO5ikct3Nyp20WmUFUcLDq+JAl5OVyHJL2g3WgUj+rbJdIIwmnZFaB6o2
+	+9zf6y2M7Chx3iMUtrnBNiH4GrWIFmnuHsAll0PZj1ZOOXu96nbapsc57FWchH6ofCqEKyPXiFj
+	VZnlBM6IJHaU2t+VBkKLZqAVbw7NQSuyrfGcj4AlfQZPkhECviDDE4gvkcPjmIg5RbT/vo4l1XD
+	/R51I7nwrkD5VYEWiMsz/oFg/yYfGEIemWUh7NsQTywjSwJFLD3Zre/BtW+QVPZtjAbULxNBCrL
+	4YzC0DWBmEtcii4lMqq3H8wZ9kJn9Jb+7xDlIsAI39CIvj8eLwm8CVHZBhKBSXCfxd9w+VK1kms
+	GZYFdwp5gkpQ1BxAMc/bGCn54VpKzweEQN7Txhkj9ire+jJhu0QQN3um3EesJSEe60pxad5NC96
+	9T/X0OjUqvwISqgNrITBYxuf7tmObf/mj4+0Af3xjiQIUeOtGgJs91ZLwk1Bhl+gipFp51wkG9Z
+	Rg3AG58BzU1MxzUopX/fLkkzS/UcJ+71Tm1oPDaKBXDH4Tt4O3tuVbY6F2lCkasCSgZODKZllvz
+	LmWSJtZSfGoleVIum0GE/hOoY59oLsui7YXiOyN7QIUdHlBhTJ9JJxJnVdE=
+X-Received: by 2002:a05:7300:f692:b0:38a:cc6b:bbbe with SMTP id 5a478bee46e88-38b2788a73emr42267162eec.18.1798694190238;
+        Wed, 30 Dec 2026 21:16:30 -0800 (PST)
+Received: from ?IPv6:2601:204:cd80:e00::2994? ([2601:204:cd80:e00::2994])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm104277723c88.1.2026.12.30.21.16.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 21:16:29 -0800 (PST)
+Message-ID: <84f818178ac38a744dae8fe7a7e48798fb8a939a.camel@gmail.com>
+Subject: Re: [Firmware request] ASUS Zenbook S14 UX5406AA: missing OEM
+ Panther Lake ISH firmware
+From: Craig Chessher <cymirk874@gmail.com>
+To: Sergey Kostrukov <sergey@kostrukov.com>, lxldev.contact@gmail.com, 
+	linux-firmware@kernel.org
+Cc: srinivas.pandruvada@linux.intel.com
+Date: Wed, 30 Dec 2026 21:16:28 -0800
+In-Reply-To: <2ea54ab4-8cdd-4cca-9f52-11601be52075@slotpi16m08>
+References: 
+	<CAN0v7AqCZQYZB=oz8kZiAtEeEynBXRQydwi4gb3jVQ9pGp1HGA@mail.gmail.com>
+	 <2ea54ab4-8cdd-4cca-9f52-11601be52075@slotpi16m08>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-1.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/22/26 03:43, Mario Limonciello wrote:
-> It's the holidays.  I really think getting more info (such as a bisect
-> with the "bad" firmware in place) will help decide which way to move the
-> needle.
+I can provide additional validation of this ASUS Panther Lake ISH
+firmware on another ASUS product: the ROG Zephyrus Duo GX651AR.
 
-Agreed, I will bisect the kernel with the bad firmware in place when I
-am back at my desk in early January.
+System information:
+- Manufacturer: ASUS
+- Product: ROG Zephyrus Duo GX651AR
+- Board: GX651AR
+- BIOS: GX651AR.310
+- Intel ISH PCI ID: 8086:e345
+- Fedora 45, kernel 7.3.10-300.fc45.x86_64
 
-In the meantime, two other users have reported the same problem on the
-revert MR (https://gitlab.com/kernel-firmware/linux-firmware/-/merge_reques=
-ts/1448):
+Firmware validation:
 
-- ThinkPad P14s Gen 6 AMD, same MT7925 [14c3:7925] / [17aa:e025],
-  kernel 7.3.11, 5 GHz to a FRITZ!Box 7590: with 20261126 (15110556),
-  iperf3 TX drops to under 1 Mbit/s with hundreds of retransmissions,
-  while iw still reports VHT-MCS 7. With 20261016 it gets 286-409 Mbit/s.
-  They also report that the Bluetooth firmware shipped with it
-  (20261126113256, 9a4b898c) fails with "Execution of wmt command
-  timed out".
+My system successfully loads the ASUS ISH firmware image discussed in
+this thread.
 
-- NETGEAR WiFi 7 USB adapter (mt7925u, 0846:9072), kernel 7.4.0,
-  5 GHz: with 20261126, ping to the router reaches 1-2 seconds on
-  average and downloads stall. With 20261016 it is back to a few ms.
+Kernel log:
+```
+ISH loader: load firmware: intel/ish/ish_ptl.bin
+ISH loader: firmware loaded. size:477696
+ISH loader: FW base version: 5.8.1.7779
+ISH loader: FW project version: 52.7779.18.13177
+```
 
-So 15110556 is bad on PCIe and USB, on 7.3.x and 7.4, and with
-three different APs. That makes a driver change between 6.18 and 7.3
-less likely to be the only cause, at least for 15110556. Note that I
-tested 6.18 with 20261016 (5a3f625f), not with 15110556.
+SHA256:
+```
+e031f54f5a4fbdc51dc9beb3937f52fdc5d2ba00f005313cf73a8cfe0f9b2060
+```
 
-For both of them 20261016 works on 5 GHz. For me 20261016 breaks 6 GHz
-and degrades 5 GHz, which is why the MR goes back to 20260813. I have
-asked them to test 20260813 as well, so that we know the revert target
-is safe on their setups too.
+I also verified that the firmware embedded in my initramfs has the same
+SHA256.
 
-The bad firmware is now in tag 20261224, so distributions are shipping
-it (Arch has linux-firmware-mediatek 20261224).
+The local firmware file is not owned by a Fedora RPM. I have not
+independently established its original installation provenance, but its
+contents match the ASUS image identified in this discussion.
 
-Thanks,
-Cristian Pacheco
+Sensor validation:
+
+With this firmware loaded, my GX651AR exposes the following IIO
+devices:
+- accel_3d
+- als
+- hinge
+
+The hinge device exposes three labeled channels:
+- hinge
+- screen
+- keyboard
+
+The hinge support uses the hid_sensor_custom and
+hid_sensor_custom_intel_hinge kernel modules.
+
+DMI information:
+```
+sys_vendor: ASUS
+product_family: ROG Zephyrus Duo
+product_name: ROG Zephyrus Duo GX651AR
+product_sku: (empty)
+```
+
+This provides additional validation of the ASUS ISH firmware on a
+different Panther Lake product family.
+
+Would ASUS and/or Intel be able to arrange an authorized upstream
+submission of this firmware and confirm support for the GX651AR?
+
+I am not attaching or redistributing the firmware binary because I have
+not verified redistribution authorization.
 
 
-
-
-
-Sent with Proton Mail secure email.
-
-On Tuesday, December 22nd, 2026 at 3:43 AM, Mario Limonciello <mario.limonc=
-iello@amd.com> wrote:
-
+On Thu, 2026-12-24 at 12:24 +0700, Sergey Kostrukov wrote:
+> Confirmed on another ASUS Zenbook S14 UX5406AA (Core Ultra 9 386H,
+> BIOS 309, Arch Linux 7.3.9-arch1-1).
 >=20
+> With the same ASUS firmware image, the IIO als device appears and
+> iio-sensor-proxy reports changing lux readings.
 >=20
-> On 12/22/26 03:40, Thorsten Leemhuis wrote:
-> > On 14.12.26 14:41, Mario Limonciello wrote:
-> >> On 12/14/26 04:39, Thorsten Leemhuis wrote:
-> >>> On 12/4/26 15:22, Mario Limonciello wrote:
-> >>>> On 12/4/26 01:40, Thorsten Leemhuis wrote:
-> >>>>> On 12/2/26 21:46, Cristian Pacheco wrote:
-> >>>>>> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
-> >>>>>> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) wi=
-th
-> >>>>>> linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-> >>>>>> On 12/2/26 11:34, Thorsten Leemhuis wrote:
-> >>>>>>> Thx for the report. In case there is no reply here soon, please
-> >>>>>>> report
-> >>>>>>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and=
- ask
-> >>>>>>> for a revert while describing the problem, as this from what I sh=
-ould
-> >>>>>>> not happen, as explained in
-> >>>>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
-> >>>>>> Thanks, Thorsten. Issues appear to be disabled on that project: th=
-ere
-> >>>>>> is no Issues entry, and /-/issues/new returns 404 even when logged=
- in.
-> >>>>> Ohh, that must have changed recently, as I think the path I outline=
-d
-> >>>>> worked a few months ago for two other reverts (or I'm confused).
-> >>>>     I accepted pull requests from the robot from
-> >>>> Mediatek requested firmware changes.
-> >>>>
-> >>>> If a revert is needed and Mediatek agrees; send a PR with a revert.
-> >>>
-> >>> Well, a week went by and Mediatek afaics didn't even react from what =
-I
-> >>> see in this thread and the recent comment from Cristian in the follow=
-ing
-> >>> draft with a revert (or am I missing something?):
-> >>> https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/14=
-48
-> >>>
-> >>> What now? Wait longer? Or revert to enforce our rules?
-> >>
-> >> Has anyone figured out why 6.18.y is OK and 7.3 isn't?
-> >
-> > Does that matter? If Linux' rules wrt to regressions apply for
-> > Linux-firmware as well, then users should be free to update one without
-> > changing the other without breaking anything.
+> Thanks,
+> Sergey
 >=20
-> It matters to explain the issue.
+> ----- Original message -----
+> From: lxldev.contact@gmail.com
+> To: linux-firmware@kernel.org
+> Cc: srinivas.pandruvada@linux.intel.com
+> Subject: [Firmware request] ASUS Zenbook S14 UX5406AA: missing OEM
+> Panther Lake ISH firmware
+> Date: 2026-12-13T07:19:38-08:00
 >=20
-> I say this because perhaps the right answer is actually to revert a
-> linux kernel commit.
+> Hello,
 >=20
-> >
-> > At least afaics. Or am I missing something? Or do we have different rul=
-es?
-> >
+> I would like to report a missing OEM-specific Intel ISH firmware
+> image
+> for the ASUS Zenbook S14 UX5406AA and request an authorized upstream
+> submission.
 >=20
-> Gray area.
+> System:
+> =C2=A0 ASUS Zenbook S14 UX5406AA, Intel Core Ultra 9 386H (Panther Lake)
+> =C2=A0 BIOS UX5406AA.310
+> =C2=A0 Arch Linux, kernel 7.3.8-arch1-1
+> =C2=A0 linux-firmware-intel 20261124-1
+> =C2=A0 Intel ISH PCI ID 8086:e345, address 0000:00:12.0
+> =C2=A0 DMI sys_vendor: ASUS
+> =C2=A0 DMI product_name: Zenbook S14 UX5406AA
+> =C2=A0 DMI board_name: UX5406AA
 >=20
-> >> I would think there is some related driver work to understand this mea=
-ns.
-> >>
-> >> I have no problem reverrting firmware in linux-firmware but we really
-> >> need the vendor's permission.
-> >
-> > If we don't have different rules, that the linux-firmware maintainers
-> > should not have to wait for the vendors permissions. Of course it would
-> > be nice to have that (especially as a revert always bears the risk or
-> > introducing other regressions), but given that now another week went by
-> > without any reaction from the vendor (or was there one I missed?) is
-> > unfortunate.
+> Before:
+> =C2=A0 intel_ish_ipc 0000:00:12.0: ISH loader: load firmware:
+> intel/ish/ish_ptl.bin
+> =C2=A0 intel_ish_ipc 0000:00:12.0: ISH loader: cmd 2 failed 10
 >=20
-> It's the holidays.  I really think getting more info (such as a bisect
-> with the "bad" firmware in place) will help decide which way to move the
-> needle.
+> The error repeats three times.
 >=20
-> >
-> > Ciao, Thorsten
-> >
-> >>    They might prefer to have a firmware> binary change.
-> >>> A) An ack on a mailing list is totally fine.
-> >> B) A message on the revert MR.
-> >>
-> >> Just something we can link to.
-> >>
-> >>>
+> I downloaded ASUS's Intel Integrated Sensor Solution Driver 5.8.62.0
+> from the official model-specific support page:
+> https://www.asus.com/us/laptops/for-home/zenbook/asus-zenbook-s-14-ux5406=
+/helpdesk_download?model2Name=3DUX5406AA
 >=20
-> 
+> Package: SensorHub_DCH_Intel_Z_V5.8.62.0_48536.exe
+> I verified its SHA256 against ASUS's published value, extracted the
+> PE
+> resource .rsrc/ZIP/103 using 7-Zip, and extracted the embedded
+> archive
+> without executing the Windows installer.
+>=20
+> The extension INF selects the following PTL image:
+> IshHeciExtensionTemplate/x64/FWImage/0004/AsusSign_ishS_SI_CommonPTL_
+> 5.8.1.7779_V0018.bin
+>=20
+> Image SHA256:
+> e031f54f5a4fbdc51dc9beb3937f52fdc5d2ba00f005313cf73a8cfe0f9b2060
+>=20
+> I installed this image locally as:
+> /usr/lib/firmware/updates/intel/ish/ish_ptl_59b8d9f2_2437a9ce.bin
+>=20
+> After reboot:
+> =C2=A0 intel_ish_ipc 0000:00:12.0: ISH loader: load firmware:
+> intel/ish/ish_ptl_59b8d9f2_2437a9ce.bin
+> =C2=A0 intel_ish_ipc 0000:00:12.0: ISH loader: firmware loaded.
+> size:477696
+> =C2=A0 intel_ish_ipc 0000:00:12.0: ISH loader: FW base version: 5.8.1.777=
+9
+> =C2=A0 intel_ish_ipc 0000:00:12.0: ISH loader: FW project version:
+> 52.7779.18.13177
+>=20
+> The ISH HID sensor hub enumerated and its ambient light sensor (als)
+> appeared under /sys/bus/iio/devices. iio-sensor-proxy 3.9
+> successfully
+> reported changing light readings (approximately 12.6=E2=80=9314.1 lux).
+>=20
+> Would Intel and/or ASUS be able to arrange an authorized submission
+> of
+> this image with the appropriate redistribution license and
+> model-specific firmware name?
+>=20
+> I am not attaching or redistributing the firmware binary, since I
+> have
+> not verified redistribution authorization. This is a request/report,
+> not a firmware patch. I have not tested other models or an unmodified
+> upstream mainline kernel.
+>=20
+> This report was prepared with AI assistance; the device logs and
+> local
+> test results are from my actual hardware.
+>=20
+> Best regards,
+> Eser Kubali
+>=20
